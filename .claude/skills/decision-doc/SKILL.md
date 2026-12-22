@@ -609,5 +609,6 @@ The brain is where decisions go to be remembered. The outputs folder is where th
 - `/stakeholder-tactics` -> when the decision needs alignment before it will hold
 - `/ralph-wiggum` -> when the rationale needs adversarial pressure before you publish it
 - `/meeting-notes` -> when the decision came out of a meeting that also needs writing up
+- `/decision-log` -> when the call has been made and only needs a row in the log, not a document
 - `/status-update` -> when the decision changes what stakeholders were expecting
 - `/pre-mortem` -> when a go/no-go decision needs failure modes surfaced first

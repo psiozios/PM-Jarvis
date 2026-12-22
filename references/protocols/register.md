@@ -36,6 +36,18 @@ The advice survives only when it is **restated onto a real axis**, and it usuall
 
 **Why this is worth the churn.** Rank-keyed register fails in both directions. It over-formalizes writing to senior readers, who mostly want it shorter and more direct, and it licenses sloppiness toward everyone else. Neither error is about seniority — both are axis-two mistakes wearing a rank label.
 
+## An Ask to a Peer Leads With a Worked Position
+
+A peer here is anyone whose expertise you need, whatever their title. The ask runs in this order:
+
+1. **What we'd do.** A position they can accept or correct.
+2. **What is already checked,** and what it showed. Check everything you can reach first, so the ask never spends their time on a lookup.
+3. **The one place their expertise changes the answer,** put as a choice between options, with what each one leads to.
+
+**With no position yet, build one before drafting.** "How should we handle this?" hands them the whole problem. "We'd do A, and B is the alternative if you know something we don't about X" hands them the one part that is theirs.
+
+This orders what the ask contains, which is axis two. The named person's corpus still sets how it sounds. A status check or an approval has no position to lead with and stays one line.
+
 ## Content Authority for Outward Writing
 
 **Outward content** is anything a customer, user, prospect, or the public reads: marketing copy, launch announcements, changelogs, release notes, in-app and onboarding copy, help docs, case studies, customer email.

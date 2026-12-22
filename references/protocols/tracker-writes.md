@@ -12,6 +12,8 @@ So every level of every factor is defined against a **fixed, external anchor** â
 
 Write the anchors down beside the scale. Changing one re-scores everything already scored, so a changed anchor is a migration with a re-score attached, not an edit.
 
+**Count reach; band it only as a fallback.** If a warehouse query can count the customers an item affects, run it and write the count. A band ("five or more accounts") is the fallback for when no query can count them, and the item says which of the two it carries. The count's query is the reach query in `context-library/metrics/warehouse-map.md`, filled in once per workspace and run read-only within that file's cost limits.
+
 ## 2. The tracker computes; you supply the factors
 
 Write each factor into **its own field** in the tracker, and let the tracker's own formula or rollup produce the score.

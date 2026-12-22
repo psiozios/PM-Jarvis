@@ -52,11 +52,11 @@ Defers to `config/house-style.md` for voice and word choice.
 
 ### 1. Parse and dedupe
 
-Extract and normalize the tool name. Check `references/mcp-routing.md` — if it is already connected, offer to re-test, re-probe the dialect, or reconfigure instead of connecting again.
+Extract and normalize the tool name. Check `references/mcp-routing.md` — if it is already connected, offer to re-test, re-probe the dialect, reconfigure, or move it to a newer server version instead of connecting again.
 
 ### 2. Look for an official remote server
 
-Search for "<tool> official MCP server", "<tool> remote MCP server", "<tool> MCP server documentation". If you find a hosted endpoint, the whole setup is `claude mcp add --transport http <tool> <url>`, then `/mcp` in Claude Code to authenticate.
+Search for "<tool> official MCP server", "<tool> remote MCP server", "<tool> MCP server documentation". If you find a hosted endpoint, the whole setup is `claude mcp add --transport http <tool> <url>`, then `/mcp` in Claude Code to authenticate. For Jira, take the address from Tracker Write Shapes in `references/mcp-routing.md` rather than from a search, which can still turn up the older version.
 
 ### 3. Otherwise research manual setup
 
@@ -80,7 +80,7 @@ Determine the tool's category and which skills benefit. The category-to-skill ma
 
 ### 7. Update the skills and the registry
 
-Add the integration block to each mapped skill, and update `references/mcp-routing.md`: the Connected MCPs row including auth type, the Search Dialects row from Step 5, and the routing rules. Block format and registry format: `references/setup-mechanics.md`.
+Add the integration block to each mapped skill, and update `references/mcp-routing.md`: the Connected MCPs row including auth type, the Search Dialects row from Step 5, the routing rules, and, for a tracker, the Tracker Write Shapes rows. A version move is a source rename: grep every skill and routine for the old tool names in the same commit (Source Hierarchy per Domain, same file). Block format and registry format: `references/setup-mechanics.md`.
 
 ### 8. Log it
 
@@ -95,6 +95,7 @@ Save to `outputs/mcp-integration-logs/<timestamp>-<tool>.md`, then show what cha
 - [ ] **Preflight check registered and enabled** — it makes a real call and reports `live`
 - [ ] **Registry updated in `references/mcp-routing.md`** — never in `CLAUDE.md`, which holds no table
 - [ ] **Skills updated** — every mapped skill has its integration block and a stated fallback
+- [ ] **Old tool names swept:** after a version move, a grep for them across skills and routines returns nothing
 - [ ] **No credential printed, echoed, or written to a file**
 - [ ] **Tools discovered and documented** — the available MCP tools listed with what each does
 - [ ] **Category correctly assigned**, and no duplicate entry in the registry or a skill file

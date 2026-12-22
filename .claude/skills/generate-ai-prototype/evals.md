@@ -2,7 +2,7 @@
 skill: generate-ai-prototype
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /generate-ai-prototype
@@ -42,7 +42,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E10 | Design constraints included | Brand colors, typography, or design system constraints included in prompt |
-| E11 | Iteration guidance included | Suggests follow-up prompts for refining the generated output |
+| E11 | Iteration guidance included | Suggests follow-up prompts for refining the generated output. Any prompt that changes an existing screen carries the "Keep as is" block (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
 | E12 | Expected output described | States what the generated prototype should look like and do |
 
 ## Scoring

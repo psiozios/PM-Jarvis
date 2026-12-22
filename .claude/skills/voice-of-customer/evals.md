@@ -1,8 +1,8 @@
 ---
 skill: voice-of-customer
 archetype: Research-Synthesis
-eval-version: 2
-last-updated: 2026-09-11
+eval-version: 3
+last-updated: 2026-12-22
 ---
 
 # Evals: /voice-of-customer
@@ -50,6 +50,16 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E13 | Ledger-derived list | A ledger exists at `outputs/ledgers/voice-of-customer-<date>.md`, written before the list. Every surfaced item has a row, every dropped candidate has a row with the evidence that dropped it, those rows are reported beside the list, and no row was dropped to satisfy a cap. **A list with no cuts beside it is unverified, not clean** (`references/protocols/evidence-ledger.md`) |
+
+### Feature-Request Pass
+
+Score against `references/feature-request-pass.md`. N/A when the period held no transcripts and the report says so.
+
+| ID | Check | Criteria |
+|----|-------|----------|
+| E14 | Asks rest on a line | Every ask links a transcript line that was read, gives the volume the caller stated or "not stated", and names a gate, marked "(inferred)" where nobody on the call said it. FAIL on an estimated volume or an ask sourced from a summary |
+| E15 | Checked before proposed | The lookup log shows each ask searched against open and closed ideas, roadmap epics, and past digests before the action list. Duplicate closures were followed to the surviving idea. If the tracker was down, nothing was submitted and the asks are listed as not checked |
+| E16 | One action per idea, no repeat votes | No idea appears twice in the list, and no client is added to an idea whose description or comments already name them |
 
 ## Scoring
 

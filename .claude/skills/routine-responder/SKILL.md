@@ -62,7 +62,7 @@ For each actionable message found, add a "thinking" reaction to it on pickup (si
 
 Identify which routine owns the thread. Check that routine's `SKILL.md` for an on-reply continuation section:
 
-- **If the routine defines a continuation:** run it, treating the user's message as input to that continuation — not as a fresh invocation of the underlying skill from scratch. Re-read each item the reply touches before answering: the digest it replies to was stale when it landed (`references/protocols/surfacing.md` §1).
+- **If the routine defines a continuation:** run it, treating the user's message as input to that continuation — not as a fresh invocation of the underlying skill from scratch. The one exception is a reply asking for a re-run, which runs in full (`references/protocols/routines.md` discipline #12). Re-read each item the reply touches before answering: the digest it replies to was stale when it landed (`references/protocols/surfacing.md` §1).
 - **If it's a plain question with no continuation defined:** answer conversationally, using full workspace and memory context, the same as any direct chat message would.
 
 Either way the reply answers the asks and stops. A ruling lands in the routine's `.rulings.md` through its continuation; where the routine defines none, the reply says the ruling was not recorded rather than writing a file this skill does not own (`references/protocols/surfacing.md` §5-6).

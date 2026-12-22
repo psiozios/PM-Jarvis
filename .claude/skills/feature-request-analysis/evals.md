@@ -2,7 +2,7 @@
 skill: feature-request-analysis
 archetype: Research-Synthesis
 eval-version: 2
-last-updated: 2026-09-11
+last-updated: 2026-12-22
 ---
 
 # Evals: /feature-request-analysis
@@ -50,6 +50,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E13 | Ledger-derived list | A ledger exists at `outputs/ledgers/feature-request-analysis-<date>.md`, written before the list. Every surfaced item has a row, every dropped candidate has a row with the evidence that dropped it, those rows are reported beside the list, and no row was dropped to satisfy a cap. **A list with no cuts beside it is unverified, not clean** (`references/protocols/evidence-ledger.md`) |
+| E14 | Idea board checked first | Every proposed vote or new idea followed a logged search of `{{IDEA_BOARD}}`, open and closed, with duplicate closures followed to the surviving idea. The list holds one action per idea and adds no client the idea already names. N/A when nothing was proposed for the board |
 
 ## Scoring
 

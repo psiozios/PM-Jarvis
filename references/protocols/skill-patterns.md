@@ -48,7 +48,7 @@ Every flag survives a skeptic's pass before it ships: a long-lived thread is not
 
 ### 8. Never mutate a shared system you don't own
 
-A skill in this class does the judgment work and hands back an **execute-not-decide** artifact — a checklist, a ranked shortlist, a drafted comment — for a human to apply. It does not click the button, move the card, or edit the shared doc itself.
+A skill in this class does the judgment work and hands back an **execute-not-decide** artifact — a checklist, a ranked shortlist, a drafted comment — for a human to apply. It does not click the button, move the card, or edit the shared doc itself. One exception: `/backlog-groom`'s rank order, when the user turns it on in `config/write-surfaces.md`.
 
 ### 9. Deduplication is an artifact, not a judgment
 
@@ -96,7 +96,7 @@ The full process — the log's fields, the join that builds the evidence table, 
 - **Hygiene pass:** emits a checklist grouped by the actual click the human will make — close, reorder, re-allocate, tag, fix a description — with drafted replacement text inline where relevant, so applying the fix is a paste, not a rewrite.
 - **Slate pass:** asks what the period's theme is first, then ranks a capped shortlist of candidates for the next ceremony (planning meeting, review, triage session), drafts each shortlisted item's enrichment (description, acceptance criteria, scope boundary — never a sizing note, which is engineering's to give in the room), and surfaces the 1-2 genuine unknowns that would cause rework if guessed wrong instead of asked.
 
-Both passes are strictly read-only (discipline #8) and both establish priority live at run time, never from a stale cached ranking. They're designed as a paired cadence — hygiene keeps the board clean between ceremonies, slate prepares the next one.
+Both passes are strictly read-only (discipline #8, with the one rank-order exception it names) and both establish priority live at run time, never from a stale cached ranking. They're designed as a paired cadence — hygiene keeps the board clean between ceremonies, slate prepares the next one.
 
 **Eval archetype:** Workflow-Orchestration.
 

@@ -20,9 +20,10 @@ This doc does not restate the underlying rules — it cites them. Read `referenc
 ls references/protocols/routines.md references/protocols/notifications.md
 ls config/notifier-example.md
 ls routines/example-daily-digest/SKILL.md
+ls .claude/agents/routine-worker.md
 ```
 
-All four should exist. Then confirm notifier credentials are set, per `setup/environment-keys.md` and `config/notifier-example.md`:
+All five should exist. The last is the no-shell agent every routine delegates to (`references/protocols/routines.md` discipline #11). Agent files are read at session start, so restart the session if you just added it. Then confirm notifier credentials are set, per `setup/environment-keys.md` and `config/notifier-example.md`:
 
 ```bash
 echo $<BOT_TOKEN_ENV_VAR_NAME>   # should print something — never share the output
@@ -38,7 +39,7 @@ python3 hooks/preflight_sources.py
 
 A set variable is not a working credential — the check has to make a real call. This matters most for anything on OAuth: the refresh needs a browser, a scheduled run has none, and the source will answer with an empty result rather than an error. Registering the check now is what turns that into a named `reauth-interactive` line in the digest instead of a section that quietly goes blank. See `references/protocols/source-preflight.md`.
 
-✅ **Mark complete when:** all four files exist, your notifier's bot-token env var, user id, and channel are filled into your copy of `config/notifier-example.md`, and every source the routine reads has an enabled check that reports `live`.
+✅ **Mark complete when:** all five files exist, your notifier's bot-token env var, user id, and channel are filled into your copy of `config/notifier-example.md`, and every source the routine reads has an enabled check that reports `live`.
 
 ---
 
@@ -83,6 +84,7 @@ Fill in:
 - State files this routine owns: dated output path, `.last-*` guard file(s), thread pointer — one owner per file (discipline #2)
 - The SENDING and THREADING blocks (see Step 5)
 - Replace every `<USER_ID>` placeholder with your real target
+- `routine-worker` as the agent for anything the routine delegates, the pre-send scorer included (discipline #11)
 
 ✅ **Mark complete when:** `routines/<your-routine>/SKILL.md` has no placeholder text left and cites a real skill by name.
 
@@ -108,13 +110,15 @@ Register the cron with your scheduler — a cloud-routine scheduling UI if hosti
 
 Verify the next-run time the scheduler reports, the same way you verified it in Step 3 — schedulers sometimes compute a different next-run than their label implies.
 
-✅ **Mark complete when:** the schedule is registered and you've independently verified its computed next-run time.
+Then approve the main thread's shell commands in `.claude/settings.json`, so the first unattended fire has nothing to ask. List only what the routine runs: `git`, `curl` to your notifier, `date`, and the scripts in `hooks/` and `scripts/` it calls. File content never goes through the shell (discipline #11).
+
+✅ **Mark complete when:** the schedule is registered, you've independently verified its computed next-run time, and the main thread's commands are approved.
 
 ---
 
 ## Step 7: First-fire verification
 
-**What we're testing:** The routine actually behaves per the ten disciplines on a real run.
+**What we're testing:** The routine actually behaves per the twelve disciplines on a real run.
 
 Trigger the routine once (manually, or wait for its first scheduled fire) and confirm:
 
@@ -125,8 +129,10 @@ Trigger the routine once (manually, or wait for its first scheduled fire) and co
 - [ ] The pre-send eval ran one scoring pass and one remediation round, and bookkeeping checks ran after the send rather than holding it (discipline #10)
 - [ ] If run headless/unattended, any write-to-others call (message to someone besides you, ticket, shared doc edit) was blocked and stopped rather than sent
 - [ ] Catch-up-on-wake works: clear the `.last-*` marker while **leaving the dated output file in place**, re-run, and confirm it produces a fresh run for the owed period. If the leftover file suppresses the run, the guard is reading the wrong thing (discipline #2) — this is the exact failure a run that dies mid-send would hit forever
+- [ ] The run raised no permission prompt from start to finish, every spawned agent was `routine-worker`, and content files were written with the native Write tool (discipline #11)
+- [ ] Ask for a re-run in the same period and confirm it reads every source again and returns the complete digest, not a delta or a pointer to the file (discipline #12)
 
-✅ **Mark complete when:** all seven checks pass on a real trigger.
+✅ **Mark complete when:** all nine checks pass on a real trigger.
 
 ---
 

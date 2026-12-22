@@ -14,9 +14,10 @@ Multi-skill workflow sequences for common PM activities. Each chain lists skills
 ## Weekly PM Cycle
 
 1. Monday: `/weekly-plan` - set the week's priorities tied to quarterly goals
-2. Daily: follow the Daily PM Workflow above
-3. Friday: `/weekly-review` - reflect on what shipped, slipped, and was learned
-4. Friday: `/status-update` - send weekly stakeholder update
+2. Monday, after standup: `/sprint-sync` - close out the ended sprint and set the next goal
+3. Daily: follow the Daily PM Workflow above
+4. Friday: `/weekly-review` - reflect on what shipped, slipped, and was learned
+5. Friday: `/status-update` - send weekly stakeholder update
 
 ## PRD Lifecycle
 
@@ -46,7 +47,7 @@ Multi-skill workflow sequences for common PM activities. Each chain lists skills
 ## Pre-Launch Risk
 
 1. `/pre-mortem` - surface failure modes (2-4 weeks before go-live)
-2. `/launch-checklist` - embed mitigations into the launch plan
+2. `/launch-checklist` - carry mitigations in as task lines; the risks go to the project page
 3. `/decision-doc` - document go/no-go rationale
 
 ## Quarterly Planning

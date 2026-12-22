@@ -1,6 +1,6 @@
 # Prompt Architecture
 
-**Why this exists.** This workspace holds no source code. These markdown files *are* the codebase: an always-on core, a protocol layer, 88 skills, and the routine prompts. A design principle nobody can read is a principle the agent cannot follow, so the shape rules are written down here rather than left to convention.
+**Why this exists.** This workspace holds no source code. These markdown files *are* the codebase: an always-on core, a protocol layer, 92 skills, and the routine prompts. A design principle nobody can read is a principle the agent cannot follow, so the shape rules are written down here rather than left to convention.
 
 ## 1. The layer map
 
@@ -26,6 +26,7 @@
 | **1** | `references/protocols/commitment-gate.md` | Commitment gating | Before acting on a user commitment |
 | **1** | `references/protocols/tracker-writes.md` | Frozen scales, computed fields, body budgets, chat-vs-tracker | Before scoring an item or writing one into a tracker |
 | **1** | `references/protocols/freshness-provenance.md` | Dating and sourcing | When an artifact asserts point-in-time state |
+| **1** | `references/protocols/risk-section.md` | The one risk format and its rules | Before adding, rating, accepting, or closing a risk |
 | **1** | `references/protocols/source-preflight.md` | Credential states, the check contract, coverage honesty | Before a run reads a live source, and at session start |
 | **1** | `references/protocols/surfacing.md` | Currency at render time, links in every rendering, what earns a line, questions, closers, rulings | Before composing anything a sweep puts in front of the reader |
 | **1** | `references/mcp-routing.md` | Live-source routing | When a task wants live tool data |
@@ -34,6 +35,7 @@
 | **1** | `references/skill-categories.md` | Library shape, framework ownership | Before a second skill teaches an existing framework |
 | **1** | `references/absolute-rules.md` | Lookup tables behind the core's rules | When a draft trips an absolute rule |
 | **1** | `references/capabilities.md` | Parallelism, plan mode, web, code | When choosing an execution mode |
+| **1** | `.claude/agents/*.md` | Agent definitions with their own tool limits | When a routine spawns an agent |
 | **1** | `references/sub-agents.md` | Reviewer persona roster | When spawning a review panel |
 | **2** | `.claude/skills/<name>/SKILL.md` | One skill's method | On invocation |
 | **2a** | `.claude/skills/<name>/references/*.md` | That skill's bulk reference | On pointer, inside the skill |
@@ -43,7 +45,7 @@
 
 **Path convention.** Two directories in this repo are called `references/`. Inside a `SKILL.md`, a bare `references/<file>.md` means **that skill's own** directory. A path starting `references/protocols/` or `references/<file>.md` written from the repo root means the **layer-1** protocol layer. A skill needing both in one file writes the layer-1 path in full from the repo root.
 
-**The layer-1 split is historical.** Fifteen files sit under `references/protocols/` and eight directly under `references/`. The table above is the index. **Do not move these files to tidy the split** — they are referenced by path from routine prompts, from `CLAUDE.md`, and from every skill, and a move breaks all of them silently.
+**The layer-1 split is historical.** Sixteen files sit under `references/protocols/` and eight directly under `references/`. The table above is the index. **Do not move these files to tidy the split** — they are referenced by path from routine prompts, from `CLAUDE.md`, and from every skill, and a move breaks all of them silently.
 
 ## 2. The ten rules
 
@@ -59,7 +61,7 @@
 
 **6. Specialize, do not restate.** Naming a global rule and adding what it means **for this skill's output** is correct and stays. Naming it and re-listing the same substitutions is duplication and goes. *Test:* does the block name a failure mode specific to this skill? If yes, keep. If no, cut to a pointer.
 
-**7. One name per concept.** Use the canonical table in §4. Add a new concept to that table **before** using it in a second file. *Selection rule for future entries:* the shortest spelling that is still unambiguous. **A rename sweeps the tree in the same commit:** renaming a section that other files cite greps every skill, protocol, and template for the old name and fixes each citation before the commit lands.
+**7. One name per concept.** Use the canonical table in §4. Add a new concept to that table **before** using it in a second file. *Selection rule for future entries:* the shortest spelling that is still unambiguous. **A rename sweeps the tree in the same commit:** renaming a section that other files cite greps every skill, protocol, and template for the old name and fixes each citation before the commit lands. A source swap or rename has its own sweep, wider than this one (`references/mcp-routing.md`, Source Hierarchy per Domain).
 
 **8. Outline hygiene.** `##` headings describe the skill. Template bodies, example output, and sample artifacts get fenced or extracted. *Test:* if `grep '^## '` on a `SKILL.md` does not read like a table of contents, the file is broken.
 
@@ -90,7 +92,7 @@
 
 **Deriving the core's budget — from what is irreducible in it.** Each absolute rule needs its statement, its stakes, and its attribution **inline**, because the whole point of the core is that it fires *before* drafting rather than after a pointer is followed. Those lines do not move. What moves out is the lookup tables behind the rules — substitution lists, watch lists, evidence-grade vocabularies — to `references/absolute-rules.md`. The budget above is set from the rules plus routing that must stay, not from a number borrowed elsewhere.
 
-**Frontmatter descriptions are the largest always-on cost here** — all 88 load every session regardless of which skill runs. Method belongs in the body; the description carries triggers and hard constraints only. Note the trade: right-sizing them for routing accuracy *raises* this cost, and that is the correct call, but it is a cost.
+**Frontmatter descriptions are the largest always-on cost here** — all 92 load every session regardless of which skill runs. Method belongs in the body; the description carries triggers and hard constraints only. Note the trade: right-sizing them for routing accuracy *raises* this cost, and that is the correct call, but it is a cost.
 
 ## 4. Canonical section names
 
@@ -121,7 +123,7 @@ Concepts that **keep their own heading** because they are real and skill-specifi
 
 ## 5. Checking conformance
 
-Ten check classes, each runnable with Grep, Glob, and Read alone. **There is no skill for this, on purpose:** an 89th skill auditing the other 88 would violate rule 1.
+Ten check classes, each runnable with Grep, Glob, and Read alone. **There is no skill for this, on purpose:** a 93rd skill auditing the other 92 would violate rule 1.
 
 | ID | Check | Method |
 |----|-------|--------|
@@ -147,7 +149,7 @@ Every audit report carries a **"Not findings"** section naming what was checked 
 - **Editing a skill:** run C1, C2, C3, C6 against that file before committing.
 - **After a batch:** run all ten and confirm the finding count fell.
 
-**Where draft-time triggers live, and why not in the skills.** Some rules have to fire *before* an agent writes, so they cannot live in a `SKILL.md` tail. They belong on the always-on surfaces: `CLAUDE.md`, and the optional `UserPromptSubmit` hook (`hooks/inject_memory.py`, installed from `config/settings-template.json`) as the second. Adding the same pointer to 88 skill files would be exactly the duplication this standard exists to prevent — and it would still sit below the point where drafting begins.
+**Where draft-time triggers live, and why not in the skills.** Some rules have to fire *before* an agent writes, so they cannot live in a `SKILL.md` tail. They belong on the always-on surfaces: `CLAUDE.md`, and the optional `UserPromptSubmit` hook (`hooks/inject_memory.py`, installed from `config/settings-template.json`) as the second. Adding the same pointer to 92 skill files would be exactly the duplication this standard exists to prevent — and it would still sit below the point where drafting begins.
 
 If a skill genuinely needs a draft-time rule the global surfaces do not cover, it goes **at the top of that skill, above the workflow** — never in the self-check.
 

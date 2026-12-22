@@ -46,11 +46,11 @@ Before touching the board, ask the user what this ceremony's theme is — the on
 
 ### 2. Read the board — never mutate it
 
-Pull the current board state from `<TASK_TRACKER>`. Strictly read-only, same as `backlog-groom` (see `references/protocols/skill-patterns.md` discipline #8).
+Pull the current board state from `<TASK_TRACKER>`. Strictly read-only (see `references/protocols/skill-patterns.md` discipline #8). `/backlog-groom`'s rank setting never extends to this skill: the slate's order is a proposal for the ceremony, and nothing here moves a ticket.
 
 ### 3. Rank by theme-fit, then live priority, then readiness
 
-List every open epic-level workstream first, so the shortlist can say which ones it covers. Filter to items that plausibly fit the stated theme. Within that set, place anything with strategic weight (go-live adjacency, partnership value, a dependency) by that reason first (`references/protocols/tracker-writes.md` §12), then rank the rest by live priority — read from the board's own fields against fixed anchors, never re-scored relative to today's shortlist (`references/protocols/tracker-writes.md` §1) — using the `prioritize` skill's method if it's present in the workspace, so ranking stays consistent with how the user prioritizes elsewhere; otherwise rank by the tracker's own priority field, read live this run — the values the board offers and the way the user's recent items use them, never a prior note about either. Rank leaves against leaves; an epic on the shortlist is compared only with epics of similar size, never with a story (`references/protocols/tracker-writes.md` §11). Break remaining ties by readiness (how close the item already is to refinement-ready).
+List every open epic-level workstream first, so the shortlist can say which ones it covers. Filter to items that plausibly fit the stated theme. Within that set, place anything with strategic weight (go-live adjacency, partnership value, a dependency) by that reason first (`references/protocols/tracker-writes.md` §12), then rank the rest by live priority — read from the board's own fields against fixed anchors, never re-scored relative to today's shortlist (`references/protocols/tracker-writes.md` §1) — using the `prioritize` skill's method if it's present in the workspace, so ranking stays consistent with how the user prioritizes elsewhere; otherwise rank by the tracker's own priority field, read live this run — the values the board offers and the way the user's recent items use them, never a prior note about either. Rank leaves against leaves; an epic on the shortlist is compared only with epics of similar size, never with a story (`references/protocols/tracker-writes.md` §11). Break remaining ties by readiness (how close the item already is to refinement-ready). Where `/backlog-groom`'s rank setting is on, board position already is the score, so never count the two as separate signals.
 
 ### 4. Cap the shortlist
 
@@ -107,6 +107,7 @@ See `references/protocols/skill-evals.md`.
 ## Cross-Skill Links
 
 - `/backlog-groom` -> before this, for the cleaned board this slate runs off of
+- `/sprint-sync` -> before this, when the last sprint has ended and its unfinished tickets have no home yet
 - `/sprint-planning` -> after this, as the ceremony this slate feeds into
 - `/prioritize` -> when the ranking method itself needs settling first
 - `/create-tickets` -> when an enriched item needs rewriting into proper ticket form

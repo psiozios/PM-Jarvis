@@ -10,7 +10,7 @@ The loop:
 
 1. A ticket ships with an Open question naming who can answer it.
 2. When that question gets answered anywhere, **edit the ticket description first** — before replying in the thread, before closing it, before moving on.
-3. Write the answer into the description as a resolved statement with its source: who answered, where, and when. Do not leave it as a comment; comments are not read by whoever picks up the ticket.
+3. Write the answer into the description as a resolved statement with its source: who answered, where, and when. Do not leave it as a comment; comments are not read by whoever picks up the ticket. Where the description holds checkboxes, read it back after the edit and confirm they survived (`references/mcp-routing.md`, Tracker Write Shapes).
 4. Only then close the thread.
 
 The ordering is the whole rule. Reply-then-update becomes reply-and-forget within one context switch, and the thread — which is the only remaining copy of the answer — is exactly the thing that gets archived.

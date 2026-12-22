@@ -23,7 +23,7 @@ Ask first, before reading anything: what was it meant to do, for whom, under wha
 
 ### 3. Cross-check, four ways, behavior by behavior
 
-For each behavior the user named, put the five readings side by side: intended, code, contract, sales and ops, acceptance criteria. **Every disagreement is a gap**, listed under Problem → Current implementation gaps with the source on each side, and carrying an owner in Open questions. One run found a fee waiver narrower in the code than in any document: the contract, the sales deck, and the tickets all said one thing, and the code did another. That gap was the finding of the run.
+For each behavior the user named, put the five readings side by side: intended, code, contract, sales and ops, acceptance criteria. **Every disagreement is a gap**, listed under Problem → Current implementation gaps with the source on each side, and carrying an owner in Open questions. A gap like this is often the retro's main finding.
 
 Agreement across all five is reported too, in one line per behavior, so the reader can see what was checked.
 

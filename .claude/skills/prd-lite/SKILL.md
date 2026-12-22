@@ -98,8 +98,13 @@ If we [build/change/remove X], then [specific users] will [specific behavior cha
 
 ## Biggest Risks
 
-1. [Risk] — Mitigation: [one sentence]
-2. [Risk] — Mitigation: [one sentence]
+Impact key: High = [what High means here] · Medium = [...] · Low = [...]
+
+| Risk | Rating (impact x likelihood) | Status | If it happens | Revisit if |
+|------|------------------------------|--------|---------------|------------|
+| [Cause], so [consequence] for [whom] | [High] x [Medium] | [open] | Notice: [signal]. Do: [action], [who] (or "Fallback missing") | [event or date; required when accepted] |
+
+[Top two only]
 
 ## Next Steps
 
@@ -125,6 +130,8 @@ If we [build/change/remove X], then [specific users] will [specific behavior cha
 **Include "why now."** Without urgency, features die in the backlog. Connect to a current OKR, deadline, or strategic window.
 
 **Name the ask explicitly.** Does this need a decision? More research? Engineering estimate? End with a clear action.
+
+**Keep risks to the top two, in the shared format.** Read `references/protocols/risk-section.md` before writing them. The rows then move into the full PRD unchanged.
 
 ---
 
@@ -164,6 +171,7 @@ If we [build/change/remove X], then [specific users] will [specific behavior cha
 - [ ] **Hypothesis is falsifiable:** Has a specific metric, direction, and magnitude
 - [ ] **Business case has numbers:** Even rough estimates with confidence levels — not "TBD"
 - [ ] **Confidence level stated:** High / Medium / Low with the honest reasoning
+- [ ] **Two risks at most, in the shared format:** Cause, consequence, and who bears it, with a fallback or "Fallback missing"
 - [ ] **Next steps are clear:** Specific action with owner, not "follow up"
 - [ ] **Decision ask is explicit:** Does this need approval, more research, or an estimate?
 - [ ] **Output saved:** `outputs/prds/prd-lite-[feature]-[date].md`

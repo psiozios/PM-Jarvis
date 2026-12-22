@@ -2,7 +2,7 @@
 skill: create-tickets
 archetype: Code-Technical
 eval-version: 2
-last-updated: 2026-09-11
+last-updated: 2026-12-22
 ---
 
 # Evals: /create-tickets
@@ -43,7 +43,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 |----|-------|----------|
 | E10 | PRD traceability | Each ticket traces back to a specific requirement or user story |
 | E11 | Edge cases where they exist | Non-obvious edge cases appear in the body where the type's section set has a place for them. Their absence is not a gap — the section set is a menu, and an empty section is deleted with its header, not padded (`references/protocols/tracker-writes.md` §6) |
-| E12 | Output to correct system | Tickets created via the connected tracker or saved to `outputs/analyses/[feature]-tickets.md` |
+| E12 | Output to correct system | Tickets created via the connected tracker or saved to `outputs/analyses/[feature]-tickets.md`. A ticket written with checkboxes was read back and the boxes are there (`references/mcp-routing.md`, Tracker Write Shapes) |
 | E13 | Behavioral claims sourced | Every assertion about how the product behaves, what users do, or what was decided carries an inline source. FAIL on any unsourced behavioral claim |
 | E14 | No implementation prescribed | No table, endpoint shape, library, or pattern is specified. Genuine external constraints are allowed **only** when stated as constraints and sourced |
 | E15 | No sizing or scheduling | No t-shirt size, story points, day range, or sprint appears in any body or tracker field. A required tracker field was escalated to the user, not filled in |

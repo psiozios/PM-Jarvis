@@ -201,7 +201,7 @@ For specific workflows or advanced users.
 ### Setup Difficulty Guide
 
 **Easy (5-10 min):**
-- Linear, Jira: API token only
+- Linear, Jira: API token only. Jira also has a hosted server: address in `references/mcp-routing.md`, Tracker Write Shapes
 - Slack: Workspace token
 - GitHub: Personal access token
 

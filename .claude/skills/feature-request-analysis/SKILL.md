@@ -36,6 +36,7 @@ Output: outputs/analyses/feature-requests-[area]-[date].md
 | VoC Reports | `context-library/research/voc-*.md` | request, feature, missing | Prior themes to avoid duplication |
 | Strategy | `context-library/strategy/*.md` | roadmap, priorities, bets | Filter requests by strategic fit |
 | PRDs | `context-library/prds/*.md` | scope, out of scope | What's already planned |
+| Idea board | `{{IDEA_BOARD}}` | the request's own noun, open and closed | Whether the idea is already there |
 
 ---
 
@@ -50,8 +51,9 @@ Before analyzing raw requests:
 1. Check `context-library/research/` for prior feature request analyses — avoid re-clustering what's already been synthesized
 2. Check `context-library/strategy/` for current roadmap priorities — filter requests against strategic bets
 3. Check `context-library/prds/` for in-flight work — remove duplicates
+4. Check `{{IDEA_BOARD}}`, open and closed, the way `.claude/skills/voice-of-customer/references/feature-request-pass.md` §2 describes. That file owns the check, including duplicate closures and clients already named on an idea
 
-Each of these three removes candidates, so discipline #9 of `references/protocols/skill-patterns.md` binds: write the ledger before the cluster list exists, give each request its own targeted lookup keyed on its own nouns rather than relying on the sweep, and report the killed rows beside the clusters. "Already covered by X" is a `KILL` only with X named and its evidence quoted.
+Each of these four removes candidates, so discipline #9 of `references/protocols/skill-patterns.md` binds: write the ledger before the cluster list exists, give each request its own targeted lookup keyed on its own nouns rather than relying on the sweep, and report the killed rows beside the clusters. "Already covered by X" is a `KILL` only with X named and its evidence quoted.
 
 ---
 
@@ -176,6 +178,8 @@ Before escalating to roadmap:
 3. [Third cluster] → Add to research agenda — need more signal
 ```
 
+**A vote or a new idea on `{{IDEA_BOARD}}` goes through the same pass** (§§1-4): it needs a transcript line, and the list holds one action per idea.
+
 ---
 
 ## Output Quality Self-Check
@@ -187,6 +191,7 @@ Before escalating to roadmap:
 - [ ] **Unassessed dimensions left empty:** Dropped from the denominator, never scored 1 or 0 to fill the gap
 - [ ] **Direct quotes included:** At least 2 verbatim requests per top cluster
 - [ ] **Already-in-flight items flagged:** No recommending what's already being built
+- [ ] **Idea board checked:** Open and closed ideas searched before any vote or new idea was proposed
 - [ ] **Declined requests explained:** Clear reasoning, not just "not prioritized"
 - [ ] **Output saved:** `outputs/analyses/feature-requests-[area]-[date].md`
 
@@ -209,7 +214,7 @@ See `references/protocols/skill-evals.md`.
 
 ## Cross-Skill Links
 
-- `/voice-of-customer` -> when the clusters need cross-channel validation before you trust them
+- `/voice-of-customer` -> when the clusters need cross-channel validation before you trust them, or when asks from calls should reach the idea board
 - `/prd-lite` -> when the top cluster is ready to be scoped as a proposal
 - `/impact-sizing` -> when a cluster needs quantifying before committing roadmap space
 - `/opportunity-sizing` -> when the cluster implies a whole new market or problem space

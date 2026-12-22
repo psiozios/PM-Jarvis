@@ -258,6 +258,8 @@ Build the full document with:
 - Anti-patterns to avoid
 - Output formatted for the requested audience (designer, AI tool, PRD)
 
+**For a screen that already exists,** the direction restyles the components already there. It never calls for a different component type, less information, or truncation (`.claude/skills/prototype/SKILL.md`, Binding Rules).
+
 ### Step 4: Format for Target Audience
 
 **--for-designer:** Full brief with mood descriptors, references, parameter explanations, do/don't with visual examples.
@@ -352,6 +354,7 @@ Before delivering the design direction, verify:
 - [ ] **Parameters have rationale** -- Each value is justified by user context, not arbitrary
 - [ ] **Brand context respected** -- Direction doesn't conflict with existing brand guidelines
 - [ ] **Anti-patterns listed** -- Specific things to avoid, not just what to do
+- [ ] **Existing screens keep their components** -- The direction changes how they look, not what they are or what they show
 - [ ] **References are real** -- Cited products actually match the described aesthetic
 - [ ] **Audience-appropriate format** -- Designer gets a brief, AI tool gets a style block, PRD gets a section
 - [ ] **Actionable specifics** -- Hex colors, font names, spacing values. Not just "modern and clean"

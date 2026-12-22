@@ -50,7 +50,7 @@ Run the registered source checks (discipline #9). Record which sources came back
 
 ### 3. Guard
 
-Compute the current period key in local time. Check it against `.last-run-<period>` (discipline #3: local state only, never chat history or downstream tool state). Missing/stale key → proceed, including catch-up for a missed prior period (discipline #4).
+Compute the current period key in local time. Check it against `.last-run-<period>` (discipline #3: local state only, never chat history or downstream tool state). Missing/stale key → proceed, including catch-up for a missed prior period (discipline #4). A re-run the user asked for skips this step and runs all the others in full (discipline #12).
 
 ### 4. Gather
 
@@ -58,7 +58,7 @@ Read context per `<SKILL_NAME>`'s own Context Routing Logic table — don't dupl
 
 ### 5. Decide
 
-Run `<SKILL_NAME>` per its definition.
+Run `<SKILL_NAME>` per its definition. Every agent spawned here, by this routine or by the skill, is `routine-worker` (discipline #11).
 
 ### 6. Execute
 
@@ -70,7 +70,7 @@ Apply the autonomy gate (discipline #7) to any proposed write:
 
 ### 7. Deliver
 
-In order: re-read each listed item as it stands now, run the capped pre-send eval (one scoring agent on the reader's criteria, one remediation round, no re-score; bookkeeping checks wait until after the send — discipline #10), write the dated output, render the summary in the conversation with every item's deep link intact, then post (`references/protocols/surfacing.md`). Rendering before posting matters — the notification must not arrive before the thing it points at exists (`notifications.md` item 3). See SENDING / THREADING below.
+In order: re-read each listed item as it stands now, run the capped pre-send eval (one `routine-worker` scoring the reader's criteria, one remediation round, no re-score; bookkeeping checks wait until after the send — discipline #10), write the dated output with the native Write tool (discipline #11), render the summary in the conversation with every item's deep link intact, then post (`references/protocols/surfacing.md`). Rendering before posting matters — the notification must not arrive before the thing it points at exists (`notifications.md` item 3). See SENDING / THREADING below.
 
 ### 8. Stamp
 
@@ -104,7 +104,7 @@ Self-heal on a missing anchor per `notifications.md` item 8: re-post, overwrite 
 
 ## On-Reply Continuation
 
-`routine-responder` runs this section when the user replies in the thread. Re-read each item the reply touches, answer the asks in the user's order, and stop; extra findings wait for the next run. Write any ruling in the reply to `.rulings.md` as one dated line (`references/protocols/surfacing.md` §5-6).
+`routine-responder` runs this section when the user replies in the thread. Re-read each item the reply touches, answer the asks in the user's order, and stop; extra findings wait for the next run. Write any ruling in the reply to `.rulings.md` as one dated line (`references/protocols/surfacing.md` §5-6). A reply asking for a re-run starts this routine again from step 1 and gets the complete digest back (discipline #12).
 
 ## Fill These
 
@@ -113,6 +113,7 @@ Self-heal on a missing anchor per `notifications.md` item 8: re-post, overwrite 
 - [ ] Period, host, and cron expression chosen and next-run verified
 - [ ] `<USER_ID>` and `<BOT_IDENTITY>` replaced with real notifier identity values
 - [ ] State files table matches what the routine actually writes
+- [ ] Every spawned agent is `routine-worker`, and the main thread's shell commands are approved in your permission settings
 - [ ] Schedule registered with your scheduler (cloud or local)
 - [ ] First-fire verification run per `setup/routine-setup.md` Step 7
 

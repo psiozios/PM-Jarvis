@@ -49,6 +49,22 @@ Known figures a reconciliation can check against, and how far apart two paths ma
 | [active accounts, month end] | [finance close report] | [±1%] |
 | [revenue, month] | [billing system export] | [±0.5%] |
 
+## Reach query (fill-in)
+
+Counts the customers an item affects, so a reach factor carries a count rather than a band (`references/protocols/tracker-writes.md` §1). Fill in every bracket from the tables above, apply each trap that names those tables, and reconcile once against a control total before the first use.
+
+```sql
+-- Distinct customers affected by <ITEM>, over <WINDOW>
+SELECT COUNT(DISTINCT [customer_key])
+FROM [table holding the affected behaviour]
+  [JOIN accounts ON <join key from the Join keys table>]
+WHERE [condition that marks a customer as affected by the item]
+  AND [event or snapshot date] >= [window start]
+  AND [trap filters, e.g. internal accounts excluded, soft deletes excluded]
+```
+
+Where no condition in the warehouse marks a customer as affected, there is no count to take: say so on the item and use the band.
+
 ## Change log
 
 <!-- One dated line per change, newest first. Take the date from `date +%F` in the command that writes it. -->

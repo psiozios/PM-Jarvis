@@ -2,7 +2,7 @@
 skill: prototype-feedback
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /prototype-feedback
@@ -42,7 +42,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E10 | Positive patterns noted | What's working well is explicitly called out to preserve in iterations |
-| E11 | Iteration scope defined | Specific changes for the next iteration are scoped and prioritized |
+| E11 | Iteration scope defined | Specific changes for the next iteration are scoped and prioritized. A change that swaps a component type, drops information, or truncates appears only as layout options to pick from (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
 | E12 | Testing suggestions included | Suggests what to test with users and what questions to ask |
 
 ## Scoring

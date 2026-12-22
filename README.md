@@ -7,14 +7,14 @@ Your AI-powered copilot for modern product management. Built for Claude Code.
 Most PMs use AI the same way they use Google: one-off questions, zero context. This system works differently.
 
 - **Context over prompting.** AI is only as good as the context you give it. PM Jarvis organizes your company knowledge, writing styles, stakeholder profiles, and past decisions so every output sounds like it came from someone who actually works there.
-- **Workflows, not chat.** 88 slash commands cover the full PM loop: strategy, research, PRDs, metrics, meetings, launches, prototyping, design, code, knowledge management, retrospectives, and recurring cadence. Each one builds on the others.
+- **Workflows, not chat.** 92 slash commands cover the full PM loop: strategy, research, PRDs, metrics, meetings, launches, prototyping, design, code, knowledge management, retrospectives, and recurring cadence. Each one builds on the others.
 - **Automate the recurring stuff.** Any skill can be wrapped in a scheduled routine that fires on its own, checks its own state, and reports back through a notification. Weekly reviews, backlog grooming, action-item sweeps, and open-loop radar run without you kicking them off.
 - **Ship the draft, then iterate.** Documents are living artifacts. A 1-page PRD that ships Monday beats a 10-page spec that ships never.
 
 ## What You Get
 
 - **Pre-built context library** with templates for company info, writing styles, stakeholder profiles, and strategic frameworks (7 Powers, JTBD, PLG Iceberg, Growth Loops, and more)
-- **88 slash commands** for recurring PM tasks, from PRDs and meeting notes to pricing analysis, design direction, code reviews, and a compounding second-brain wiki
+- **92 slash commands** for recurring PM tasks, from PRDs and meeting notes to pricing analysis, design direction, code reviews, and a compounding second-brain wiki
 - **An automation layer** — routines that run skills on a schedule and report back through provider-agnostic notifiers, so recurring work happens without you
 - **7 sub-agents** for multi-perspective reviews (engineer, designer, executive, legal, UX researcher, skeptic, customer voice)
 - **Persistent memory** that carries facts, feedback, and project state across sessions via a per-turn injection hook
@@ -102,7 +102,7 @@ pm-jarvis/
 ├── LICENSE.md                      # MIT License
 │
 ├── .claude/
-│   └── skills/                     # 88 registered slash commands
+│   └── skills/                     # 92 registered slash commands
 │                                   #   (each has SKILL.md + evals.md + skill-memory.md)
 │
 ├── config/                         # User-configurable settings
@@ -194,7 +194,7 @@ Unlike ChatGPT or regular Claude:
 ### Layers of Context
 
 1. **Project Knowledge** (`context-library/`) - Company info, writing styles, stakeholder profiles, strategy frameworks, and past decisions that apply across all your work
-2. **Skills** (`.claude/skills/`) - 88 registered slash commands for recurring tasks, each with built-in context routing and cross-skill integration
+2. **Skills** (`.claude/skills/`) - 92 registered slash commands for recurring tasks, each with built-in context routing and cross-skill integration
 3. **Sub-Agents** (`sub-agents/`) - 7 specialized reviewers for multi-perspective feedback
 4. **Memory** (`memory/`) - Persistent facts, feedback, and project state carried across sessions, injected each turn via a hook
 5. **Routines** (`routines/`) - Schedules that fire skills on their own and report back through notifiers
@@ -212,6 +212,7 @@ A **routine** is a thin schedule wrapped around a skill — it never restates th
 
 Two guardrails matter for a shared team setup:
 - **Notifications are self-notifications.** A routine posts to your own surface from a bot identity — never as you, never to a shared channel unless it explicitly exists to.
+- **Unattended runs never wait on a shell prompt.** Agents a routine spawns use `.claude/agents/routine-worker.md`, which has no shell.
 - **Unattended runs can't write to others.** Headless routines get read access and can notify you, but sending messages, creating tickets, or editing shared docs always stops for explicit approval.
 - **"Already ran" means delivered, not written.** The already-ran marker is stamped on the transport's own confirmation. The dated output file is evidence the work happened and is never the guard — otherwise a run that dies between writing the file and sending the message answers already-ran forever, and the only symptom is silence.
 
@@ -245,7 +246,7 @@ Two rules in `CLAUDE.md` fire on every turn, skill or no skill. Before answering
 
 `references/protocols/prompt-architecture.md` holds the file-shape standard these files answer to: size budgets, canonical section names, and ten conformance checks you can run with grep. A file over its size ceiling keeps every rule and moves its incident history to a sibling rationale file that runs never load and editors read first, so a later simplification can't bring back a failure that was already fixed.
 
-## Available Skills (88 Total)
+## Available Skills (92 Total)
 
 Type `/` in Claude Code to see the autocomplete menu with all commands.
 
@@ -330,16 +331,17 @@ Type `/` in Claude Code to see the autocomplete menu with all commands.
 | `/napkin-sketch` | ASCII wireframes and browser capture |
 | `/prototype-feedback` | Build, review, iterate workflow (supports `--design` with 7-dimension scoring) |
 
-### Development and Execution (18)
+### Development and Execution (19)
 | Command | What it does |
 |---------|-------------|
 | `/create-tickets` | Create tickets via Linear/Jira MCP or formatted text — one per domain change, sourced, unsized (supports `--quick`, `--stories`) |
 | `/autoresearch` | Run autonomous keep/discard experiment loops against a measurable metric across code, analytics, and PM workflows |
-| `/launch-checklist` | Comprehensive launch planning (supports `--testplan`) |
+| `/launch-checklist` | Plain launch checklist, one line per task with its owner, grouped by date (supports `--testplan`) |
 | `/pre-mortem` | Structured pre-mortem before launches or major decisions |
 | `/post-mortem` | Blameless post-mortem after incidents or failed launches |
 | `/sprint-planning` | Sprint planning and backlog grooming |
-| `/backlog-groom` | Whole-board hygiene pass over the issue tracker (read-only triage checklist) |
+| `/sprint-sync` | Weekly sprint changeover: close out the ended sprint, set the next goal, fix stale tickets, writing only what you approve |
+| `/backlog-groom` | Whole-board hygiene pass over the issue tracker (read-only triage checklist; optional score-order ranking, off by default) |
 | `/refinement-prep` | Slate the next refinement ceremony off a cleaned tracker (read-only) |
 | `/analytics-instrumentation` | Design tracking plans for product features |
 | `/deprecation-plan` | Plan and execute feature deprecations |
@@ -363,7 +365,7 @@ Type `/` in Claude Code to see the autocomplete menu with all commands.
 | `/second-brain` | Build and maintain a compounding PM knowledge base (Karpathy's LLM Wiki pattern); modes: `init`, `ingest`, `query`, `compile`, `explore`, `lint`, `prep`, `status` |
 | `/chat-ingest` | Pull high-signal chat threads into the second-brain knowledge base (channel sweep, topic search, catch-up) |
 
-### Automation and Cadence (9)
+### Automation and Cadence (12)
 
 These skills are built to run on a schedule as **routines** (see below), though each also works on demand.
 
@@ -377,6 +379,9 @@ These skills are built to run on a schedule as **routines** (see below), though 
 | `/weekly-review-fill` | Base tier of the periodic-review cascade — drafts the week's review straight into your review entry from completed work |
 | `/monthly-review-fill` | Rolls up the month's weekly reviews into a synthesized monthly assessment |
 | `/quarterly-review-fill` | Rolls up the quarter's monthly reviews into a synthesized quarterly assessment |
+| `/decision-log` | Log decisions from meeting notes and chat, and queue the real ones for your review |
+| `/team-digest` | Draft one team channel post on what moved, by project, since the last digest you posted |
+| `/project-signals` | Append dated, sourced facts to the Signals field in your project plan |
 | `/routine-responder` | Turn a routine's notification thread into a two-way conversation and continue the underlying skill |
 
 ### Fun (1)

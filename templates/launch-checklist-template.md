@@ -1,110 +1,59 @@
-# Product Launch Checklist Template
+# Launch Checklist Template
 
-A battle-tested checklist for de-risking and delivering successful product launches.
-
-## Why This Template Matters
-
-From Aakash Gupta's experience at Google and Meta: "The difference between a launch that hits its Q1 numbers and one that fizzles out often comes down to the rigor of this document."
-
-**Key stat:** Companies using detailed launch templates see 30% higher first-quarter sales on average.
-
-**Time to complete:** 3-6 months for major launches, 4-6 weeks for smaller features  
-**Update:** As launch progresses
+> **How to use:** Copy the block below for your launch, or run `/launch-checklist` to have it filled in. Start 3-6 months ahead for a major launch and 4-6 weeks ahead for a smaller feature, and update it as the launch progresses.
+>
+> **Keep it plain.** One line per task, then the owner. 20 to 35 lines, headings counted, blank lines not. No IDs, priority tags, dependency notes, citations, or tables. When a task is finished, tick it and move it to Done.
+>
+> **What goes elsewhere.** Risks go in the risk table on the project page, or in the PRD where there is no page (`references/protocols/risk-section.md`). Who accepted a risk goes in the decision log. Goals, messaging, and kill thresholds go in the PRD.
+>
+> Every line is an example. Swap in your own tasks, dates, and names.
 
 ---
 
-## Launch Overview
+```markdown
+# [Feature] launch checklist
 
-**Product/Feature Name:** [Name]
+Launch: [date]. Project page: [link]
 
-**Launch Date:** [Target date]
+## Done
 
-**Launch Type:** 
-- [ ] Major product launch
-- [ ] New feature
-- [ ] Update/enhancement
-- [ ] Bug fix release
+- [x] PRD approved - [PM]
+- [x] Design final - [Designer]
 
-**Launch Owner (PM):** [Your name]
+## By [date, about 4 weeks out]
 
-**Launch DRI (Overall):** [Name]
+- [ ] Legal and privacy review started - [Legal lead]
+- [ ] Tracking plan agreed - [Data lead]
+- [ ] Beta group picked and invited - [PM]
 
----
+## By [date, about 2 weeks out]
 
-## Phase 1: Pre-Launch (3-6 Months Before)
+- [ ] QA passed, regression included - [QA lead]
+- [ ] Security testing complete - [Security lead]
+- [ ] Help docs and FAQ written - [Docs lead]
+- [ ] Support team trained, escalation path agreed - [Support lead]
+- [ ] Sales deck, demo, and battle card ready - [Sales lead]
+- [ ] Landing page and announcements drafted - [Marketing lead]
 
-### 1. Market Validation ✅
+## By [date, launch week]
 
-**Ideal Customer Profile (ICP):**
-- Company size: [e.g., Series B SaaS, 50-200 employees]
-- Target user: [e.g., VPs of Engineering]
-- Pain point: [Specific problem]
-- Current solution: [What they use today]
+- [ ] Legal sign-off - [Legal lead]
+- [ ] Security sign-off - [Security lead]
+- [ ] Rollback rehearsed - [Eng lead]
+- [ ] Dashboards and alerts live - [Data lead]
+- [ ] On-call rotation set - [Eng lead]
+- [ ] Go/no-go call - [PM]
 
-**Messaging:**
+## Launch day
+
+- [ ] Feature on for the first group - [Eng lead]
+- [ ] Announcements sent - [Marketing lead]
+- [ ] Metrics and support queue watched all day - [PM]
+
+## After launch
+
+- [ ] Metrics checked daily until [date] - [PM]
+- [ ] First results shared with stakeholders by [date] - [PM]
+- [ ] Launch review held on [date] - [PM]
+- [ ] Results against targets written up by [date] - [PM]
 ```
-For [target customer] who has [problem],
-Our product is [category] that provides [benefit].
-Unlike [competitor], we [differentiation].
-```
-
-**Validation:**
-- [ ] 10+ customer interviews
-- [ ] Messaging tested (X% resonance)
-- [ ] Competitive positioning validated
-
-### 2. Launch Goals & OKRs 🎯
-
-**Objective:** [High-level goal]
-- KR 1: [Measurable result]
-- KR 2: [Measurable result]
-- KR 3: [Measurable result]
-
-**Success Metrics:**
-- Adoption: [Target]
-- Revenue: [Target]
-- Engagement: [Target]
-
-### 3. Product Ready ✅
-- [ ] PRD approved
-- [ ] Design complete
-- [ ] Engineering complete
-- [ ] QA passed
-- [ ] Beta tested
-
-### 4. Sales Enabled 💼
-- [ ] Training complete
-- [ ] Demo certified
-- [ ] Battle cards ready
-- [ ] Sales deck done
-
-### 5. Marketing Ready 📣
-- [ ] Landing page live
-- [ ] Blog post written
-- [ ] Email drafted
-- [ ] Social scheduled
-
-### 6. Support Ready 🎧
-- [ ] Team trained
-- [ ] Help docs written
-- [ ] FAQs created
-
-## Phase 2: Launch Day 🚀
-
-**War Room:** #launch-war-room
-- [ ] Systems check
-- [ ] Feature enabled
-- [ ] Announcements sent
-- [ ] Monitoring active
-
-## Phase 3: Post-Launch (30 Days) 📊
-
-- [ ] Day 7: Metrics review
-- [ ] Week 2: Retrospective
-- [ ] Week 4: First improvement
-
----
-
-**Go/No-Go Decision:** _____ Date: _____
-
-This is a condensed version. See full template for complete checklist.

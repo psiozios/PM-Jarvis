@@ -2,7 +2,7 @@
 skill: design-direction
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /design-direction
@@ -41,7 +41,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E10 | Brand alignment checked | Directions evaluated against brand guidelines or design system |
+| E10 | Brand alignment checked | Directions evaluated against brand guidelines or design system. For an existing screen, no direction swaps a component type, drops information, or truncates (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
 | E11 | Recommendation stated | A clear recommendation for which direction to pursue with reasoning |
 | E12 | Decision criteria provided | Framework for evaluating which direction to choose if more input needed |
 
