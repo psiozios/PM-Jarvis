@@ -75,6 +75,14 @@ The surgical-edit rule covers every store the assistant writes to: a tracker ent
 - **Every link written resolves on disk, at the right relative depth.** Resolve it from the directory of the file that holds it, not the repo root. A `[[page-name]]` link names a page that exists, or one created in the same pass. `python3 scripts/check_links.py <every page the pass touched>` checks both shapes and exits nonzero on a break; the pass is not done until it exits 0, and the report quotes its summary line.
 - **Strip code spans before a link scan, and never let a fixer edit inside one.** The script already skips them. Inline code and fenced blocks are where logs quote old links: a log line, a changelog entry, a correction naming the path it replaced. Those are the record. A scan that counts them reports false breaks, and a fixer that repairs them rewrites history.
 
+### 7. A Withdrawal Request Sweeps Every Copy
+
+When a third party asks that something not be recorded, the claim survives only as a count: "<N> withheld at the client's request", linked to the moment they asked (the message permalink, the transcript timestamp). The content itself comes out of every copy in one pass: context library, second-brain pages and their raw sources, memory, `outputs/` (ledgers, logs, and state included), drafts, and any tracker entry the user owns.
+
+- **Find every copy before removing any.** Grep the item's distinctive nouns across the whole tree, one noun per query (`references/protocols/evidence-ledger.md` §1), and list each hit. A copy left behind is the claim still on record.
+- **This is the one removal the dated-append rule does not cover.** A strike-through or a "was X" line still records what they asked not to have recorded, so here the withheld line replaces the content, append-only logs included. The withheld line is the dated record.
+- **Report what remains out of reach.** Git history, a shared system the user doesn't own, a message already sent: name each one to the user, who decides what happens next. The run never rewrites history on its own.
+
 ## The Governing Boundary
 
 **READ FREELY, WRITE ON CONFIRM.**

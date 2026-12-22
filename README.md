@@ -7,14 +7,14 @@ Your AI-powered copilot for modern product management. Built for Claude Code.
 Most PMs use AI the same way they use Google: one-off questions, zero context. This system works differently.
 
 - **Context over prompting.** AI is only as good as the context you give it. PM Jarvis organizes your company knowledge, writing styles, stakeholder profiles, and past decisions so every output sounds like it came from someone who actually works there.
-- **Workflows, not chat.** 88 slash commands cover the full PM loop: strategy, research, PRDs, metrics, meetings, launches, prototyping, design, code, knowledge management, retrospectives, and recurring cadence. Each one builds on the others.
+- **Workflows, not chat.** 90 slash commands cover the full PM loop: strategy, research, PRDs, metrics, meetings, launches, prototyping, design, code, knowledge management, retrospectives, and recurring cadence. Each one builds on the others.
 - **Automate the recurring stuff.** Any skill can be wrapped in a scheduled routine that fires on its own, checks its own state, and reports back through a notification. Weekly reviews, backlog grooming, action-item sweeps, and open-loop radar run without you kicking them off.
 - **Ship the draft, then iterate.** Documents are living artifacts. A 1-page PRD that ships Monday beats a 10-page spec that ships never.
 
 ## What You Get
 
 - **Pre-built context library** with templates for company info, writing styles, stakeholder profiles, and strategic frameworks (7 Powers, JTBD, PLG Iceberg, Growth Loops, and more)
-- **88 slash commands** for recurring PM tasks, from PRDs and meeting notes to pricing analysis, design direction, code reviews, and a compounding second-brain wiki
+- **90 slash commands** for recurring PM tasks, from PRDs and meeting notes to pricing analysis, design direction, code reviews, and a compounding second-brain wiki
 - **An automation layer** — routines that run skills on a schedule and report back through provider-agnostic notifiers, so recurring work happens without you
 - **7 sub-agents** for multi-perspective reviews (engineer, designer, executive, legal, UX researcher, skeptic, customer voice)
 - **Persistent memory** that carries facts, feedback, and project state across sessions via a per-turn injection hook
@@ -102,7 +102,7 @@ pm-jarvis/
 ├── LICENSE.md                      # MIT License
 │
 ├── .claude/
-│   └── skills/                     # 88 registered slash commands
+│   └── skills/                     # 90 registered slash commands
 │                                   #   (each has SKILL.md + evals.md + skill-memory.md)
 │
 ├── config/                         # User-configurable settings
@@ -194,7 +194,7 @@ Unlike ChatGPT or regular Claude:
 ### Layers of Context
 
 1. **Project Knowledge** (`context-library/`) - Company info, writing styles, stakeholder profiles, strategy frameworks, and past decisions that apply across all your work
-2. **Skills** (`.claude/skills/`) - 88 registered slash commands for recurring tasks, each with built-in context routing and cross-skill integration
+2. **Skills** (`.claude/skills/`) - 90 registered slash commands for recurring tasks, each with built-in context routing and cross-skill integration
 3. **Sub-Agents** (`sub-agents/`) - 7 specialized reviewers for multi-perspective feedback
 4. **Memory** (`memory/`) - Persistent facts, feedback, and project state carried across sessions, injected each turn via a hook
 5. **Routines** (`routines/`) - Schedules that fire skills on their own and report back through notifiers
@@ -245,7 +245,7 @@ Two rules in `CLAUDE.md` fire on every turn, skill or no skill. Before answering
 
 `references/protocols/prompt-architecture.md` holds the file-shape standard these files answer to: size budgets, canonical section names, and ten conformance checks you can run with grep. A file over its size ceiling keeps every rule and moves its incident history to a sibling rationale file that runs never load and editors read first, so a later simplification can't bring back a failure that was already fixed.
 
-## Available Skills (88 Total)
+## Available Skills (90 Total)
 
 Type `/` in Claude Code to see the autocomplete menu with all commands.
 

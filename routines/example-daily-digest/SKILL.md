@@ -65,7 +65,7 @@ Each of the three skills reads its own context per its own Context Routing Logic
 
 ### 5. Decide (run the chain in order)
 
-Run `meeting-prep` per its definition. Then run `action-sweep` per its definition. Then run `loose-threads` per its definition. Capture each skill's output section — this routine does not reimplement any of their internal logic, it just sequences them and combines what they produce into one digest body. If `meeting-prep` finds no upcoming meeting today, note that plainly and continue to `action-sweep` — a skipped section is not a failed run.
+Run `meeting-prep` per its definition. Then run `action-sweep` per its definition. Then run `loose-threads` per its definition. Capture each skill's output section — this routine does not reimplement any of their internal logic, it just sequences them and combines what they produce into one digest body. If `meeting-prep` finds no upcoming meeting today, note that plainly and continue to `action-sweep` — a skipped section is not a failed run. **Optional fourth step:** where `{{PROJECT_PLAN_DB}}` is set, run `project-signals` per its definition last; its appends pass the autonomy gate in step 6. If the plan store is retired, pause this step with one dated entry in `routines/<your-routine>/rationale.md` saying why — the skill stays.
 
 ### 6. Execute
 
@@ -134,7 +134,7 @@ This is a routine wrapper, not a skill — it has no `evals.md` of its own, and 
 
 ## Cross-Skill Links
 
-- **Orchestrates:** `meeting-prep`, `action-sweep`, `loose-threads` — in that order
+- **Orchestrates:** `meeting-prep`, `action-sweep`, `loose-threads` — in that order; `project-signals` optionally last
 - **Setup:** `setup/routine-setup.md` walks through copying and adapting this routine
 - **Reply handling:** `.claude/skills/routine-responder/` turns this routine's notification thread into a two-way conversation
 - **Protocol:** `references/protocols/routines.md` (scheduling discipline), `references/protocols/notifications.md` (notifier contract)

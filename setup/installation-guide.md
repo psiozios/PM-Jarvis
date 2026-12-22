@@ -134,6 +134,9 @@ Fill out these files to personalize the system for your company and preferences:
 | `config/house-style.md` | Writing voice rules (word choice, punctuation, tone) |
 | `config/persona.md` | Interaction style (directness, challenge level, verbosity) |
 | `{{OPERATING_PRINCIPLES_DOC}}` | Replace this token across the repo with the path or link of your operating-principles doc (MVP scope, launch and done definitions, product goals). Leave it if you have none; skills skip it |
+| `{{VERBAL_ONLY_TOPICS}}` | Replace with the topics whose figures are never written anywhere, memory included (`references/protocols/freshness-provenance.md` rule 8). Leave it if you have none |
+| `{{DIGEST_CHANNEL}}` | Replace with the team channel `/team-digest` drafts for. Leave it until you use that skill |
+| `{{PROJECT_PLAN_DB}}` | Replace with your project plan store, the one with project and milestone rows and a Signals field. `/project-signals` appends to that field only. Leave it if you have none; the daily routine skips the step |
 | `context-library/design-system.md` | Where your front-end code keeps its tokens, type, components, and icons, so product mockups match the shipping UI |
 | `config/write-surfaces.md` | Which of your own stores take a draft written in place, and which stay propose-first |
 | `context-library/business-info-template.md` | Your product, market, and company details |

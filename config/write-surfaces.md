@@ -26,6 +26,7 @@ Per-surface write mode for stores the user owns. Read the surface's row before a
 | `<REVIEWS_STORE>`, the user's own review entries (week, month, quarter) | `draft-in-place` | Empty fields of the period's entry; deduped forward shells; links between entries | Goal, project, and status changes; any field already filled |
 | `<TASK_TRACKER>` | `propose` | — | Every create, edit, and close |
 | `<DOCS_HUB>` | `propose` | — | Every write |
+| `{{PROJECT_PLAN_DB}}`, the Signals field on project and milestone rows (`/project-signals`) | `propose` | — | Every append; no other field is ever written, owners included |
 | `context-library/`, `memory/` | `propose` | — | Every write |
 
 To change a surface, edit its Mode cell, and name the limits in the next two cells. A row set to `draft-in-place` is also the standing approval an unattended routine needs to write that surface (`references/protocols/routines.md` discipline #7).

@@ -35,3 +35,13 @@ A `skill-memory.md` entry is a journal note until it changes what the skill actu
 3. Only entries that change method require this propagation. An entry that's purely an observation ("context source X was unusually rich this run") stays in `skill-memory.md` alone.
 
 This closes the loop the four-category floor implies: informal self-check (SKILL.md) → formal eval (evals.md) → improvement journal (skill-memory.md) → back into SKILL.md and evals.md. Without step 3, the journal accumulates insight the skill never actually learns from.
+
+### A Blessed Rewrite Is the Bar
+
+When the user rewrites a skill's output and calls the rewrite the standard, the skill aims at that rewrite. A description of the rewrite is not a substitute for it.
+
+1. **Store it verbatim** as `.claude/skills/<skill>/references/exemplar.md`. Don't tidy, shorten, or anonymize it beyond what the user asks. Keep one exemplar per skill. A newer blessed rewrite replaces it in place; git holds the old text, and a dated skill-memory entry says what moved.
+2. **Under it, a numbered "What the rewrite changed" list.** Each item names one difference between the skill's draft and the rewrite: order, tiering, labeling, what was cut, how a line is attributed. Compare shape as well as facts, because a draft can get every fact right and still lose on shape.
+3. **Read it before every compose.** The skill's `SKILL.md` points at it from the composing step, with that trigger. Each list item that changes method is propagated per the loop above.
+
+The user calling a rewrite the standard is the confirmation, the same way a ruling is (`references/protocols/surfacing.md` §6), so no second confirmation is needed before the exemplar is written.

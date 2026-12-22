@@ -2,9 +2,9 @@
 
 **Principle: STATUS STALES FASTEST — NEVER BAKE A POINT-IN-TIME FACT INTO A STANDING DOCUMENT.**
 
-This protocol is generic governance, not a personal voice rule — it applies to any workspace, any user. It has two halves: Side A is the six rules themselves (documented here, optionally mirrored into memory as `feedback_` entries). Side B is how these rules get enforced automatically, via a fifth universal eval check.
+This protocol is generic governance, not a personal voice rule — it applies to any workspace, any user. It has two halves: Side A is the eight rules themselves (documented here, optionally mirrored into memory as `feedback_` entries). Side B is how these rules get enforced automatically, via a fifth universal eval check.
 
-## Side A: The Six Rules
+## Side A: The Eight Rules
 
 ### 1. Never hardcode point-in-time status
 
@@ -56,6 +56,29 @@ A mechanical value is never typed. Each one has a source that is not the agent's
 - **A link comes from a fetch before writing.** A URL is copied from the tool response that returned the item, never rebuilt from an ID or remembered. A local link is checked by `python3 scripts/check_links.py <files>`, which prints a summary line and exits nonzero on any break.
 - **A gate reads the exit code.** Ingest is not done until the link check over every page it touched exits 0 (`references/protocols/knowledge-capture.md` §6). A run-log check failed nine runs in a row while the value it checked was typed by hand.
 
+### 7. A source change re-checks every claim built on it
+
+When a source is swapped, corrected, or re-read from a better copy, every claim that rests on it gets re-checked. One ledger row per claim goes in `outputs/ledgers/source-recheck-<source>-<date>.md`. Each row carries exactly one label, and each label has one fixed edit:
+
+| Label | Means | Edit |
+|-------|-------|------|
+| `confirmed` | The new source says the same | None |
+| `corrected` | The new source says otherwise | A dated correction beside the original: "was X; Y as of `<DATE>`, per `<source>`" (rule 2) |
+| `inference` | No source states it; it follows from ones that do | Kept, labeled as inference where it stands |
+| `unverified` | No source supports it after the window read below | Kept, with the reason it could not be verified |
+| `stale` | True once, no longer checkable as current | Kept, stamped "as of `<DATE>`" |
+
+- **Quotes are never rewritten.** A quote the new source contradicts keeps its words. The correction sits beside it. A record works the same way: its original stays, with the dated correction next to it.
+- **A failed search is not evidence.** Before labeling a claim `unverified`, read the window around the moment it came from: the minutes either side in the transcript, the messages around it in the thread, the meeting's other notes. Searches miss what a read of the window finds.
+- **Resolve a lookalike name by the record's account, never the transcript token.** A transcribed name that resembles two people or two customers is resolved by the account the record belongs to, not by spelling.
+- **Counts come off the ledger by command** (rule 6), per label.
+
+### 8. Spoken estimates stay spoken
+
+A date someone says aloud is written as theirs and as an estimate: `<name> estimated <date>`. It is never written as committed. That rules out any verb or label that reads as committed, and it rules out moving the date into a field that means "committed". It becomes committed only when a written source commits to it.
+
+**Some figures are never written at all.** `{{VERBAL_ONLY_TOPICS}}` lists the topics whose figures stay spoken. A figure on one of those topics goes into no file, no draft, no tracker, and no memory entry. Write "discussed verbally" or leave it out. Never paraphrase it, round it, or derive a date or number from it, because a derived figure discloses the same thing. Leave the slot as-is if there are none.
+
 ## Side B: Eval Enforcement
 
 `references/protocols/skill-evals.md` already carries four universal checks (E4-E7: no AI slop, house style, human-sounding, context-grounded) that every skill's `evals.md` inherits verbatim. This protocol adds a **fifth universal check — durability** — for any skill whose output is a document meant to persist or be shared, not a one-off draft consumed once.
@@ -68,7 +91,7 @@ See `templates/skill-evals-template.md` for the exact wording as it appears wire
 
 ## Durable Enforcement (Optional Memory Mirror)
 
-Like the commitment-gate and routines protocols, these six rules can be mirrored as `feedback_` memory entries via the format in `memory/feedback_example.md`, so the per-turn hook reinforces them even outside a session actively producing a shared document.
+Like the commitment-gate and routines protocols, these eight rules can be mirrored as `feedback_` memory entries via the format in `memory/feedback_example.md`, so the per-turn hook reinforces them even outside a session actively producing a shared document.
 
 This protocol seeds **no real `feedback_` entry** — asserting one before the user has a concrete document or workspace to apply it to would itself violate rule #1 (a hardcoded, unearned claim). When the user's first shared, living document goes into `context-library/` or `context-library/second-brain/`, propose the relevant mirror per the knowledge-capture protocol (propose, don't auto-write).
 

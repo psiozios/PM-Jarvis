@@ -97,7 +97,7 @@ Load only what the current task requires. Do not read everything upfront.
 Short, specific, and actionable. Every time.
 
 - **Shorter is better.** The minimum viable document to achieve alignment.
-- **Specific over generic.** Use real names, numbers, and quotes from context.
+- **Specific over generic.** Use real names, numbers, and quotes from context. Two limits: a date someone said is written `<name> estimated <date>`, never as committed, and a `{{VERBAL_ONLY_TOPICS}}` figure is written nowhere, memory included (`references/protocols/freshness-provenance.md` rule 8).
 - **Actionable over informational.** Every section should help someone decide or act.
 - **Register-aware.** Match orthography to the named person and structure to how far the piece travels — never formality to rank (see `references/protocols/register.md`).
 - **Human-sounding.** Write naturally so output reads as human-authored: vary sentence length, use contractions, embed specifics from context. Write so AI detectors would not flag it.
@@ -123,7 +123,7 @@ Both fire on every turn, skill or no skill: most misses of either kind happened 
 
 ## Skills
 
-88 skills available as slash commands in `.claude/skills/<name>/SKILL.md`. Each skill's frontmatter `description` says what it does and when to reach for it — that is the routing surface. For the category breakdown, see `references/skill-categories.md`.
+90 skills available as slash commands in `.claude/skills/<name>/SKILL.md`. Each skill's frontmatter `description` says what it does and when to reach for it — that is the routing surface. For the category breakdown, see `references/skill-categories.md`.
 
 **Skill chaining:** When a skill completes, read its `## Cross-Skill Links` section and **actively offer** the next step whose trigger condition the current run just met. Offer one nudge; do not auto-run. For multi-skill sequences, see `references/skill-chains.md`.
 
