@@ -70,15 +70,15 @@ Only when every append in the run file is confirmed, write `outputs/state/.last-
 Each appended line:
 
 ```
-<YYYY-MM-DD> — <one fact> — <source deep link>
+<YYYY-MM-DD>: <one fact> (<source deep link>)
 ```
 
 The run file:
 
 ```markdown
-# Project Signals Run — <DATE> (since <POINTER>)
+# Project Signals Run: <DATE> (since <POINTER>)
 
-**Swept:** <sources that answered>  **Unavailable:** <source — reason; "none">
+**Swept:** <sources that answered>  **Unavailable:** <source, reason; "none">
 
 ## Planned appends
 | # | Row (project / milestone) | Line | Status: planned / confirmed / failed |
@@ -87,7 +87,7 @@ The run file:
 | Row | Field | Row says | Source says | Links |
 
 ## Unmatched
-- <fact> — <why no single row> — <link>
+- <fact>: <why no single row> (<link>)
 ```
 
 ## Output Quality Self-Check

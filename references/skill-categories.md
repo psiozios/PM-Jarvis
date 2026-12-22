@@ -2,7 +2,7 @@
 
 Extracted from the always-on core (`CLAUDE.md`) — a lookup table, not a rule. Read it when you need the shape of the library rather than a specific skill. For routing to one skill, the frontmatter `description` is the surface; for multi-skill sequences, see `references/skill-chains.md`.
 
-90 skills, in `.claude/skills/<name>/SKILL.md`.
+92 skills, in `.claude/skills/<name>/SKILL.md`.
 
 | Category | Count | Coverage |
 |----------|-------|----------|
@@ -12,8 +12,8 @@ Extracted from the always-on core (`CLAUDE.md`) — a lookup table, not a rule. 
 | Product Analysis | 13 | Impact sizing, experiments, retention, pricing, root cause |
 | Prototyping & Design | 6 | Design direction, prototypes, wireframes, feedback loops |
 | Competitive Intelligence | 2 | Competitor analysis, sales battlecards |
-| Development & Execution | 18 | Tickets, launches, sprints, code, execution plans, grooming, refinement |
-| Automation & Cadence | 11 | Action sweeps, radar, outside-in and warehouse upside scans, periodic-review cascade, read-aheads, team digests, project-plan signals, routine replies |
+| Development & Execution | 19 | Tickets, launches, sprints, sprint changeover, code, execution plans, grooming, refinement |
+| Automation & Cadence | 12 | Action sweeps, radar, outside-in and warehouse upside scans, periodic-review cascade, read-aheads, team digests, project-plan signals, the decision log, routine replies |
 | Learning & Growth | 1 | Technical PM education |
 | Knowledge Management | 2 | Compounding second-brain wiki, chat ingestion |
 | Fun | 1 | Devil's advocate reviewer |

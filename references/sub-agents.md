@@ -1,6 +1,6 @@
 # Sub-Agents
 
-7 reviewer personas for multi-perspective feedback. Each is defined in `sub-agents/`.
+7 reviewer personas for multi-perspective feedback. Each is defined in `sub-agents/`. The worker agent routines spawn is separate, see Worker Agent below.
 
 ## What Every Persona Owes
 
@@ -43,3 +43,13 @@ When spawning sub-agents for review:
 Pick by what the output is for. **A panel whose disagreements you need is spawned; two or three lenses you want applied to a draft are read in-session.** Neither is a default: state which you used. The cost side is `references/capabilities.md`; a per-item fan-out is a different shape again, see below.
 
 **A fixed panel is not a per-item fan-out.** The seven personas above are a bounded set reading one document, and each returns a perspective the others cannot. Spawning one agent per candidate down a list of thirty is a different shape with a different cost — see the spawn gate in `references/capabilities.md` before building one.
+
+## Worker Agent
+
+The personas are prompts that read one document. `.claude/agents/` holds agent definitions the runtime loads by name, each with its own tool limits.
+
+| Agent | File | Use |
+|-------|------|-----|
+| `routine-worker` | `.claude/agents/routine-worker.md` | Every agent a routine spawns, including the pre-send scorer and agents its chained skills spawn. All tools except the shell (`references/protocols/routines.md` discipline #11) |
+
+It takes no persona and gives no verdict. What it hands back is checked the way a persona's finding is (Spawning Protocol, item 5). Agent files are read at session start, so restart the session after adding or editing one.

@@ -2,7 +2,7 @@
 skill: pre-mortem
 archetype: Document-Writer
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /pre-mortem
@@ -35,7 +35,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 |----|-------|----------|
 | E7 | Context-grounded | Specific over generic, per `CLAUDE.md` Output Philosophy — real names, numbers, and quotes from context, not placeholder language. **Spot-check the claims against the cited sources**; where a source cannot be reached, score N/A and name it rather than passing on plausibility |
 | E8 | Risks categorized | Risks organized by type: technical, organizational, market, execution |
-| E9 | Likelihood and impact rated | Each risk has explicit likelihood (high/med/low) and impact rating |
+| E9 | Likelihood and impact rated | Each risk has explicit likelihood (high/med/low) and impact rating, with the impact key stated. The Risk Register Summary follows `references/protocols/risk-section.md`: five columns, four statuses, a Revisit if and a named person on every accepted row |
 
 ### Completeness & Context
 

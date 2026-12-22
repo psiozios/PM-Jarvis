@@ -2,7 +2,7 @@
 skill: prd-lite
 archetype: Document-Writer
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /prd-lite
@@ -41,7 +41,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E10 | Scope boundaries clear | What's in and what's out are explicitly stated |
+| E10 | Scope boundaries and risks clear | What's in and what's out are explicitly stated. Biggest Risks holds at most two rows, in the format of `references/protocols/risk-section.md` |
 | E11 | Next steps defined | Clear next actions with owners listed |
 | E12 | Cross-skill link offered | Suggests logical next skill (e.g., /prd-draft for full spec, /impact-sizing for sizing) |
 

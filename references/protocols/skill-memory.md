@@ -40,8 +40,9 @@ This closes the loop the four-category floor implies: informal self-check (SKILL
 
 When the user rewrites a skill's output and calls the rewrite the standard, the skill aims at that rewrite. A description of the rewrite is not a substitute for it.
 
-1. **Store it verbatim** as `.claude/skills/<skill>/references/exemplar.md`. Don't tidy, shorten, or anonymize it beyond what the user asks. Keep one exemplar per skill. A newer blessed rewrite replaces it in place; git holds the old text, and a dated skill-memory entry says what moved.
+1. **Store it verbatim** as `.claude/skills/<skill>/references/exemplar.md`. Don't tidy, shorten, or anonymize it beyond what the user asks. Keep one live exemplar per skill, at the top of the file. A newer one takes its place, and the one it replaces moves below under "Earlier exemplars", dated, as a record and never as the bar. A dated skill-memory entry says what moved.
 2. **Under it, a numbered "What the rewrite changed" list.** Each item names one difference between the skill's draft and the rewrite: order, tiering, labeling, what was cut, how a line is attributed. Compare shape as well as facts, because a draft can get every fact right and still lose on shape.
 3. **Read it before every compose.** The skill's `SKILL.md` points at it from the composing step, with that trigger. Each list item that changes method is propagated per the loop above.
+4. **The exemplar follows what the user posts.** When the same edit to a draft shows up twice, propose changing the exemplar itself. Show the new exemplar text in full and the "What the rewrite changed" items it adds or retires. Flagging the edit for review is not that proposal, because the next draft is still built from the old shape. On the user's yes, swap the exemplar as in item 1 and move `SKILL.md` and `evals.md` with it in the same pass.
 
-The user calling a rewrite the standard is the confirmation, the same way a ruling is (`references/protocols/surfacing.md` §6), so no second confirmation is needed before the exemplar is written.
+The user calling a rewrite the standard is the confirmation, the same way a ruling is (`references/protocols/surfacing.md` §6), so no second confirmation is needed before the exemplar is written. A change proposed under item 4 is the assistant's reading of the edits, so it waits for the user's yes.

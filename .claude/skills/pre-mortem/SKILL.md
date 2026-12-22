@@ -35,6 +35,7 @@ When this skill is invoked, immediately check:
 
 | Source | Files/Folders | Search Terms | What to Extract |
 |--------|---------------|--------------|-----------------|
+| Project page | `{{PROJECT_PLAN_DB}}`, or PRD section 4 where the project has no page | the risk table | Every row and its status, accepted and closed ones included (`references/protocols/risk-section.md`) |
 | PRD | `context-library/prds/*.md` | initiative name, risks, assumptions, dependencies | Known risks and assumptions already documented |
 | Launch Plans | `context-library/launches/*.md` | initiative name, go-live, rollout plan | Timeline, scope, critical path |
 | Meeting Notes | `context-library/meetings/*.md` | initiative name, "risk", "blocker", "concern", "worried" | Risks already surfaced in conversations |
@@ -42,7 +43,7 @@ When this skill is invoked, immediately check:
 | Strategy | `context-library/strategy/*.md` | initiative name, strategic context | Strategic assumptions underpinning the initiative |
 
 **Context Priority:**
-1. PRD risks and assumptions section FIRST
+1. The project's risk table and the PRD's assumptions FIRST
 2. Launch plan critical path SECOND
 3. Meeting notes with surfaced concerns THIRD
 4. Strategic assumptions FOURTH
@@ -172,6 +173,8 @@ For each major risk cluster, assign:
 - **Watch:** Monitor closely. Build an early warning signal.
 - **Accept:** Known risk we're consciously deciding to live with.
 
+Priority ranks the session. The register uses the shared format and its four statuses: read `references/protocols/risk-section.md` before filling it. Immediate and Watch risks go in as `open`, or `mitigating` once a named person is reducing them. Accept becomes `accepted` only when someone with the authority to live with it has said so, with a Revisit if.
+
 ---
 
 ### Phase 5: Build Mitigations (15-20 min)
@@ -220,11 +223,7 @@ Close with an honest go/no-go assessment:
 
 ## Pre-Existing Risks (from PRD/launch plan)
 
-[Pull from PRD risks section and launch plan — these were already known]
-
-| Risk | Current mitigation | Status |
-|------|-------------------|--------|
-| [Risk] | [Mitigation] | [On track / At risk / Unmitigated] |
+[The rows already on the project's risk table, copied as they stand on [date], same columns as the register below. Add known risks from the launch plan that have no row yet.]
 
 ---
 
@@ -259,6 +258,8 @@ Close with an honest go/no-go assessment:
 
 **Risk:** [Description]
 **Why we're accepting it:** [Rationale]
+**Accepted by:** [Name, date, link to the decision log entry. Until someone has, the row stays open]
+**Revisit if:** [Event or date that reopens it]
 **Monitoring:** [Any passive monitoring we'll do]
 
 [Repeat for each Accepted risk]
@@ -267,9 +268,11 @@ Close with an honest go/no-go assessment:
 
 ## Risk Register Summary
 
-| Risk | Category | Priority | Owner | Mitigation deadline |
-|------|----------|----------|-------|---------------------|
-| [Risk] | [Cat] | [Priority] | [Name] | [Date] |
+Impact key: High = [what High means here] · Medium = [...] · Low = [...]
+
+| Risk | Rating (impact x likelihood) | Status | If it happens | Revisit if |
+|------|------------------------------|--------|---------------|------------|
+| [Cause], so [consequence] for [whom] | [High] x [Medium] | [open / mitigating, [name], [date] / accepted] | Notice: [signal]. Do: [action], [who] (or "Fallback missing") | [event or date; required when accepted] |
 
 ---
 
@@ -318,7 +321,9 @@ If you're doing this solo, use these prompts to force honest thinking:
 
 **Pre-mortem outputs:**
 - Active work: `outputs/pre-mortems/pre-mortem-[initiative]-[date].md`
-- Mitigations get added to launch checklist in `context-library/launches/`
+- Mitigations get added to launch checklist in `context-library/launches/`, as plain task lines with an owner
+- Register rows go to the project page as a proposal, where they stay live after the session (`references/protocols/risk-section.md`)
+- Accepted risks: who accepted each one -> `/decision-log`
 - Immediate risk decisions → log in `outputs/decisions/`
 
 ---
@@ -327,6 +332,7 @@ If you're doing this solo, use these prompts to force honest thinking:
 
 - `/prd-draft` -> before the session, when the assumptions to attack are not written down
 - `/launch-checklist` -> after the session, to embed mitigations as dated checklist items
+- `/decision-log` -> when someone accepted a risk in the session, to record who and why
 - `/decision-doc` -> when the output is a go/no-go that needs its rationale recorded
 - `/experiment-decision` -> when the risk is best handled by testing with kill criteria
 - `/status-update` or `/board-deck` -> when the risk register needs communicating upward
@@ -342,6 +348,7 @@ Before delivering the pre-mortem output, verify:
 - [ ] **Priority assigned to every risk:** Every surfaced risk is Immediate / Watch / Accept — none left unprioritized
 - [ ] **Immediate risks have specific mitigations:** Prevention, detection, and response plan — not "be careful"
 - [ ] **Owners assigned:** Every Immediate mitigation has a name, not just "the team"
+- [ ] **Register in the shared format:** Impact key stated, no blank If it happens, every accepted row has a Revisit if and a named person who accepted it
 - [ ] **Go/no-go recommendation made:** Clear statement on whether to proceed, with conditions if needed
 - [ ] **Output file saved:** Saved to `outputs/pre-mortems/pre-mortem-[initiative]-[date].md`
 

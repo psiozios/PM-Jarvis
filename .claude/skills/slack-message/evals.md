@@ -2,7 +2,7 @@
 skill: slack-message
 archetype: Communication-Draft
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /slack-message
@@ -44,6 +44,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | E10 | CTA in final sentence | Clear ask or call-to-action in the closing — not just information |
 | E11 | Context sufficient for reader | Reader can understand and act without opening other documents |
 | E12 | Thread-ready | If it's a reply, acknowledges the thread context before adding new info |
+| E13 | Peer ask leads with a position | A request for a peer's expertise opens with what we'd do and what is already checked, then puts the one open point as a choice between options (`references/protocols/register.md`). FAIL on an open "how should we handle this?" and on a question a lookup could have answered. N/A when the message asks for no expertise |
 
 ## Scoring
 

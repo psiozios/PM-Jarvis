@@ -1,11 +1,11 @@
 ---
 name: launch-checklist
-description: Build the launch checklist for a feature or product — pre-launch prep, launch-day execution, post-launch monitoring — sized for a small feature, a major launch, or a regulatory release, with owners, dependencies, dates, and the critical path that cannot slip. Saved to the launches folder.
+description: Build a plain launch checklist for a feature or product, one line per task with its owner, grouped by date, for a small feature, a major launch, or a regulatory release. Reports the critical path, kill thresholds, and whether the date holds in chat. `--testplan` writes a test plan.
 user-invocable: true
 disable-model-invocation: false
 ---
 
-Generate comprehensive launch checklist ensuring nothing falls through the cracks. Covers pre-launch prep, launch execution, and post-launch monitoring.
+Turns a launch into one short list people can tick off, covering pre-launch prep, launch day, and post-launch monitoring. The thinking behind the list goes in the chat reply, and the risks go on the project page.
 
 ## Quick Start
 
@@ -18,8 +18,8 @@ Generate comprehensive launch checklist ensuring nothing falls through the crack
 1. Tell me what you are launching (feature name, PRD link, or description)
 2. I check the PRD, past launches, and stakeholder profiles for context
 3. I ask about launch type: **Small feature**, **Major launch**, or **Regulatory product**
-4. I generate a prioritized checklist with owners, dependencies, and due dates
-5. I identify the critical path so you know what cannot slip
+4. I work out the critical path, the kill thresholds, and whether the date holds
+5. I write a plain checklist grouped by date, and give you the rest in chat
 
 **Example:** "Create a launch checklist for the checkout redesign, targeting March 15"
 
@@ -34,12 +34,29 @@ Generate comprehensive launch checklist ensuring nothing falls through the crack
 2. `context-library/launches/` - Past launch checklists (learn from history)
 3. `context-library/strategy/` - GTM approach, stakeholders
 4. `context-library/stakeholder-*.md` - Who needs to be involved
-5. `templates/launch-checklist-template.md` - Base template (if exists)
+5. `templates/launch-checklist-template.md` - The shape of the checklist
 6. `{{OPERATING_PRINCIPLES_DOC}}` - What counts as launched and done here. While it is a working draft, apply it, but never present it as settled process
+7. The project's risk table: its page in `{{PROJECT_PLAN_DB}}`, or PRD section 4 where it has no page there (`references/protocols/risk-section.md`)
+8. `references/launch-coverage.md` (this skill's own) - The task catalog, read in Step 2 when choosing what this launch needs
 
 ---
 
 For live tool data (task tracker, chat platform, issue tracker, metrics source), route through `references/mcp-routing.md` — read it when the task wants data no local file holds. All sources degrade to the files above when a tool is not connected. A source that is connected but fails — an expired credential, a revoked scope, an OAuth refresh with no browser — is reported unavailable by name with its reason and never listed among the sources swept (`references/protocols/source-preflight.md`).
+
+## Binding Rules
+
+**The checklist is plain.** These bind the checklist file. `--testplan` output keeps its own tables.
+
+- **One line per task, then ` - Owner`.** Nothing else on the line: `- [ ] Rollback rehearsed - [Owner]`. One owner per task, by name. Where only the function is known, write its lead ("Support lead") and ask for the name in chat. Never "TBD".
+- **Four groups, in this order:** Done, By [date] (one group per date that matters), Launch day, After launch.
+- **20 to 35 lines at every launch size,** headings counted, blank lines not. Over that, merge tasks one owner does together, and offer the rest for the tracker.
+- **No IDs, priority tags, dependency chains, citations, or tables.**
+
+**The analysis is still done, and it stays out of the file.** The critical path, the kill thresholds, and the date check decide which date group a task lands in. They reach the user in the chat reply (Step 5).
+
+**Risks go to the project page.** Read `references/protocols/risk-section.md` when the run finds, changes, or accepts a risk. The checklist carries the task that reduces a risk, never the risk itself. An accepted risk is a row in the project's risk table and an entry in the decision log.
+
+**No launch with an `open` high-impact risk.** The go/no-go answer is no while the table holds one, and the reply names it.
 
 ## Workflow
 
@@ -51,257 +68,29 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - Rollout plan (A/B test, % rollout, full launch)
 - Target launch date
 - Stakeholders involved
+- Kill criteria and rollback owner
 
-**Determine checklist size:**
-- **Small feature:** 20-30 items, 2 week timeline
-- **Major launch:** 50-70 items, 4 week timeline
-- **Regulatory product:** 70-100 items, 6+ week timeline
-
----
-
-### Step 2: Generate Checklist
-
-Create file: `outputs/launches/[feature-name]-launch-checklist.md`
-
-**Template Structure:**
-
-```markdown
----
-feature: [Feature name]
-prd: [Link to PRD]
-launch_date: YYYY-MM-DD
-launch_type: [A/B test / Staged rollout / Full launch]
-risk_level: [Low / Medium / High]
----
-
-# Launch Checklist: [Feature Name]
-
-**Target Launch:** [Date]
-**Rollout Strategy:** [Strategy]
-**Owner:** [PM Name]
+**Determine launch size.** It sets the lead time and the areas to cover, never the length of the list:
+- **Small feature:** 2 week timeline
+- **Major launch:** 4 week timeline
+- **Regulatory product:** 6+ week timeline
 
 ---
 
-## Pre-Launch: T-4 Weeks
+### Step 2: Work Out the Plan
 
-### Product & Design
-- [ ] [P0] PRD reviewed by all stakeholders - **Owner:** PM
-- [ ] [P0] Design finalized and approved - **Owner:** Design
-- [ ] [P1] User flows documented - **Owner:** Design
-- [ ] [P1] Accessibility requirements defined - **Owner:** Design
-- [ ] [P1] Design QA complete - **Owner:** Design
+Working notes only. Nothing in this step is printed on the checklist.
 
-### Engineering
-- [ ] [P0] Technical design doc approved - **Owner:** Eng Lead
-- [ ] [P0] Engineering estimates validated - **Owner:** Eng Lead
-- [ ] [P0] Dependencies identified and scheduled - **Owner:** Eng
-- [ ] [P0] API contracts defined (if applicable) - **Owner:** Eng
-- [ ] [P1] Database schema reviewed - **Owner:** Eng
+**Pick the tasks** from `references/launch-coverage.md` and the PRD, covering engineering, design, legal, support, sales, marketing, and comms where the launch touches them.
 
-### Legal & Compliance
-- [ ] [P0] Legal review initiated - **Owner:** Legal
-- [ ] [P0] Privacy impact assessment complete - **Owner:** Legal/Privacy
-- [ ] [P1] ToS/Privacy Policy updates drafted (if needed) - **Owner:** Legal
-- [ ] [P1] Compliance requirements documented - **Owner:** Compliance
-- [ ] [P0] Security review scheduled - **Owner:** Security
-
-### Analytics & Data
-- [ ] [P0] Success metrics defined (STEDII framework) - **Owner:** PM
-- [ ] [P0] Analytics instrumentation plan - **Owner:** Data/Eng
-- [ ] [P1] Dashboards mocked up - **Owner:** PM/Data
-- [ ] [P0] Kill criteria established - **Owner:** PM
-- [ ] [P1] Data retention policy defined - **Owner:** Legal/Data
-
----
-
-## Pre-Launch: T-2 Weeks
-
-### Quality & Testing
-- [ ] [P0] QA test plan created - **Owner:** QA
-- [ ] [P0] Unit tests written and passing - **Owner:** Eng
-- [ ] [P0] Integration tests passing - **Owner:** Eng
-- [ ] [P0] E2E tests passing - **Owner:** QA
-- [ ] [P1] Performance testing complete - **Owner:** Eng/QA
-- [ ] [P0] Security testing complete - **Owner:** Security
-- [ ] [P1] Accessibility testing complete - **Owner:** QA/Design
-- [ ] [P1] Cross-browser/device testing - **Owner:** QA
-
-### Beta & Early Access
-- [ ] [P1] Beta users identified (if applicable) - **Owner:** PM
-- [ ] [P1] Beta cohort configured - **Owner:** Eng
-- [ ] [P1] Beta feedback mechanism set up - **Owner:** PM
-- [ ] [P2] Early access partners notified - **Owner:** PM/Partnerships
-
-### Documentation
-- [ ] [P1] User-facing docs drafted - **Owner:** Docs/PM
-- [ ] [P1] FAQ created - **Owner:** PM/Support
-- [ ] [P1] Help center articles written - **Owner:** Docs
-- [ ] [P1] API documentation updated (if applicable) - **Owner:** Eng
-- [ ] [P2] Internal knowledge base updated - **Owner:** PM
-
-### Support & Success
-- [ ] [P0] Support team briefed - **Owner:** PM/Support
-- [ ] [P1] Support playbook created - **Owner:** Support
-- [ ] [P1] CS team enablement session - **Owner:** PM/CS
-- [ ] [P0] Escalation path defined - **Owner:** Support
-
-### Sales & Marketing
-- [ ] [P1] Sales enablement materials prepared - **Owner:** PM/Sales
-- [ ] [P1] One-pager/pitch deck created - **Owner:** PM/Marketing
-- [ ] [P1] Demo environment ready - **Owner:** Eng/Solutions
-- [ ] [P0] Pricing finalized (if new SKU) - **Owner:** PM/Finance
-- [ ] [P1] Marketing assets created - **Owner:** Marketing
-
-### Rollout Plan
-- [ ] [P0] Rollout strategy finalized - **Owner:** PM
-- [ ] [P0] Feature flags configured - **Owner:** Eng
-- [ ] [P0] % rollout schedule defined - **Owner:** PM
-- [ ] [P0] Rollback plan documented - **Owner:** Eng/PM
-- [ ] [P0] Rollback criteria established - **Owner:** PM
-
----
-
-## Launch Week: T-0
-
-### Final Checks
-- [ ] [P0] All stakeholders signed off - **Owner:** PM
-- [ ] [P0] Code freeze (if applicable) - **Owner:** Eng Lead
-- [ ] [P0] Final regression testing - **Owner:** QA
-- [ ] [P1] Load testing complete - **Owner:** Eng
-- [ ] [P0] Launch checklist reviewed with team - **Owner:** PM
-
-### Monitoring & Operations
-- [ ] [P0] Dashboards live and tested - **Owner:** Data/Eng
-- [ ] [P0] Alerts configured - **Owner:** Eng
-- [ ] [P0] On-call rotation set - **Owner:** Eng Lead
-- [ ] [P0] Incident response plan ready - **Owner:** Eng/PM
-- [ ] [P0] Rollback runbook accessible - **Owner:** Eng
-
-### Communications
-- [ ] [P1] Internal announcement drafted - **Owner:** PM
-- [ ] [P1] Customer communication drafted - **Owner:** PM/Marketing
-- [ ] [P1] Email/in-app message scheduled - **Owner:** Marketing/PM
-- [ ] [P2] Blog post ready (if applicable) - **Owner:** Marketing
-- [ ] [P2] Social media posts queued - **Owner:** Marketing
-- [ ] [P2] Press release (if major launch) - **Owner:** Comms
-
-### Launch Day
-- [ ] [P0] Feature flag enabled (or % rollout started) - **Owner:** Eng
-- [ ] [P0] Metrics monitored in real-time - **Owner:** PM/Data
-- [ ] [P0] Support monitoring Zendesk/Intercom - **Owner:** Support
-- [ ] [P0] Team available for issues - **Owner:** All
-- [ ] [P1] Launch comms sent - **Owner:** Marketing/PM
-
----
-
-## Post-Launch: T+1 Week
-
-### Monitoring & Triage
-- [ ] [P0] Metrics reviewed daily - **Owner:** PM
-- [ ] [P0] User feedback collected - **Owner:** PM/Support
-- [ ] [P0] Bug triage process active - **Owner:** Eng/PM
-- [ ] [P0] Performance monitoring - **Owner:** Eng
-- [ ] [P0] No critical bugs blocking users - **Owner:** Eng/QA
-
-### Communication
-- [ ] [P1] Stakeholder update sent (early results) - **Owner:** PM
-- [ ] [P1] Support team debrief - **Owner:** PM/Support
-- [ ] [P1] Sales/CS team update - **Owner:** PM
-- [ ] [P2] Early wins documented and shared - **Owner:** PM
-
-### Iteration
-- [ ] [P1] User feedback synthesized - **Owner:** PM
-- [ ] [P0] High-priority bugs prioritized - **Owner:** PM/Eng
-- [ ] [P1] Quick wins identified - **Owner:** PM
-- [ ] [P2] V1.1 backlog created - **Owner:** PM
-
----
-
-## Post-Launch: T+4 Weeks
-
-### Impact Review
-- [ ] [P0] Metrics vs targets analyzed - **Owner:** PM
-- [ ] [P1] A/B test results (if applicable) - **Owner:** PM/Data
-- [ ] [P0] User adoption measured - **Owner:** PM/Data
-- [ ] [P0] Success criteria met/missed - **Owner:** PM
-- [ ] [P1] Run `/feature-results` for deep analysis - **Owner:** PM
-
-### Documentation
-- [ ] [P1] Lessons learned captured - **Owner:** PM
-- [ ] [P1] What went well / what didn't - **Owner:** Team
-- [ ] [P2] Process improvements identified - **Owner:** PM/Eng Lead
-- [ ] [P0] Post-mortem (if issues) - **Owner:** PM/Eng
-
-### Next Steps
-- [ ] [P1] Iteration roadmap defined - **Owner:** PM
-- [ ] [P2] V2 scoped (if applicable) - **Owner:** PM
-- [ ] [P1] Success communicated broadly - **Owner:** PM
-- [ ] [P2] Wins celebrated with team - **Owner:** PM/Lead
-
----
-
-## Risk Mitigation
-
-**High-risk items flagged:**
-[Automatically flag based on PRD complexity, regulatory requirements, etc.]
-
-⚠️ **Risks:**
-- [Risk 1] - Mitigation: [Action]
-- [Risk 2] - Mitigation: [Action]
-
-**Rollback criteria:**
-- [Metric] drops below [threshold]
-- [X] critical bugs reported
-- [Stakeholder] requests pause
-
----
-
-*Generated: [Timestamp]*
-*Launch date: [Date] ([X] weeks away)*
-*Items: [Y] total, [Z] critical path*
-```
-
----
-
-### Step 2b: Add Prioritization and Dependencies
-
-Organize checklist items with explicit priorities and dependency chains. Use this format for every item:
-
-```
-- [ ] **[P0] Item name** (Blocks: items X, Y) -- @Owner -- Due: Date
-- [ ] **[P1] Item name** (Blocked by: item Z) -- @Owner -- Due: Date
-- [ ] **[P2] Item name** (No dependencies) -- @Owner -- Due: Date
-```
-
-**Priority definitions:**
+**Rank each one:**
 - **P0** = Must complete or launch does not happen. Zero flexibility. Examples: security review, legal sign-off, feature flags configured, rollback plan documented.
 - **P1** = Should complete. Launch can proceed without it, but with documented risk. Examples: help center articles, sales enablement, non-critical QA edge cases.
 - **P2** = Nice to have for launch. Can follow up post-launch without impact. Examples: social media posts, internal wiki updates, demo environment polish.
 
-**Dependency format examples:**
-```
-- [ ] **[P0] Database schema reviewed** (Blocks: API implementation, integration tests) -- @Eng Lead -- Due: T-4 weeks
-- [ ] **[P0] API endpoints implemented** (Blocked by: DB schema; Blocks: Frontend integration) -- @Backend Eng -- Due: T-3 weeks
-- [ ] **[P0] Frontend integration complete** (Blocked by: API endpoints, Design finalized) -- @Frontend Eng -- Due: T-2 weeks
-```
+Every P0 earns a line, merged with a neighbor where one owner does both. P1s fill what is left. P2s are the first to go to the tracker. A P1 dropped from the plan is a risk, so it gets a row on the project page.
 
-### Step 2c: Identify Critical Path
-
-After generating the full checklist, identify the critical path: the longest chain of dependent items that determines the earliest possible launch date.
-
-**Critical path format:**
-
-```
-CRITICAL PATH (longest dependency chain):
-[DB Schema Review] --> [API Implementation] --> [Frontend Integration] --> [E2E Tests] --> [Final Regression] --> [Launch]
-
-Total duration: [X] weeks
-Slack: [Y] days (buffer before launch date)
-
-WARNING: Any delay in this chain delays launch by the same amount.
-```
-
-**How to identify it:**
+**Note what blocks what,** then find the critical path, the longest chain of dependent tasks, which sets the earliest possible launch date:
 1. List all P0 items with their dependencies
 2. Trace the longest chain from first prerequisite to launch day
 3. Sum up the durations of each item in the chain
@@ -312,6 +101,10 @@ WARNING: Any delay in this chain delays launch by the same amount.
 - Items on the critical path that have no owner assigned
 - Items on the critical path with estimated duration > 1 week (candidates for parallelization)
 - External dependencies on the critical path (legal review, partner sign-off) that the team cannot control
+
+**Set the kill thresholds.** Take them from the PRD's kill criteria. Where the PRD has none, propose them there: a metric below a threshold, a count of critical bugs, a named stakeholder who can call a pause. Each one names who acts.
+
+**Turn the plan into dates.** A task's date is the last day it can finish without moving the launch. Tasks due close together share one By [date] group.
 
 ---
 
@@ -336,10 +129,22 @@ WARNING: Any delay in this chain delays launch by the same amount.
 
 ---
 
-### Step 4: Integrate with Tools
+### Step 4: Write the Checklist
+
+Fill `templates/launch-checklist-template.md` and save it to `outputs/launches/[feature-name]-launch-checklist.md`. These lines are always on it: each sign-off with the person who gives it, the rollback rehearsal, dashboards and alerts live, the go/no-go call, the daily metrics check, and the launch review with its date.
+
+A later run updates the same file: finished tasks move to Done, and finished lines are the first to merge when the list nears 35.
+
+### Step 5: Reply in Chat
+
+Use the Output Template below. Sources go here, since the checklist carries none. New or changed risk rows are shown as a proposal for the project page, and thresholds the PRD lacks as a proposal for the PRD.
+
+---
+
+### Step 6: Integrate with Tools
 
 **If Linear/Jira MCP available:**
-- Offer to create tasks for each checklist item
+- Offer to create tasks for each checklist item, with its priority and blocking links on the ticket, where they belong
 - Assign owners automatically
 - Set due dates based on launch date
 - Link to PRD
@@ -350,11 +155,28 @@ WARNING: Any delay in this chain delays launch by the same amount.
 
 ---
 
+## Output Template
+
+The checklist file is `templates/launch-checklist-template.md`, filled. The chat reply:
+
+```markdown
+[Checklist](<path>): [N] lines, launch [date]
+
+**Does the date hold?** [Yes / At risk / No]. The critical path needs [X] days and there are [Y].
+**Critical path:** [task] -> [task] -> [task] -> launch. [Any step with no owner, over a week, or outside the team's control]
+**Go/no-go:** [criteria, each one yes or no], called by [name] on [date]. [Any open high-impact risk, named: no launch until it moves]
+**Kill thresholds:** [metric] past [threshold], [name] [rolls back / pauses]. [From the PRD, or proposed for it]
+**For the project page:** [N] risk rows to add or change. [The rows, in the shared format]
+**Not on the list:** [what was merged or left for the tracker]
+**Sources:** [PRD, past launch, plan, each linked]
+```
+
 ## Cross-Skill Links
 
 - `/prd-draft` -> before the checklist, when what is launching is not specified
 - `/prd-review-panel` -> before the checklist, when the PRD has not been stress-tested
-- `/pre-mortem` -> before the checklist, to surface failure modes to embed as mitigations
+- `/pre-mortem` -> before the checklist, to surface failure modes to embed as mitigations (task lines here, risk rows on the project page)
+- `/decision-log` -> when someone accepts a risk or calls the go/no-go, to record who and why
 - `/content-marketing` -> when launch announcements and release notes are checklist deliverables
 - `/create-tickets` -> to convert checklist items into tracked work
 - `/status-update` -> during the launch, to keep stakeholders current
@@ -365,23 +187,24 @@ WARNING: Any delay in this chain delays launch by the same amount.
 Before delivering the launch checklist, verify:
 
 - [ ] **Every item has an owner** -- No orphan tasks with "TBD" or missing owner assignments
-- [ ] **Every item has a priority** -- P0, P1, or P2 assigned to each item
-- [ ] **Dependencies are explicit** -- "Blocked by" and "Blocks" noted where they exist
-- [ ] **Critical path identified** -- Longest dependency chain is highlighted with total duration
-- [ ] **Launch date feasibility checked** -- Critical path duration compared to available time; risk flagged if tight
-- [ ] **Rollback plan included** -- Clear criteria for when to roll back and how to do it
-- [ ] **Kill criteria defined** -- Specific metric thresholds that would stop the launch
+- [ ] **The file is plain** -- One line per task ending ` - Owner`, four groups in order, 20 to 35 lines, no IDs, priority tags, dependency notes, citations, or tables
+- [ ] **Critical path identified** -- Longest dependency chain is in the chat reply with total duration
+- [ ] **Launch date feasibility checked** -- Critical path duration compared to available time; the reply says whether the date holds
+- [ ] **Risks are on the project page** -- None on the checklist; each one a row in the shared format, accepted ones with a Revisit if and a decision log entry
+- [ ] **No open high-impact risk behind a "go"** -- The table was read this run, and any such row is named as blocking
+- [ ] **Rollback plan included** -- A rehearsal line on the checklist; clear criteria for when to roll back and how to do it in the reply
+- [ ] **Kill criteria defined** -- Specific metric thresholds that would stop the launch, in the reply and in the PRD or proposed for it
 - [ ] **All stakeholder groups covered** -- Engineering, design, legal, support, sales, marketing, and comms are represented
 - [ ] **Post-launch monitoring planned** -- Dashboards, alerts, and review cadence are specified
-- [ ] **Customized to launch type** -- Small features have a short checklist; major launches have expanded sections
+- [ ] **Customized to launch type** -- The areas covered fit a small feature, a major launch, or a regulatory release; the length stays the same
 
-If any check fails, fix it before delivering. A launch checklist with missing owners or unclear dependencies creates false confidence.
+If any check fails, fix it before delivering. A launch checklist with missing owners, or a reply that skips the date check, creates false confidence.
 
 ---
 
 ## Formal Eval
 
-**Do not present the output until this has run.** Spawn a separate eval agent in a clean context window and hand it the output (or its absolute path), this skill's `evals.md`, `config/house-style.md`, and the sources the output cites — E7 cannot be scored without them, and scoring it from plausibility is a vacuous PASS. It returns a PASS / PARTIAL / FAIL / N-A table with remediation for every FAIL. Loop until zero FAILs, then log the run in the Eval Results Log in `evals.md`.
+**Do not present the output until this has run.** Spawn a separate eval agent in a clean context window and hand it the checklist file, the drafted chat reply, this skill's `evals.md`, `config/house-style.md`, and the sources the output cites — E7 cannot be scored without them, and scoring it from plausibility is a vacuous PASS. It returns a PASS / PARTIAL / FAIL / N-A table with remediation for every FAIL. Loop until zero FAILs, then log the run in the Eval Results Log in `evals.md`.
 
 See `references/protocols/skill-evals.md`.
 

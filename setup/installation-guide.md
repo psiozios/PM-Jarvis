@@ -136,7 +136,10 @@ Fill out these files to personalize the system for your company and preferences:
 | `{{OPERATING_PRINCIPLES_DOC}}` | Replace this token across the repo with the path or link of your operating-principles doc (MVP scope, launch and done definitions, product goals). Leave it if you have none; skills skip it |
 | `{{VERBAL_ONLY_TOPICS}}` | Replace with the topics whose figures are never written anywhere, memory included (`references/protocols/freshness-provenance.md` rule 8). Leave it if you have none |
 | `{{DIGEST_CHANNEL}}` | Replace with the team channel `/team-digest` drafts for. Leave it until you use that skill |
-| `{{PROJECT_PLAN_DB}}` | Replace with your project plan store, the one with project and milestone rows and a Signals field. `/project-signals` appends to that field only. Leave it if you have none; the daily routine skips the step |
+| `{{PROJECT_PLAN_DB}}` | Replace with your project plan store, the one with project and milestone rows and a Signals field. `/project-signals` appends to that field only. Its project pages also hold the risk table; without one, risks stay in the PRD. Leave it if you have none; the daily routine skips the step |
+| `{{DECISION_LOG_DB}}` | Replace with your decision log. `/decision-log` keeps it current. Leave it if you have none; the daily routine skips the step |
+| `{{SPRINT_BOARD}}` | Replace with your sprint board. `/sprint-sync` runs the weekly changeover on it, and `/backlog-groom` can keep it in score order if you turn that on. Leave it if you have none |
+| `{{IDEA_BOARD}}` | Replace with your feature-idea board. `/voice-of-customer` checks it before proposing a vote or a new idea. Leave it if you have none; asks stay in the report |
 | `context-library/design-system.md` | Where your front-end code keeps its tokens, type, components, and icons, so product mockups match the shipping UI |
 | `config/write-surfaces.md` | Which of your own stores take a draft written in place, and which stay propose-first |
 | `context-library/business-info-template.md` | Your product, market, and company details |

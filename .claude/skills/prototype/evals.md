@@ -2,7 +2,7 @@
 skill: prototype
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /prototype
@@ -35,7 +35,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 |----|-------|----------|
 | E7 | Context-grounded | Specific over generic, per `CLAUDE.md` Output Philosophy — real names, numbers, and quotes from context, not placeholder language. **Spot-check the claims against the cited sources**; where a source cannot be reached, score N/A and name it rather than passing on plausibility |
 | E8 | Real content used | Prototype uses realistic content and data, not lorem ipsum |
-| E9 | Interaction patterns standard | UI patterns follow platform conventions (web, iOS, Android) |
+| E9 | Interaction patterns standard, edits contained | UI patterns follow platform conventions (web, iOS, Android). On a change to an existing screen, FAIL on a swapped component type, a dropped element the user didn't name, or truncated content (SKILL, Binding Rules); layout options were shown first where content didn't fit. N/A for that half on a new screen |
 
 ### Completeness & Context
 

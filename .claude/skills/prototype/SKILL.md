@@ -83,6 +83,19 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 
 ---
 
+## Binding Rules
+
+**A UI edit stays inside the existing components.** This binds every change to a screen that already exists: a shipped screen, a mockup, or an earlier round of a prototype. It lives here, and the other design skills point to it.
+
+- **Never swap a component type.** A dropdown stays a dropdown unless the user asked for that swap.
+- **Never drop information the user didn't name.** Every field, label, column, and action that was on the screen is still on it after the edit.
+- **Never truncate.** No clipped text, no ellipsis, and no "show more" added to make room.
+- **If the content doesn't fit, stop and show layout options first.** Give two or three, say what each one changes, and build the one the user picks.
+
+This rule covers what an edit may change. Where tokens, type, and components come from is UI Authority in `references/protocols/register.md`.
+
+---
+
 ## Workflow
 
 ### Step 1: Understand Requirements
@@ -497,7 +510,7 @@ When the PM comes back with feedback:
 
 1. **Read previous prototype:** Check `outputs/prototypes/[feature]-*` for history
 2. **Understand feedback:** What worked? What didn't? What changed?
-3. **Revise in place:** Overwrite the same file and add a dated changelog line
+3. **Revise in place:** Overwrite the same file and add a dated changelog line. Change what the feedback named and nothing else, inside the existing components (Binding Rules)
 4. **Track changes:** Note what changed between versions
 
 **File naming:** `[feature-name]-[type].md`, one file per prototype (`references/protocols/knowledge-capture.md` §6). Rounds are changelog lines inside it, not new files:
@@ -579,6 +592,7 @@ Before presenting the prototype or prompt, verify:
 - [ ] File saved as `[feature-name]-[type].md` and revised in place, never a `-v[N]` copy
 - [ ] Requirements verification checklist included (PRD requirements mapped to prototype coverage with reasons for any gaps)
 - [ ] Next steps are clear (how to test, how to iterate, how to get feedback)
+- [ ] On a revision, compared against the previous screen: same component types, nothing missing that the user didn't name, nothing truncated
 - [ ] Design direction applied -- If a design direction file exists, parameters and anti-patterns are reflected in the prototype prompt
 - [ ] Completeness enforced -- No placeholder text, no TODO stubs, no abbreviated implementations. All states (loading, error, empty, success) are fully realized, not commented out.
 

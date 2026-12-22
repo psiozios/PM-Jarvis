@@ -116,6 +116,8 @@ Adjust feedback focus based on which tool generated the prototype:
 | 2 | [Should-fix before GA] | Medium | [Specific fix] | Next |
 | 3 | [Nice-to-have polish] | Low | [Specific fix] | Later |
 
+**Each fix stays inside the existing components** (`.claude/skills/prototype/SKILL.md`, Binding Rules). A fix that would swap a component type, remove something from the screen, or truncate it goes in as layout options for the user to pick from, never as the fix itself.
+
 ---
 
 ## Workflow
@@ -274,7 +276,11 @@ High priority:
 2. [Change 2 - 60% of users couldn't find Y]
 3. [Change 3 - 100% of users asked for Z]
 
-Update the prototype to address these issues."
+Update the prototype to address these issues.
+
+Change only what is listed. Keep every other component type, field, and
+action as it is, and don't truncate anything. If something doesn't fit,
+show me layout options before changing it."
 ```
 
 AI updates the prototype. Test yourself.
@@ -450,6 +456,7 @@ Before delivering prototype feedback, verify:
 - [ ] **Recommendations are prioritized** -- Issues ranked by severity with clear fix descriptions and iteration assignment
 - [ ] **Context was checked** -- PRD, user research, and stakeholder profiles were referenced (not just generic feedback)
 - [ ] **Actionable next steps** -- PM knows exactly what to change in the next iteration
+- [ ] **Fixes stay inside the components** -- Any swap, removal, or truncation is offered as layout options, not listed as a fix
 - [ ] **Success criteria referenced** -- Feedback connects back to PRD success metrics and kill criteria
 - [ ] **Previous feedback rounds referenced** -- If this is round 2+, confirm previous issues were resolved
 

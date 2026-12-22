@@ -1,6 +1,6 @@
 ---
 name: backlog-groom
-description: Whole-board hygiene pass over the issue tracker, strictly read-only. Triages stale, duplicate, ready-to-close, mis-prioritized, wrong-sprint, orphan, and thin items with hard false-positive discipline. Output is a UI-action checklist the user applies by hand.
+description: Whole-board hygiene pass over the issue tracker. Triages stale, duplicate, ready-to-close, mis-prioritized, wrong-sprint, orphan, and thin items with hard false-positive discipline. Output is a UI-action checklist the user applies by hand. Read-only, except an opt-in setting (off by default) that keeps the board in score order.
 user-invocable: true
 disable-model-invocation: false
 ---
@@ -13,7 +13,7 @@ disable-model-invocation: false
 /backlog-groom               → whole-board hygiene pass
 ```
 
-**What you get:** A checklist grouped by the click you'll make in the tracker UI — Close, Reorder, Re-allocate, Tag, Description-fix — with drafted replacement text inline. This skill never touches the board itself.
+**What you get:** A checklist grouped by the click you'll make in the tracker UI — Close, Reorder, Re-allocate, Tag, Description-fix — with drafted replacement text inline. This skill never touches the board itself, unless you turn on the rank setting (Binding Rules).
 
 **Time:** A few minutes for a full board sweep.
 
@@ -23,13 +23,15 @@ disable-model-invocation: false
 
 Defers to `config/house-style.md` for voice and word choice. This skill carries no house voice rules of its own.
 
+**Rank is the only standing write, and it ships off.** The board is shared, so this skill reorders it only when the user has set the rank-order row for `{{SPRINT_BOARD}}` in `config/write-surfaces.md` to `draft-in-place`. A row set to `propose`, or no row at all, means off. A run never changes the setting. Everything else waits for the user's approval on the checklist, whatever the setting says.
+
 ## Context Routing
 
 | Source | Location | What to Extract |
 |--------|----------|------------------|
 | Issue tracker | `<TASK_TRACKER>` | Full current board state: every item, status, description, age, assignee, sprint, epic/parent |
 | Sprint context | `<TASK_TRACKER>` sprint field | Current sprint boundaries, for wrong-sprint detection |
-
+| Rank setting | `config/write-surfaces.md` | Whether the rank pass applies its moves or only lists them |
 
 For live tool data (task tracker, chat platform, issue tracker, metrics source), route through `references/mcp-routing.md` — read it when the task wants data no local file holds. All sources degrade to the files above when a tool is not connected. A source that is connected but fails — an expired credential, a revoked scope, an OAuth refresh with no browser — is reported unavailable by name with its reason and never listed among the sources swept (`references/protocols/source-preflight.md`).
 
@@ -37,7 +39,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 
 ### 1. Read the full board — never mutate it
 
-Pull every item's current state from `<TASK_TRACKER>`. Strictly read-only: nothing in this skill writes back to the tracker (see `references/protocols/skill-patterns.md` discipline #8).
+Pull every item's current state from `<TASK_TRACKER>`. Strictly read-only: nothing in this skill writes back to the tracker (see `references/protocols/skill-patterns.md` discipline #8), apart from step 7's rank moves when the user has turned them on.
 
 ### 2. Triage each item across all dimensions
 
@@ -68,6 +70,16 @@ For any text-based fix (a rewritten description, a suggested tag, a suggested pa
 
 Group the output by the click the user will actually make, not by item — this matches how they'll work through it.
 
+### 7. Sort by score: the rank pass
+
+Every run sorts each open sprint and the backlog, one list at a time, so nothing changes sprint. It needs the tracker's own computed score field; without one, skip the pass and say so (`references/protocols/tracker-writes.md` §2).
+
+1. Pull each list in its current order and write it to `outputs/state/backlog-groom-board.json`, in the shape the script's header gives.
+2. Run `python3 .claude/skills/backlog-groom/scripts/rank_moves.py outputs/state/backlog-groom-board.json`. Parents sit in one block on top. Below them come stories, then bugs, then tasks, each by score from high to low. Unscored items go last within their type, and ties hold their order. The script prints the fewest moves that get there.
+3. **Setting off:** list the moves under Reorder and stop. **Setting on:** apply them in the printed order, then pull again and re-run until it prints `0 moves`. If the count doesn't fall between two pulls, stop and report it, because someone else is moving the board or a write isn't landing.
+
+**Last means unscored, not worst.** This is the written exception `references/protocols/tracker-writes.md` §4 asks for, and step 3 still names each unassessed item. **The sort knows only the score.** Where a go-live, a partnership, or a dependency should place an item higher (§12), put it under Reorder with that driver, and say that the next run with the setting on will move it back.
+
 ## Output Template
 
 ```markdown
@@ -78,6 +90,9 @@ Group the output by the click the user will actually make, not by item — this 
 
 ## Reorder
 - [ ] **[<item>](<link>)** — currently <position>, suggested <position> because <reason>
+
+## Rank pass
+<off: moves listed under Reorder | on: moves applied per list> <the script's last summary line, verbatim>
 
 ## Re-allocate
 - [ ] **[<item>](<link>)** — currently <sprint/owner>, suggested <sprint/owner> because <reason>
@@ -93,11 +108,12 @@ Group the output by the click the user will actually make, not by item — this 
 
 ## Runs as a Routine
 
-Pairs naturally with `refinement-prep` on a recurring cadence — hygiene between ceremonies, slate before them. See `references/protocols/routines.md` and `setup/routine-setup.md`.
+Pairs naturally with `refinement-prep` on a recurring cadence — hygiene between ceremonies, slate before them. See `references/protocols/routines.md` and `setup/routine-setup.md`. The rank script is a main-thread command, approved before the first unattended run (`references/protocols/routines.md` discipline #11).
 
 ## Output Quality Self-Check
 
-- [ ] Board was read, never written to
+- [ ] Board was read, never written to, apart from rank moves with the setting on
+- [ ] Rank setting read this run; if on, the last pull returned `0 moves`
 - [ ] Checklist grouped by UI action, not by item
 - [ ] Every text-based fix has drafted replacement text ready to paste
 - [ ] Every flagged item survived the false-positive check
@@ -116,6 +132,7 @@ See `references/protocols/skill-evals.md`.
 - `/sprint-planning` -> after this; `--groom` mode covers per-ticket INVEST readiness once the board is clean
 - `/create-tickets` -> when a thin item needs rewriting into a proper ticket rather than closing
 - `/prioritize` -> when mis-prioritized items need a consistent classification method
+- `/sprint-sync` -> when wrong-sprint items trace to a sprint that ended and was never closed out
 
 ## When to Use
 
@@ -127,6 +144,7 @@ See `references/protocols/skill-evals.md`.
 
 ## Common Mistakes
 
-- Writing directly to the tracker instead of emitting a checklist
+- Writing directly to the tracker instead of emitting a checklist (rank moves with the setting on are the one exception)
+- Working out rank moves by eye instead of running the script, which moves more items than it needs to
 - Grouping the checklist by item instead of by the UI action needed
 - Flagging a deliberately terse or deliberately long-lived item as a problem without checking why it's that way

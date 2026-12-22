@@ -70,7 +70,7 @@ Priority factors go on the children only. The parent carries none and takes its 
 
 **Linear.** Create the parent issue first, then children with `parentId` set. Carry the type as a label so the section set on the page matches the type in the tracker.
 
-**Jira.** Create the epic first, then stories with `epic_link` set. Map the four types to the project's own issue types rather than assuming Story/Task/Bug exist as named.
+**Jira.** Create the epic first, then stories with the parent field set (`epic_link`, or the name the connected server gives it). Map the four types to the project's own issue types rather than assuming Story/Task/Bug exist as named. The server address, tool names, and the shapes for fields, bodies, and checkboxes are in `references/mcp-routing.md`, Tracker Write Shapes.
 
 **Neither connected.** Emit copy-paste text, one block per ticket, with the type named at the top:
 

@@ -1,6 +1,6 @@
 ---
 name: voice-of-customer
-description: Aggregate customer feedback into Voice of Customer (VoC) reports. Cross-channel synthesis from support tickets, sales calls, user interviews, NPS comments, reviews, and social feedback. Surfaces patterns, themes, and product implications.
+description: Aggregate customer feedback into Voice of Customer (VoC) reports. Cross-channel synthesis from support tickets, sales calls, user interviews, NPS comments, reviews, and social feedback. Surfaces patterns, themes, and product implications, and checks each feature ask against the idea board before proposing a vote or a new idea.
 user-invocable: true
 disable-model-invocation: false
 ---
@@ -39,6 +39,8 @@ Output: outputs/research-synthesis/voc-report-[period]-[date].md
 | Meeting Notes | `context-library/meetings/*.md` | customer, support, CS, sales, escalation | CS/sales feedback captured in meetings |
 | Past VoC | `context-library/research/voc-*.md` | theme, complaint, request, praise | Prior themes to track change over time |
 | Metrics | `context-library/metrics/*.md` | NPS, CSAT, support volume | Quantitative signal to anchor qualitative |
+| Call transcripts | `<CALL_TRANSCRIPT_SOURCE>` | the period's client calls | Feature asks, each from a line read in full (Step 5) |
+| Idea board | `{{IDEA_BOARD}}`, plus roadmap epics in `<TASK_TRACKER>` | the ask's own noun, open and closed | Whether the ask is already there (Step 5) |
 
 ---
 
@@ -91,6 +93,10 @@ For each major theme, answer:
 - What's getting in their way? (functional or emotional friction)
 - What does this tell us to build, change, or communicate differently?
 - What segment of users is affected? (all users / power users / new users / enterprise / SMB)
+
+### Step 5: Run the Feature-Request Pass
+
+When the period holds call or interview transcripts, read `references/feature-request-pass.md` and run it. It owns what lets an ask in, the check against live ideas, closed ideas, and roadmap epics, and the one-action-per-idea list. **No ask is proposed for the board before that check has run on it.** If the tracker is down, submit nothing and carry the list.
 
 ---
 
@@ -183,6 +189,12 @@ Any mentions of cancellation intent, switching, or active churn in this period:
 
 ---
 
+## Feature Requests
+
+[The report section from `references/feature-request-pass.md` §5. Omit when the period held no transcripts, and say so.]
+
+---
+
 ## What's Changed Since Last Period
 
 [If prior VoC exists: What's new? What improved? What got worse? What's consistent?]
@@ -235,6 +247,7 @@ If you only have one source (e.g., just NPS verbatims or just support tickets), 
 - [ ] **Praise captured:** What's working is documented alongside what's broken
 - [ ] **Product implications actionable:** "Build / Fix / Communicate / Investigate" — not "consider improving"
 - [ ] **Churn signal called out:** Any cancellation or switching mentions flagged explicitly
+- [ ] **Feature asks checked:** Each ask links a transcript line, carries only the stated volume, and was checked against open and closed ideas before the list was written; one action per idea
 - [ ] **Output saved:** `outputs/research-synthesis/voc-report-[period]-[date].md`
 
 ---

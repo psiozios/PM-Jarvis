@@ -48,11 +48,25 @@ If we [build X], then [Y metric] will [change by Z], because [assumption about u
 
 ## 4. Legal, compliance and risk constraints
 
-| Constraint or risk | Source (and version) | What it requires | Detection / fallback | Owner |
-|--------------------|----------------------|------------------|----------------------|-------|
-| [e.g., data retention] | [policy name, v3.2] | [requirement] | [signal; fallback] | [name] |
+### Constraints
+
+| Constraint | Source (and version) | What it requires | Owner |
+|------------|----------------------|------------------|-------|
+| [e.g., data retention] | [policy name, v3.2] | [requirement] | [name] |
 
 [Or: "None identified. Checked: [the policies, contracts, and specs read, with versions]."]
+
+### Risks
+
+[Format and rules: `references/protocols/risk-section.md`. Where a project page already holds the risk table, link to it here instead of copying it. A constraint we could miss is also a risk row.]
+
+Impact key: High = [what High means here] · Medium = [...] · Low = [...]
+
+| Risk | Rating (impact x likelihood) | Status | If it happens | Revisit if |
+|------|------------------------------|--------|---------------|------------|
+| [Cause], so [consequence] for [whom] | [High] x [Medium] | [open / mitigating / accepted / closed] | Notice: [signal]. Do: [action], [who] (or "Fallback missing") | [event or date; required when accepted] |
+
+[Or: "None identified. Checked: [what was read, who was asked]."]
 
 ## 5. Solution
 
@@ -105,6 +119,6 @@ If we [build X], then [Y metric] will [change by Z], because [assumption about u
 - **Team Kickoff:** problem in two sentences; hypothesis testable; why-now sourced externally; gaps named and graded.
 - **Planning Review:** goal and primary metric with a baseline; alternatives in the design-decisions table; constraints checked.
 - **XFN Kickoff:** approach and high-level design; mockup or prototype linked; constraints with sources and versions.
-- **Solution Review:** edge cases; rollout plan with pass criteria; tracking specified; risks with owners.
-- **Launch Readiness:** kill criteria and rollback owned; comms ready; every engineering concern closed or owned.
+- **Solution Review:** edge cases; rollout plan with pass criteria; tracking specified; every risk rated, with how we notice it, what we do, and who does it.
+- **Launch Readiness:** kill criteria and rollback owned; comms ready; every engineering concern closed or owned; no high-impact risk still `open`, and every accepted one has a Revisit if.
 - **Impact Review:** actuals against targets; what we would do differently; monitoring in place.

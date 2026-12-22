@@ -2,7 +2,7 @@
 skill: design-audit
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /design-audit
@@ -42,7 +42,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E10 | Patterns vs one-offs distinguished | Systemic issues separated from one-off problems |
-| E11 | Fix recommendations included | Each finding includes a specific fix suggestion |
+| E11 | Fix recommendations included | Each finding includes a specific fix suggestion. One that would swap a component type, drop information, or truncate is given as layout options, not as the fix (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
 | E12 | Positive patterns noted | Design strengths explicitly called out alongside issues |
 
 ## Scoring

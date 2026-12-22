@@ -386,7 +386,14 @@ Refine the existing prototype:
 **Specific updates:**
 1. [Detailed change 1]
 2. [Detailed change 2]
+
+**Keep as is:**
+- Every component type, field, label, and action not listed above
+- Full text everywhere, nothing truncated or hidden behind "show more"
+- If something doesn't fit, show two or three layout options and wait
 ```
+
+The last block carries the edit rule (`.claude/skills/prototype/SKILL.md`, Binding Rules) into the prompt, because the external tool can't read this workspace. Include it in the first prompt too when the feature changes a screen that already ships.
 
 ## Common Use Cases
 
@@ -533,6 +540,7 @@ Before delivering the prototype prompt, verify:
 - [ ] **PRD requirements addressed** -- Cross-checked against PRD acceptance criteria (if PRD exists)
 - [ ] **Design context included** -- Colors, fonts, and component styles match the product (if design system exists)
 - [ ] **Instructions are clear** -- PM knows exactly where to paste, what to expect, and how to iterate
+- [ ] **Edits are contained** -- A prompt that changes an existing screen carries the "Keep as is" block
 
 If any check fails, fix it before delivering. The prompt should work on the first try.
 

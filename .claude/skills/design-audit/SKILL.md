@@ -348,6 +348,7 @@ Top 3 issues only. For fast design review meetings or Slack feedback.
 
 - **Opinion masquerading as analysis.** "I don't like the colors" is not a design audit. Score each dimension, cite specific issues, and recommend fixes.
 - **Prescribing pixel-level solutions.** The audit identifies problems and direction. The designer decides the exact implementation.
+- **Fixing by swapping or cutting.** A wrong component is a fair finding. The fix stays inside the existing components, and one that would swap a component type, remove information, or truncate it is written as layout options for the user to pick from (`.claude/skills/prototype/SKILL.md`, Binding Rules).
 - **Ignoring context.** A developer tool dashboard has different quality standards than a consumer onboarding flow. Score relative to the audience.
 - **Auditing wireframes.** This framework is for visual/shipped UIs. Wireframes are too early for this level of critique.
 - **Skipping accessibility.** Every audit must include accessibility flags. It's not optional polish.
@@ -366,6 +367,7 @@ Before delivering the audit, verify:
 - [ ] **Context respected** -- Scores account for the product's audience and category
 - [ ] **Strengths acknowledged** -- The audit isn't only criticism. What's working well?
 - [ ] **Recommendations are prioritized** -- Must-fix, should-fix, nice-to-have. Not a flat list.
+- [ ] **Fixes stay inside the components** -- Any swap, removal, or truncation is offered as layout options
 - [ ] **Brand context checked** -- Audit references existing brand guidelines if available
 - [ ] **Next steps are clear** -- PM knows what to do with this audit
 

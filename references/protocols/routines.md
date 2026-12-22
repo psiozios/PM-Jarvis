@@ -6,7 +6,7 @@ A routine turns an existing skill (or short chain of skills) into something that
 
 See `references/protocols/notifications.md` for the outbound-notification contract routines use to report back, `references/protocols/source-preflight.md` for the source check that runs before anything else, and `setup/routine-setup.md` for the guided walkthrough that turns this protocol into a working routine.
 
-## The Ten Disciplines
+## The Twelve Disciplines
 
 ### 1. Thin wrapper
 
@@ -60,7 +60,7 @@ Always verify the scheduler's **computed next-run time**, not the human-readable
 
 ### 7. Autonomy gate
 
-Headless (unattended) routines get broad read access and local shell access by default. Write-to-others tools — messages to anyone but the user, email sends, ticket creation, edits to shared docs, calendar invites — are **not** on the unattended autonomy allowlist. Calling one blocks and prompts, every time, run headless or not.
+Headless (unattended) routines get broad read access by default, and a shell on the main thread only (discipline #11). Write-to-others tools — messages to anyone but the user, email sends, ticket creation, edits to shared docs, calendar invites — are **not** on the unattended autonomy allowlist. Calling one blocks and prompts, every time, run headless or not.
 
 The only permitted outbound action for an unattended routine is its own self-notification (see `notifications.md`). Writes to the user's own systems (their own task list, their own draft folder) run end-to-end only when the user has given explicit standing approval for that specific routine, or the surface is set to `draft-in-place` in `config/write-surfaces.md`, within that row's limits. Absent that approval, an unattended run lists the proposed writes and stops — it does not guess that silence means yes.
 
@@ -90,9 +90,25 @@ Run the registered checks per `references/protocols/source-preflight.md`. Then:
 
 **Why the cap.** The rule it replaces was "block the send until fixed", with no limit. In one routine that gate ran four passes and 35 minutes, 47% of a 74-minute run, and every defect it caught was one the run itself had created. The interactive loop in `references/protocols/skill-evals.md` is unchanged; a routine binds this cap as its own constraint on the skills it calls, the way any caller adds its own constraints (`references/protocols/prompt-architecture.md` rule 3).
 
+### 11. An unattended run never hits a shell prompt
+
+**Nobody is there to answer a permission prompt, so a run that raises one has stopped.** Every agent a routine spawns is the no-shell agent, `.claude/agents/routine-worker.md` (`disallowedTools: Bash`). That includes the pre-send scorer (discipline #10) and any agent a chained skill spawns. It has every other tool, and with no shell it cannot raise a terminal prompt.
+
+- **Content files go through native Write and Edit, on every thread.** Never a heredoc or an inline script: a long one overflows the auto-approval check and lands as a manual prompt.
+- **The main thread keeps the shell for short commands:** `git`, `curl`, `date`, and this repo's own checks in `hooks/` and `scripts/`. Approve those in your permission settings before the first unattended fire.
+- **A step that needs a command runs on the main thread.** The worker hands it back and leaves the value blank (`references/protocols/freshness-provenance.md` rule 6).
+
+### 12. A re-run is a full run
+
+**When the user asks for a re-run, every step runs again and every source is read again.** The guard (discipline #3) stops a wake that already ran. It never shortens a run the user asked for. Anything they paste with the ask adds to the run and narrows nothing.
+
+The reply is the complete digest of what awaits the user, carried items included, each one re-read as it stands now (`references/protocols/surfacing.md` §1). It is never a delta against the earlier run and never "see the file". **One exception:** the `/decision-log` section, where a routine runs it, shows only its changes.
+
+Writes the earlier run already made are read back, not repeated. The dated output is overwritten in place.
+
 ## Worked Example
 
-`routines/example-daily-digest/SKILL.md` is a fully commented skeleton implementing all ten disciplines. Copy it as the starting point for a new routine — see `setup/routine-setup.md` for the guided walkthrough.
+`routines/example-daily-digest/SKILL.md` is a fully commented skeleton implementing all twelve disciplines. Copy it as the starting point for a new routine — see `setup/routine-setup.md` for the guided walkthrough.
 
 ## Durable Enforcement
 

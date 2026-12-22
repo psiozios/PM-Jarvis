@@ -1,6 +1,6 @@
 ---
 skill: project-signals
-purpose: Improvement journal — what works, what doesn't, how to do it better.
+purpose: Improvement journal of what works, what doesn't, and how to do it better.
 ---
 
 # Skill Memory: /project-signals

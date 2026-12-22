@@ -28,7 +28,7 @@ Defers to `config/house-style.md` for voice and word choice. This skill carries 
 
 | Source | Location | What to Extract |
 |--------|----------|------------------|
-| Chat platform | `<CHAT_PLATFORM>` | Every thread/DM the user participated in within the window |
+| Chat platform | `<CHAT_PLATFORM>` | Every thread/DM the user participated in within the window, with DMs read both sides (method: `.claude/skills/decision-log/SKILL.md` step 2) |
 | Task tracker | `<TASK_TRACKER>` | Cross-check: is a loop already tracked as a ticket? |
 | Email | `<EMAIL_SOURCE>` | Threads awaiting the user's reply or awaiting someone else's |
 | Calendar | `<CALENDAR>` | Cross-check: did a loop resolve in a meeting instead of in-thread? |

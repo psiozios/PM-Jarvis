@@ -93,7 +93,7 @@ Every ambiguity the spec did not settle goes into the ticket's Open questions wi
 
 Show **one table, one row per ticket** — title, type, the priority factors, and the tracker's computed score where it has one. The user approves a ranking they can scan, not a wall of prose; the bodies stay out of the chat entirely, because their home is the tracker and two copies diverge on the first edit (`references/protocols/tracker-writes.md` §7). After creation, one line per ticket: id, title, link.
 
-Read `references/modes-and-integration.md` for tracker creation, field-mapping cautions, dependency reporting, and the `--quick` and `--stories` modes. Nothing is created until the user approves the table.
+Read `references/modes-and-integration.md` for tracker creation, field-mapping cautions, dependency reporting, and the `--quick` and `--stories` modes. Nothing is created until the user approves the table. Tool names, argument shapes, and the checkbox read-back come from Tracker Write Shapes in `references/mcp-routing.md`: read that section before the first write.
 
 ## The Writeback Loop
 
@@ -114,6 +114,7 @@ Read `references/modes-and-integration.md` for tracker creation, field-mapping c
 - [ ] **Open questions carry an owner** — each names who can answer it
 - [ ] **Dependencies stated where real** — with no duration attached to the chain
 - [ ] **Nothing created before approval** — the commitment gate ran and the user said go
+- [ ] **Checkboxes read back:** any ticket written with a checklist was fetched again, and the boxes are there
 
 ## Formal Eval
 

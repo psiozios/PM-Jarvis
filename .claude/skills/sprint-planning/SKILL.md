@@ -207,6 +207,7 @@ The PM decides what to build. The engineers decide how long it takes. Grooming w
 
 - `/backlog-groom` -> before planning, for whole-board hygiene so stale and duplicate items do not reach the sprint
 - `/refinement-prep` -> before planning, to slate and enrich the shortlist the ceremony works from
+- `/sprint-sync` -> at the weekly changeover, to close out the sprint that ended and carry its unfinished work before planning adds more
 - `/prioritize` -> when priorities are contested and need LNO classification first
 - `/prd-draft` or `/prd-lite` -> when a candidate has no spec to estimate against
 - `/create-tickets` -> when sprint items need writing up properly first; it shapes and sources them but does not size them — sizing happens here, with the engineers

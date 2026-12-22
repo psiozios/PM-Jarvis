@@ -29,7 +29,7 @@ Defers to `config/house-style.md` for voice and word choice, and writes in the P
 
 **Sections are themes, never teams.** This order, at every stage: 1. Overview (what it is, what it is not, why now) · 2. Problem (hypothesis; current implementation gaps) · 3. Business metrics and goals · 4. Legal, compliance and risk constraints · 5. Solution (approach; high-level design) · 6. Rollout plan · 7. Open questions with owners · a collapsible appendix holding the design-decisions table. No section is named for a team.
 
-**Every stage carries every theme.** A short stage keeps a theme to one line. Business metrics and constraints never drop out: where none apply yet, the section says "None identified" and names what was checked.
+**Every stage carries every theme.** A short stage keeps a theme to one line. Business metrics and constraints never drop out: where none apply yet, the section says "None identified" and names what was checked. Section 4 lists risks in the format of `references/protocols/risk-section.md`, read before writing them.
 
 **The brief rests on graded evidence.** These hold before a line is written:
 
@@ -86,7 +86,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 ## Output Quality Self-Check
 
 - [ ] Saved to `outputs/prds/[feature-name-kebab-case].md`, the one file, revised in place; no @-mentions, owners as plain names, read back to confirm
-- [ ] Themes in order at every stage, metrics and constraints present even as "None identified" plus what was checked
+- [ ] Themes in order at every stage, metrics and constraints present even as "None identified" plus what was checked; risks in the shared format, accepted ones included, none marked accepted without a named person
 - [ ] Body within 250 words of the stage target, appendix excluded, the user's own text untouched
 - [ ] Current implementation gaps read from the code, each graded "inferred from the code" with its confirming engineer owning an open question
 - [ ] Why now external and sourced; every contract, policy, or spec named with its version, comments read

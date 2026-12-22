@@ -2,7 +2,7 @@
 skill: connect-mcps
 archetype: Workflow-Orchestration
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-22
 ---
 
 # Evals: /connect-mcps
@@ -44,6 +44,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | E10 | Integration benefits stated | Explains which skills benefit from this MCP connection |
 | E11 | Troubleshooting section | Includes 2-3 common setup issues and how to resolve them |
 | E12 | Security considerations noted | Notes any API key or token requirements and where they're stored |
+| E13 | Version move swept | When the run moved a source to a newer server version, the old tool names were grepped across skills and routines and every hit fixed in the same commit. For a tracker, the Tracker Write Shapes rows in `references/mcp-routing.md` are filled from the live tool list and dated. N/A when no version changed |
 
 ## Scoring
 

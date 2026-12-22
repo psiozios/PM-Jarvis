@@ -60,6 +60,21 @@ Then probe punctuation: the closed, hyphenated, and spaced spellings of one noun
 
 **A source swap or rename sweeps the tree in one commit.** Grep the old name across skills, routines, context docs, and scheduler entries, and fix every hit in the same commit as the swap. Any hit the sweep misses keeps routing to a source that no longer exists, and nothing errors to say so. Append-only logs keep the old name: a log line records what was true when it was written (`references/protocols/knowledge-capture.md` §6). Every claim built on the old source is then re-checked (`references/protocols/freshness-provenance.md` rule 7).
 
+## Tracker Write Shapes
+
+**This section owns tracker tool names and argument shapes.** A skill or routine names the operation ("edit the ticket") and points here, so a new server version is one edit.
+
+**To connect Jira, use Atlassian MCP v2:** `https://mcp.atlassian.com/v2/mcp`. v1 connections start exposing v2 tools on 1 March 2027. Moving is a source rename, so the sweep above applies to v1 tool names.
+
+| Operation | Tool name | Shape on Atlassian MCP v2 | Verified |
+|-----------|-----------|---------------------------|----------|
+| Create or edit a ticket | _from the live tool list_ | `fields` is a list of name and value, one entry per field | - |
+| Write a body | _from the live tool list_ | Markdown or HTML | - |
+| Write checkboxes | _from the live tool list_ | An HTML task list. Read the ticket back after writing and confirm the boxes are there | - |
+| Search, move status, change sprint, change rank | _from the live tool list_ | _fill in when you connect_ | - |
+
+Copy each tool name from the connected server, never from memory, and date the row. Another tracker gets its own rows in the same shape.
+
 ## Query Routing Rules
 
 ### Warehouse Queries --> `<WAREHOUSE>` (BigQuery, Snowflake, Postgres, Redshift), Read-Only
@@ -93,6 +108,7 @@ Trigger phrases: "did X ship", "is X live", "already shipped", "launched"
 Trigger phrases: "open tasks", "status of epic", "create ticket", "update ticket"
 
 - If multiple PM MCPs connected, ask which to use
+- Before any write, read Tracker Write Shapes above
 - **Fallback:** `context-library/meetings/` for action items
 
 ### User Research --> Research MCPs (Dovetail) + Research Files
@@ -139,7 +155,7 @@ Use `/connect-mcps connect to [tool name]` for guided setup.
 2. Record the auth type, and register a preflight check for the source in `config/source-preflight.json`
 3. Run the four probes above and fill in this tool's Search Dialects row, dated
 4. Map the MCP to relevant skills
-5. Update this routing table, and where the tool overlaps a source already connected, set its place in Source Hierarchy per Domain
+5. Update this routing table and, for a tracker, Tracker Write Shapes. Where the tool overlaps a source already connected, set its place in Source Hierarchy per Domain
 6. Save integration log to `outputs/mcp-integration-logs/`
 
 ## Graceful Degradation

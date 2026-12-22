@@ -193,7 +193,7 @@ Based on the MCP category, I automatically map it to relevant skills:
 → feature-metrics, impact-sizing, retention-analysis, activation-analysis, feature-results, metrics-framework, experiment-metrics
 
 **Project Management MCPs** (Linear, Jira)
-→ create-tickets, meeting-notes, status-update, prioritize
+→ create-tickets, meeting-notes, status-update, prioritize, sprint-sync, backlog-groom, refinement-prep
 
 **Research MCPs** (Dovetail)
 → user-interview, user-research-synthesis, interview-guide

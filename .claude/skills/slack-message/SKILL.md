@@ -11,6 +11,8 @@ When the PM types `/slack-message`, craft Slack messages that match their voice,
 
 **Retrieve before you draft.** When the message is a reply, look up what the other person is asking about before writing a word of it. If the retrieval leaves nothing they don't already have, hand back what you found rather than a message — a reply that restates their question, asks them to clarify, or bounces it back carries nothing (`references/protocols/knowledge-capture.md`).
 
+**An ask to a peer leads with a worked position.** Before drafting a request for someone's expertise, read `references/protocols/register.md`, "An Ask to a Peer Leads With a Worked Position". If the PM has no position yet, build one with them first and draft second. Scenario 4 is the worked case.
+
 ## When to Use
 
 - Asking for status updates without seeming pushy
@@ -249,47 +251,43 @@ Happy to provide any additional context Legal might need.
 
 ### Scenario 4: Requesting Help
 
+*Invented example. Every name and number is made up.*
+
 **Your input:**
 ```
 I'm stuck on the data analysis for the user research. 
 I have like 200 survey responses and I don't know how to 
-identify the themes. Can Jake help? He's done this before.
+identify the themes. Can [colleague] help? They've done this before.
 ```
+
+**Before I draft:** there's no position here yet, so we build one. We group the first 40 open-ended answers by what each person was trying to do, then check the groups against the 8 interviews.
 
 **My output:**
 ```
-Hey Jake 👋
+Hey [colleague] 👋
 
-I could use your brain on something. I'm analyzing user research data 
-for the onboarding redesign and I'm a bit stuck on the thematic analysis.
+I'm theming 200 survey responses for [project]. I'd group them by what 
+each person was trying to do, then keep only the themes that also show 
+up in the interviews.
 
-*What I have:*
-• 200 survey responses (mix of multiple choice and open-ended)
-• Raw interview transcripts from 8 users
-• Notes from 5 usability tests
+*Checked so far:*
+• First 40 answers: 6 themes, and 31 of the 40 fit one
+• 5 of the 6 themes also come up in the 8 interviews
 
-*Where I'm stuck:*
-I'm not sure how to identify patterns across the qualitative data without 
-just cherry-picking quotes that confirm what I already think 😅
+*Where your read changes it:* the 9 that don't fit. Would you
+A) keep them as an "other" group and report its size, or
+B) re-cut the themes until they fit?
 
-I know you crushed the user research analysis for the pricing page project. 
-Any chance you could:
-• Walk me through your process? (15-20 min call?)
-• Or point me to resources/tools you used?
-
-Totally fine if you're swamped - I can figure it out. But thought I'd ask 
-since you've done this successfully before.
-
-Thanks!
+I'd go with A, because B bends themes that already hold. You've done this 
+before, so if B is right I'll switch before I do the other 160.
 ```
 
 **Why this works:**
-- Specific about what you need help with
-- Shows you've done the work (not asking them to do it for you)
-- Acknowledges their expertise (recognizes past success)
-- Gives them an out if they're busy
-- Friendly and humble tone
-- Time-bounded ask (15-20 min)
+- Opens with what the PM would do, so [colleague] corrects a position instead of building one
+- Shows what's already checked, with the counts
+- Asks for the one call [colleague]'s experience changes, as a choice between two options
+- Says which option happens by default and what the answer would change
+- Names why it's [colleague] (they have done this before)
 
 ---
 
@@ -589,6 +587,7 @@ Before presenting output to the PM, verify:
 
 - [ ] **Register matches on both axes:** Orthography matches the named recipient's own habits, not their rank; structure matches whether this may be forwarded, quoted, or decided from. Nothing was scrubbed to signal respect. See `references/protocols/register.md`
 - [ ] **Message has clear ask or action item:** The message contains a specific request, decision needed, or next step (not just information with no call to action)
+- [ ] **Asks lead with a position:** A request for a peer's expertise opens with what we'd do and what's checked, then puts one choice to them. See `references/protocols/register.md`
 - [ ] **No corporate jargon:** The message avoids jargon and follows any word-choice rules from `config/house-style.md`
 - [ ] **Length appropriate for Slack:** The main message is 5 sentences or fewer; any additional detail is suggested as a thread reply or linked document
 - [ ] **Stakeholder communication style referenced:** If the recipient has a profile in `context-library/stakeholder-template.md`, their communication preferences (detail level, format, priorities) are reflected in the message
