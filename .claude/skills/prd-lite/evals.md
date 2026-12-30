@@ -17,7 +17,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E1 | Lightweight format | Output is 1 page or less, the open-questions table not counted — no full PRD structure, just the essential sections |
+| E1 | Lightweight format | Output is 1 page or less, the open-questions table not counted, with no full PRD structure, just the essential sections |
 | E2 | Problem-first framing | Opens with the user problem and current cost, not the solution |
 | E3 | Output path correct | File saved to `outputs/prds/` with appropriate naming |
 
