@@ -43,7 +43,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 |----|-------|----------|
 | E10 | "What it is not" with rationale | Each non-goal in the Overview states WHY it's excluded, not just what it is |
 | E11 | Kill criteria actionable | Kill criteria specify a threshold the team would act on, with a named owner. In `--retro` mode this is N/A, never PASS: the review trigger is scored under E19 |
-| E12 | Open questions carry weight | Every open question names one person who answers it, a date, the assumption work proceeds on, and the work that depends on it, and says whether that work waits (`references/open-questions.md` in this skill). PARTIAL where a fact reads "not named yet" or "no date yet". FAIL where a question has only an owner, or a person or date is invented |
+| E12 | Open questions carry weight | Every open question names one person who answers it, a date, the assumption work proceeds on, and the work that depends on it, and says whether that work waits (`references/open-questions.md` in this skill). PARTIAL where a fact reads "not named yet" or "no date yet". FAIL where a question has only an owner, or a person or date is invented. On a revision, FAIL where a question past its date has neither a recorded decision nor a mention to the user before the other edits |
 
 ### Category 5: Graded Evidence
 

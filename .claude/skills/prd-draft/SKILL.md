@@ -81,7 +81,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 2. **Draft.** Fill `templates/prd-template.md` in theme order at the stage's length, every claim graded. Save to `outputs/prds/`.
 3. **Offer a prototype** (optional): a napkin sketch, a tool prompt, or a flow, per the scripts file, matching the shipping UI with anything new labeled proposed (`references/protocols/register.md`, UI Authority).
 4. **Offer review:** `/prd-review-panel` runs seven perspectives in parallel.
-5. **Iterate surgically.** **Read `references/iteration.md` when the PM asks for a revision.** For the end-to-end process around the draft, per-stage adjustments, the second-brain query, and where the PRD goes next, **read `references/full-workflow.md`.** A finished PRD moves to `context-library/prds/` only when the user moves it.
+5. **Iterate surgically.** On every return to an existing PRD, first show the user each open question whose date has passed with no answer or decision recorded, before any other edit (`references/open-questions.md`). **Read `references/iteration.md` when the PM asks for a revision.** For the end-to-end process around the draft, per-stage adjustments, the second-brain query, and where the PRD goes next, **read `references/full-workflow.md`.** A finished PRD moves to `context-library/prds/` only when the user moves it.
 
 ## Output Quality Self-Check
 
@@ -93,7 +93,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - [ ] No summary line states as fact what its section grades lower, and none speaks as the user
 - [ ] Hypothesis testable ("If we... then... because..."); goals cite actual strategy; each non-goal says why
 - [ ] Metrics have baselines, targets, and dates; kill criteria are a threshold the team would act on, with an owner
-- [ ] Every open question carries its four facts and says whether the dependent work waits, a missing fact written as "not named yet" or "no date yet"; at least one real quote where research exists
+- [ ] Every open question carries its four facts and says whether the dependent work waits, a missing fact written as "not named yet" or "no date yet"; on a revision, passed dates were shown first; at least one real quote where research exists
 - [ ] Reads naturally aloud (`config/house-style.md` §5 P11, §7); name the defect, never the author
 
 ## Formal Eval

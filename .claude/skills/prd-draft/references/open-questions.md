@@ -30,3 +30,7 @@ This is check 5 of `references/protocols/commitment-gate.md` (shape-changing or 
 
 - **Address each assumption to its named person.** Draft the message as a statement they can correct ("we are assuming [assumption], tell us if that is wrong"), and leave the sending to the user.
 - **When an answer arrives,** write it into the row with its source and date, then move whatever it changes into the body of the PRD.
+
+## When a date passes
+
+On every return to an existing PRD, and before any other edit, list each question whose date has passed with no answer or decision recorded, and show the user that list. For each one the user decides: keep going on the assumption, or pause the dependent work. Record the decision and its date on the template's **Passed dates** line. The list is shown even when the user came back to change something else, and if nothing has passed, say so in one line.

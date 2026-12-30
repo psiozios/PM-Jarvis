@@ -97,6 +97,8 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 |----------|-------------|----|--------------------|---------------|----------------------|
 | [question] | [one named person] | [date] | [the assumption work proceeds on] | [the piece of work it shapes] | [work is thrown away, so it waits / no rework, so it proceeds] |
 
+**Passed dates:** [For each question whose date passed unanswered: keep going or pause, who decided, and when.]
+
 <details>
 <summary><strong>Appendix</strong></summary>
 
