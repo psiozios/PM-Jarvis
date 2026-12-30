@@ -14,7 +14,7 @@ The spec engineering builds from, written so every claim carries its evidence an
 ```
 /prd-draft                                → Start from scratch with guided questions
 /prd-draft [paste your feature idea]      → Skip the questions you already answered
-/prd-draft --stage "team kickoff"         → Set the PRD stage upfront
+/prd-draft --stage "opportunity"          → Set the PRD stage upfront; opportunity opens it early
 /prd-draft --ai                           → Include the AI behavior contract
 /prd-draft --retro [product]              → Retro PRD for a product already shipped
 ```
@@ -43,6 +43,7 @@ Defers to `config/house-style.md` for voice and word choice, and writes in the P
 
 | Stage | Target words | Focus |
 |-------|--------------|-------|
+| Opportunity | Up to 1,000 | Every theme as far as the evidence goes, plus the opportunity facts |
 | Team Kickoff | 300-500 | Overview, problem, one line per other theme |
 | Planning Review | 500-800 | Business metrics and goals, alternatives in the design-decisions table |
 | XFN Kickoff | 800-1200 | Solution approach and high-level design, mockups, constraints with sources |
@@ -50,7 +51,7 @@ Defers to `config/house-style.md` for voice and word choice, and writes in the P
 | Launch Readiness | 1500-2000 | Kill criteria, rollback, comms, go/no-go |
 | Impact Review | 500-800 | Actuals against targets, what we would do differently |
 
-Up to 250 words over the top of the range passes, 251-500 over is PARTIAL, more fails. The remedy is moving the run's own detail into the appendix. **The user's own text is never cut to hit a number**; where it alone keeps the count over, say so and leave it.
+Up to 250 words over the top of the range passes, 251-500 over is PARTIAL, more fails. The remedy is moving the run's own detail into the appendix. **The user's own text is never cut to hit a number**; where it alone keeps the count over, say so and leave it. **The opportunity facts** are the first user or customer, the launch definition, worth, cost and what it displaces, external gates, and who runs it after launch; the template has a slot for each. Fill it, or write "not known yet" and add the open question. A number with no source is labeled an estimate.
 
 **AI features carry the behavior contract** under High-level design (task, inputs, constraints, disallowed behavior, latency budget, and a happy-path / edge-case / should-reject table); non-AI features carry the user flow and edge cases. Read `references/ai-features.md` when the feature is AI-powered.
 
@@ -92,7 +93,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - [ ] Why now external and sourced; every contract, policy, or spec named with its version, comments read
 - [ ] No summary line states as fact what its section grades lower, and none speaks as the user
 - [ ] Hypothesis testable ("If we... then... because..."); goals cite actual strategy; each non-goal says why
-- [ ] Metrics have baselines, targets, and dates; kill criteria are a threshold the team would act on, with an owner
+- [ ] Every opportunity fact filled, or "not known yet" with its open question; metrics have baselines, targets, and dates; kill criteria are a threshold the team would act on, with an owner
 - [ ] Every open question carries its four facts and says whether the dependent work waits, a missing fact written as "not named yet" or "no date yet"; on a revision, passed dates were shown first; at least one real quote where research exists
 - [ ] Reads naturally aloud (`config/house-style.md` §5 P11, §7); name the defect, never the author
 
@@ -117,7 +118,7 @@ Alias for `/prd-lite`, which owns the pre-commitment feature brief. Run `/prd-li
 
 ## Cross-Skill Links
 
-- `/prd-lite` -> when the feature is not yet slated; write the short proposal first and escalate here
+- `/prd-lite` -> when nobody has decided the idea is worth pursuing; write the short proposal first, then continue here from its content, open questions included
 - `/user-research-synthesis` -> when the user problem is asserted rather than evidenced
 - `/impact-sizing` -> when Business metrics and goals has no numbers behind it
 - `/feature-metrics` -> when Business metrics and goals needs a primary metric, guardrails, and kill criteria
@@ -130,13 +131,13 @@ Alias for `/prd-lite`, which owns the pre-commitment feature brief. Run `/prd-li
 
 ## When to Use
 
-- Starting a new feature or initiative, or moving from prototype to formal spec
+- Opening the PRD for an opportunity worth pursuing, before any build commitment, then updating that one document through every stage; or moving from prototype to formal spec
 - Aligning cross-functional stakeholders, or preparing for a planning review
 - Writing down what an already-shipped product does, and where it disagrees with what it was meant to do (`--retro`)
 
 ## When NOT to Use
 
-- Before the feature is slated — `/prd-lite` is the decision-grade proposal
+- To decide whether an idea is worth pursuing at all: `/prd-lite` is the decision-grade proposal
 - To measure a shipped feature's results against its targets — that is `/feature-results`
 
 ## Common Mistakes

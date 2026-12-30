@@ -10,7 +10,7 @@ disable-model-invocation: false
 A PRD Lite is a decision doc, not a spec. It's what you write when you need alignment on whether to build something — not how to build it. One page, strong opinion, ready in 30 minutes.
 
 **Use PRD Lite when:** You're pitching a feature, asking for prioritization, or proposing something that hasn't been fully scoped yet.
-**Use /prd-draft when:** Engineering is ready to build, you need full spec, or the feature is already prioritized.
+**Use /prd-draft when:** The idea is worth pursuing, even before a build commitment, or engineering needs the full spec.
 
 **Commitment gate:** A PRD Lite is a proposal, not a commitment — but if it graduates directly into scoped work, run the five checks in `references/protocols/commitment-gate.md` first.
 
@@ -139,6 +139,8 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 
 **Give every open question its four facts.** Read `.claude/skills/prd-draft/references/open-questions.md` before filling the table. It sits outside the word target.
 
+**Treat this as the first version of the PRD.** Once the idea is worth pursuing, `/prd-draft` continues from this content, open questions included, and never starts a fresh list.
+
 ---
 
 ## What Makes a Strong PRD Lite vs. a Weak One
@@ -158,6 +160,7 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 **Files:** `outputs/prds/prd-lite-[feature]-[date].md`
 
 **When to escalate to `/prd-draft`:**
+- The idea is worth pursuing, even with no build date (Opportunity stage)
 - Feature is prioritized for an upcoming sprint
 - Engineering is asking for spec
 - You've validated the hypothesis and are ready to commit

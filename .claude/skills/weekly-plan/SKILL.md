@@ -92,6 +92,7 @@ For each active PRD:
 - Stakeholders involved
 
 Group PRDs by stage:
+- **Opportunity** - Need answers to the open questions
 - **Team Kickoff** - Need to plan/scope
 - **Planning Review** - Need to prioritize
 - **XFN Kickoff** - Need alignment

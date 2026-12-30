@@ -99,6 +99,11 @@ Questions? Drop them in [Slack channel].
 
 ## Stage-Specific Adjustments
 
+### Opportunity Stage
+- Focus on: Why now, the first user or customer, worth with a source per number, cost, the earliest possible date
+- Include: Every theme, however thin, and the question pass (`open-questions.md`)
+- Skip: Detailed behavior and edge cases, nothing else
+
 ### Team Kickoff Stage
 - Focus on: Overview, problem, hypothesis
 - Keep to one line: business metrics, constraints, solution, rollout
@@ -136,7 +141,7 @@ Questions? Drop them in [Slack channel].
 **PRD documents:**
 - Active work: `outputs/prds/[feature-name].md`, one file, revised in place as the stage moves
 - When finalized: Move to `context-library/prds/[feature-name].md` for historical reference
-- Evolve through stages: Team Kickoff → Planning Review → XFN Kickoff → Solution Review → Launch → Impact
+- Evolve through stages: Opportunity → Team Kickoff → Planning Review → XFN Kickoff → Solution Review → Launch → Impact
 
 ---
 
