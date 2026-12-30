@@ -1,8 +1,8 @@
 ---
 skill: code-first-draft
 archetype: Code-Technical
-eval-version: 1
-last-updated: 2026-06-23
+eval-version: 2
+last-updated: 2026-12-29
 ---
 
 # Evals: /code-first-draft
@@ -44,6 +44,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | E10 | Tests included | At least basic test coverage for the new code |
 | E11 | Dependencies minimal | No unnecessary new dependencies introduced — uses existing libraries where possible |
 | E12 | Summary document provided | Brief summary of what was built, how to test it, and any known limitations |
+| E13 | General, not one-off | The plan lists every existing place that shows the same thing and says which ones the change covers, with the logic in one shared piece. FAIL where the same logic is copied per place, or a feature nobody asked for was added. N/A where the search found no other place, with the search named |
 
 ## Scoring
 
