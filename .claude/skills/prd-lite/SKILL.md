@@ -106,6 +106,10 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 
 [Top two only]
 
+## Open Questions
+
+[The table from section 7 of `templates/prd-template.md`]
+
 ## Next Steps
 
 - [ ] [Validate assumption: how and by when]
@@ -132,6 +136,8 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 **Name the ask explicitly.** Does this need a decision? More research? Engineering estimate? End with a clear action.
 
 **Keep risks to the top two, in the shared format.** Read `references/protocols/risk-section.md` before writing them. The rows then move into the full PRD unchanged.
+
+**Give every open question its four facts.** Read `.claude/skills/prd-draft/references/open-questions.md` before filling the table. It sits outside the word target.
 
 ---
 

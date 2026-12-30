@@ -91,9 +91,11 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 
 ## 7. Open questions
 
-| Question | Owner | Needed by |
-|----------|-------|-----------|
-| [question] | [name] | [date] |
+[Method and the sort test: `.claude/skills/prd-draft/references/open-questions.md`. Leave no cell blank: write "not named yet" or "no date yet".]
+
+| Question | Answer from | By | Assumed until then | Depends on it | If the answer is bad |
+|----------|-------------|----|--------------------|---------------|----------------------|
+| [question] | [one named person] | [date] | [the assumption work proceeds on] | [the piece of work it shapes] | [work is thrown away, so it waits / no rework, so it proceeds] |
 
 <details>
 <summary><strong>Appendix</strong></summary>
@@ -114,7 +116,7 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 
 ## PRD Quality Checklist
 
-> Check the items for the stage you are at. Every stage also checks: each theme present, metrics and constraints present (or "None identified" with what was checked), every open question owned.
+> Check the items for the stage you are at. Every stage also checks: each theme present, metrics and constraints present (or "None identified" with what was checked), every open question carrying its four facts.
 
 - **Team Kickoff:** problem in two sentences; hypothesis testable; why-now sourced externally; gaps named and graded.
 - **Planning Review:** goal and primary metric with a baseline; alternatives in the design-decisions table; constraints checked.

@@ -102,7 +102,7 @@ Questions? Drop them in [Slack channel].
 ### Team Kickoff Stage
 - Focus on: Overview, problem, hypothesis
 - Keep to one line: business metrics, constraints, solution, rollout
-- Include: Lots of open questions
+- Include: Every open question found so far, in the four-fact format (`open-questions.md`)
 
 ### Planning Review Stage
 - Focus on: Business metrics and goals, impact sizing, alternatives in the design-decisions table

@@ -29,7 +29,7 @@ Defers to `config/house-style.md` for voice and word choice, and writes in the P
 
 **Sections are themes, never teams.** This order, at every stage: 1. Overview (what it is, what it is not, why now) · 2. Problem (hypothesis; current implementation gaps) · 3. Business metrics and goals · 4. Legal, compliance and risk constraints · 5. Solution (approach; high-level design) · 6. Rollout plan · 7. Open questions with owners · a collapsible appendix holding the design-decisions table. No section is named for a team.
 
-**Every stage carries every theme.** A short stage keeps a theme to one line. Business metrics and constraints never drop out: where none apply yet, the section says "None identified" and names what was checked. Section 4 lists risks in the format of `references/protocols/risk-section.md`, read before writing them.
+**Every stage carries every theme.** A short stage keeps a theme to one line. Business metrics and constraints never drop out: where none apply yet, the section says "None identified" and names what was checked. Section 4 lists risks in the format of `references/protocols/risk-section.md`, read before writing them. **Open questions carry weight:** read `references/open-questions.md` before writing or revising section 7. Each question names one person who answers it, a date, the assumption work proceeds on, and the work that depends on it, and says whether that work waits. Never invent a person or a date to fill a cell.
 
 **The brief rests on graded evidence.** These hold before a line is written:
 
@@ -93,7 +93,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - [ ] No summary line states as fact what its section grades lower, and none speaks as the user
 - [ ] Hypothesis testable ("If we... then... because..."); goals cite actual strategy; each non-goal says why
 - [ ] Metrics have baselines, targets, and dates; kill criteria are a threshold the team would act on, with an owner
-- [ ] Every open question has an owner; at least one real quote where research exists
+- [ ] Every open question carries its four facts and says whether the dependent work waits, a missing fact written as "not named yet" or "no date yet"; at least one real quote where research exists
 - [ ] Reads naturally aloud (`config/house-style.md` §5 P11, §7); name the defect, never the author
 
 ## Formal Eval

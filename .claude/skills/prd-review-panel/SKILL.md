@@ -73,7 +73,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - **Legal, compliance and risk constraints** - What binds, from which source and version
 - **Solution** - Approach and high-level design: mockups, flows, behavior examples
 - **Rollout plan** - A/B test or full launch?
-- **Open questions** - Each with its owner
+- **Open questions** - Each with its four facts, and whether the dependent work waits
 - **Appendix** - The design-decisions table
 
 **Determine review focus based on stage:**
