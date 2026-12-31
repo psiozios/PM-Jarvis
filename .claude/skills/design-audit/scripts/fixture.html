@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Vite + React</title>
+<!-- A page with planted defects, used by: node measure.mjs --selftest
+     The expected counts are in the JSON block at the end. Change both together. -->
+<style>
+@layer base { body { margin: 0; font: 14px/1.5 Helvetica, Arial, sans-serif; color: #222; background: #fff } }
+@layer utilities { .btn:hover { background: #0b5 } .btn:focus-visible { outline: 2px solid #05f } }
+.wrap { padding: 13px 24px }
+.low { color: oklch(0.75 0 0) }
+.faded { opacity: .5; color: #555 }
+.btn { background: #0a7d4f; color: #fff; border: 0; padding: 8px 16px; border-radius: 8px; transition: all .3s }
+.none:focus-visible { outline: none } .zero:focus-visible { outline: 0 solid blue }
+.ring:focus-visible { outline: none; box-shadow: 0 0 0 3px #1d4ed8 }
+.tiny { width: 16px; height: 16px; padding: 0; border: 0; background: #ddd }
+.card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px #0002; width: 400px; min-height: 80px }
+.stripe { border-left: 4px solid #63f; border-radius: 8px; padding: 12px; min-height: 40px }
+.eyebrow { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #444 }
+.cut { width: 90px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.over { position: relative; height: 40px } .over i { position: absolute; inset: 0; background: linear-gradient(90deg, #000, #fff) } .over b { position: relative }
+.spin { width: 20px; height: 20px; border: 2px solid #000; animation: s 1s linear infinite } @keyframes s { to { transform: rotate(1turn) } }
+.row button { opacity: 0 } .row:hover button { opacity: 1 }
+.late { margin-top: 1200px; opacity: 0 } .late.in { opacity: 1 } .grad { background: linear-gradient(90deg, #8b5cf6, #ec4899) }
+input { border: 1px solid #e5e5e5; border-radius: 6px; height: 32px }
+.wide { width: 1600px; height: 10px; background: #eee }
+.narrow { width: 120px; padding: 8px; background: #eee } .half { width: 120px; height: 20px; overflow: hidden; white-space: nowrap }
+.pair { display: grid; grid-template-columns: 40px 60px; white-space: nowrap }
+.side { width: 120px; overflow-x: auto; white-space: nowrap } .shut { width: 120px; height: 20px; overflow: hidden }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Shipments</h1><h3>Skipped level</h3>
+  <p class="low">Pale gray set in oklch, fails contrast</p>
+  <p class="faded">Passes on paper, fails because of opacity</p>
+  <p class="eyebrow">Overview</p>
+  <button class="btn">Create shipment</button> <button class="btn">Approve order</button> <button class="btn grad">Start now</button>
+  <button class="tiny"></button><button class="tiny" aria-label="Close"></button>
+  <button class="none">No ring</button> <button class="zero">Zero-width ring</button> <button class="ring">Shadow ring</button>
+  <div class="card"><div class="card">Nested card</div></div>
+  <div class="stripe">Decorative stripe</div>
+  <div class="cut">SHP-2026-0000148-B7741</div>
+  <div class="over"><i></i><b>Text over a gradient that is not its parent</b></div>
+  <div class="spin"></div>
+  <div class="row">Row action <button>Delete row</button></div>
+  <input placeholder="Amount" type="number" name="amount">
+  <select style="height: 32px"><option>All statuses</option></select> <label>Unit <select style="height: 32px"><option>kg</option></select></label>
+  <table><thead><tr><th>Customer</th><th>Weight</th></tr></thead><tbody><tr><td>A</td><td>1,200.00</td></tr><tr><td>B</td><td>98.10</td></tr><tr><td>C</td><td>-0.00</td></tr></tbody></table>
+  <a href="#x" style="position:absolute;clip:rect(1px,1px,1px,1px);width:32px;height:32px;overflow:hidden;overflow-wrap:break-word;font-size:9px;color:#ccc">Skip to content</a>
+  <div style="display:flex;justify-content:space-between;width:300px"><span>Labels</span><button style="background:none;border:0;padding:8px 16px;font:14px Arial;color:#222">Remove item</button></div>
+  <p>Total NaN, 1 orders</p> <p>Step 1 adds 1 status, 1 address and 21 rows</p>
+  <div style="width:26px;overflow-wrap:anywhere">Warehouse</div> <div style="width:60px;overflow-wrap:anywhere">ops@example.com ORD-1024</div>
+  <p>Fails with `invalid_quantity` now. Shown right: <code>`x`</code></p>
+  <div style="cursor:pointer">Fake button</div>
+  <div class="narrow">averylongmailboxname@example.com</div>
+  <div class="half"><p style="margin:0"><b>Cut by the box</b> around it, half way</p></div>
+  <div class="side"><table aria-label="Customers"><thead><tr><th>Customer</th><th>Country</th><th>Depot</th></tr></thead><tbody><tr><td>Acme Supplies</td><td>Germany</td><td>North</td></tr></tbody></table></div>
+  <div class="pair"><span>Weight per box</span><span>Boxes</span></div> <div class="pair"><span>Hidden behind it</span><span style="background:#fff">Solid</span></div>
+  <label>Reference <input value="ORD-2026-0000148-B" style="width:60px;height:28px;border-color:#666;font:500 13px monospace"></label> <label>Area <select style="width:calc(15ch + 12px);height:28px;border-color:#666;font:500 13px monospace"><option>Northern region</option></select></label>
+  <span aria-hidden="true"><select tabindex="-1" style="font-size:9px;height:32px;border-color:#666"><option>Helper a library keeps</option></select></span>
+  <details><summary>More</summary><p style="font-size:9px;color:#bbb">Closed, so nobody reads it: 1 items</p></details>
+  <div class="shut"><p style="margin:0">Shown</p><p style="margin:0">Meant to be out of view</p></div>
+  <div class="wide"></div>
+  <p class="late">Shown once someone scrolls</p>
+</div>
+<script>new IntersectionObserver(([e]) => e.isIntersecting && e.target.classList.add('in')).observe(document.querySelector('.late'))</script>
+<script type="application/json" id="expected">
+{
+  "filled actions in first view": 3, "text under 12px": 1, "contrast failures": 3, "faint field edges": 1,
+  "targets failing 24px": 2, "controls without a name": 2, "not real controls": 1, "invisible at rest": 1,
+  "form problems": 1, "motion flags": 4, "text hidden until scrolled": 1, "sideways scroll, px": 184, "text buttons off their edge": 1, "near-miss edges": 1, "cut texts": 5, "text out of its box": 1, "text over text": 1, "table columns out of view": 2, "tells": 4,
+  "page basics problems": 3, "table problems": 3, "broken values": 4
+}
+</script>
+</body>
+</html>
