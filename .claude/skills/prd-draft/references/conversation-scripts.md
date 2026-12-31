@@ -134,76 +134,42 @@ After you review, we can iterate or get multi-perspective feedback.
 
 ## Step 2.5: Generate Prototype (Optional)
 
-After drafting the PRD, offer to create a quick prototype:
+After drafting the PRD, ask what is still open, and offer the one skill that settles it:
 
 ```
-Want me to help you visualize this feature before engineering review?
+The draft is saved. Before engineering reviews it, what is still open?
 
-**The $1-$10-$100 Rule:**
-- $1: PM creates napkin sketch → catches issues early
-- $10: Designer reworks based on feedback → moderate cost
-- $100: Engineering builds wrong thing → expensive waste
-
-Quick prototype options:
-1. **Napkin Sketch** - ASCII wireframe right here
-2. **v0.dev Prompt** - Generate a prompt for Vercel's v0
-3. **Lovable Prompt** - Generate a prompt for Lovable.dev
-4. **Figma Description** - Detailed spec for designer handoff
-5. **User Flow Diagram** - Step-by-step flow visualization
-
-Which would be helpful?
+1. What goes on the screen, and in what order: a sketch (/napkin-sketch)
+2. Which approach to take: a few directions, side by side (/design-direction)
+3. Whether people can use it: something to click (/prototype, or /generate-ai-prototype for v0, Lovable, or Bolt)
+4. Nothing: we skip this step
 ```
 
-### Prototype Templates
+If nobody can name an open question, skip it. A prototype that answers nothing slows the review down.
 
-**Napkin Sketch (ASCII):**
+### What goes back into the PRD
+
+Left alone, a draft leaves these out:
+
+- **The question the screen answers,** in one sentence, and its one primary action
+- **The content, ranked,** and what goes first when there is no room
+- **Each state with its words:** empty, loading, partial, error
+- **The awkward cases:** one item, a thousand items, no permission, changed by someone else while it was open
+- **What was rejected,** one line each, so the review does not reopen it
+- **For an AI feature,** what the screen says when the answer is wrong, slow, or refused (`references/design/ai-features.md`)
+
+### A flow, when the PRD needs one
+
+An invented example, to show the notation:
+
 ```
-┌─────────────────────────────┐
-│  Header / Navigation        │
-├─────────────────────────────┤
-│                             │
-│  [Main Content Area]        │
-│                             │
-│  ┌─────────┐  ┌─────────┐  │
-│  │ Card 1  │  │ Card 2  │  │
-│  └─────────┘  └─────────┘  │
-│                             │
-│  [ Primary CTA Button ]     │
-│                             │
-└─────────────────────────────┘
-```
-
-**v0.dev / Lovable Prompt Template:**
-```
-Create a [component type] for [product context].
-
-**User Goal:** [What the user is trying to accomplish]
-
-**Key Elements:**
-- [Element 1 with behavior]
-- [Element 2 with behavior]
-- [Element 3 with behavior]
-
-**Interactions:**
-- When user [action], [result]
-- When user [action], [result]
-
-**Style:** the product's own tokens, type, and components, traced from the front-end code (`context-library/design-system.md`); anything new labeled proposed
-
-**Edge Cases:**
-- Empty state: [what to show]
-- Error state: [what to show]
-- Loading state: [what to show]
+[opens the order] -> [sees 6 units are missing] -> {on another shelf?}
+                                                     yes -> [moves them] -> [packs the order]
+                                                     no  -> [packs the rest, and says when the 6 follow]
+                                     the move fails  -> [keeps the choice, says why, tries again]
 ```
 
-**User Flow Diagram:**
-```
-[Entry Point] → [Step 1] → [Decision Point]
-                              ↓ Yes      ↓ No
-                          [Step 2A]   [Step 2B]
-                              ↓           ↓
-                          [Success]   [Recovery]
-```
+Every branch ends somewhere, and at least one of them is a failure.
 
 ---
 

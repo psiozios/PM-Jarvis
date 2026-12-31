@@ -336,3 +336,4 @@ See `references/protocols/skill-evals.md`.
 - `/feature-results` -> when a case study or announcement needs real post-launch numbers
 - `/write-prod-strategy` -> when messaging must stay consistent with the positioning section
 - `/deprecation-plan` -> when the content being written is a sunset announcement
+- `/design-direction` -> when the asset is a landing, launch, or pricing page. What such a page says, and in what order: `references/design/marketing-pages.md`
