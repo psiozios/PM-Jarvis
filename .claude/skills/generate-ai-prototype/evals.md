@@ -2,14 +2,14 @@
 skill: generate-ai-prototype
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-12-22
+last-updated: 2026-12-31
 ---
 
 # Evals: /generate-ai-prototype
 
 ## How to Run
 
-Runs automatically on every skill invocation, per `references/protocols/skill-evals.md` — that file owns the loop. The eval agent is handed this file, the skill output, and `config/house-style.md`, and the loop runs until zero FAILs.
+Runs after every prompt, per `references/protocols/skill-evals.md`, which owns the loop. The eval agent is handed this file, the prompt, the PRD or brief it came from, and `config/house-style.md`, and the loop runs until zero FAILs. Without the sources, E7 is **N/A with the reason named**, never PASS.
 
 ## Eval Criteria
 
@@ -17,9 +17,9 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E1 | Platform-specific prompt | Prompt tailored to the target platform: v0.dev, Lovable, or Bolt.new |
-| E2 | Requirements translated | PRD requirements translated into prompt-friendly instructions |
-| E3 | Output path correct | Prompt saved to `outputs/prototypes/` with platform and feature name |
+| E1 | Platform-specific prompt | The prompt is built for its tool: component names and Tailwind for v0, data and roles for Lovable, one page with inline data for Bolt |
+| E2 | Stands alone | Someone with only the prompt could build it: no local paths, no "[insert X]", no reference to a document the tool cannot open |
+| E3 | Output path correct | Saved to `outputs/prototypes/` with the platform and the feature in the name, revised in place |
 
 ### Quality & Voice
 
@@ -34,16 +34,16 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E7 | Context-grounded | Specific over generic, per `CLAUDE.md` Output Philosophy — real names, numbers, and quotes from context, not placeholder language. **Spot-check the claims against the cited sources**; where a source cannot be reached, score N/A and name it rather than passing on plausibility |
-| E8 | UI components specified | Key UI components and layout described specifically enough for generation |
-| E9 | Interaction flows described | User interactions described step-by-step, not just static layouts |
+| E8 | Values, not adjectives | The content is ranked, and sizes, weights, colors, and gaps are given as values from the product or the design direction. Anything new is labeled proposed |
+| E9 | Interactions and states described | What each action does, what happens when it fails, and the real words for empty, loading, partial, error, and success |
 
 ### Completeness & Context
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E10 | Design constraints included | Brand colors, typography, or design system constraints included in prompt |
-| E11 | Iteration guidance included | Suggests follow-up prompts for refining the generated output. Any prompt that changes an existing screen carries the "Keep as is" block (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
-| E12 | Expected output described | States what the generated prototype should look like and do |
+| E10 | Requirements translated | Each PRD requirement is in the prompt or listed as left out with a reason, and the prompt says what not to build |
+| E11 | Follow-ups included | A refine block for this feature is ready to send. Any prompt that changes an existing screen carries the "Keep as is" block (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
+| E12 | Expected output described | States what should come back and what to check first when it does |
 
 ## Scoring
 

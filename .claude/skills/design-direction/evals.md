@@ -2,14 +2,14 @@
 skill: design-direction
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-12-22
+last-updated: 2026-12-31
 ---
 
 # Evals: /design-direction
 
 ## How to Run
 
-Runs automatically on every skill invocation, per `references/protocols/skill-evals.md` — that file owns the loop. The eval agent is handed this file, the skill output, and `config/house-style.md`, and the loop runs until zero FAILs.
+Runs after every direction, per `references/protocols/skill-evals.md`, which owns the loop. The eval agent is handed this file, the direction, the sources it cites, `config/house-style.md`, and `config/design-standard.md`, and the loop runs until zero FAILs. Without the sources, E7 is **N/A with the reason named**, never PASS.
 
 ## Eval Criteria
 
@@ -17,9 +17,9 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E1 | Direction options presented | At least 2-3 distinct design directions with pros/cons for each |
-| E2 | Visual or verbal moodboard | Each direction described with enough specificity to differentiate them |
-| E3 | Output path correct | File saved to `outputs/design/` with feature in filename |
+| E1 | Directions really differ | 3 to 5 directions vary on one named axis and share the same content and data. Two that differ only in looks count as one |
+| E2 | Question comes first | The direction opens with the question a person is asking at that moment, and its name follows from it. The obvious version is written down and judged |
+| E3 | Output path correct | Saved to `outputs/prototypes/` as `<feature>-design-direction.md`, in the shape its reader needs |
 
 ### Quality & Voice
 
@@ -34,16 +34,16 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E7 | Context-grounded | Specific over generic, per `CLAUDE.md` Output Philosophy — real names, numbers, and quotes from context, not placeholder language. **Spot-check the claims against the cited sources**; where a source cannot be reached, score N/A and name it rather than passing on plausibility |
-| E8 | User needs anchored | Each direction tied back to specific user needs or research findings |
-| E9 | Technical feasibility noted | Each direction includes a feasibility assessment from engineering perspective |
+| E8 | References were opened | 2 to 4 real products, each with a link and one move worth taking, with its value. FAIL on a product described from memory |
+| E9 | Values are exact | Every size, gap, color, and duration has a value and a source. What the product lacks is marked as a proposal, and a region that needs data nobody has is marked blocked |
 
 ### Completeness & Context
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E10 | Brand alignment checked | Directions evaluated against brand guidelines or design system. For an existing screen, no direction swaps a component type, drops information, or truncates (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
-| E11 | Recommendation stated | A clear recommendation for which direction to pursue with reasoning |
-| E12 | Decision criteria provided | Framework for evaluating which direction to choose if more input needed |
+| E10 | The product's system respected | Tokens and components come from the shipping UI, and nothing the user has settled is reopened. For an existing screen, no direction swaps a component type, drops information, or truncates (`.claude/skills/prototype/SKILL.md`, Binding Rules) |
+| E11 | One choice, with reasons | One direction is chosen, and each of the others has a one-line reason it lost. Decisions left for the user carry a recommendation |
+| E12 | States and floor covered | Real strings for empty, loading, partial, and error. Contrast, targets, keyboard path, and reduced motion are stated for what is new |
 
 ## Scoring
 
