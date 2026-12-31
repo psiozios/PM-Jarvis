@@ -256,30 +256,17 @@ Use `/code-first-draft --from-plan [plan-file]` to implement step-by-step from a
 
 ---
 
-## Accessibility Guidance
+## UI Features
 
-For UI features, include basic accessibility in all generated code:
+Read `config/design-standard.md` before writing a screen, and the guide its catalog names for what you are building. Then:
 
-**Required accessibility patterns:**
-- **ARIA labels** on all interactive elements (buttons, inputs, links, toggles)
-- **Keyboard navigation** -- all interactive elements reachable via Tab, activatable via Enter/Space
-- **Sufficient color contrast** -- avoid light-gray-on-white text; use WCAG AA minimum (4.5:1 for normal text)
-- **Screen reader-friendly ordering** -- logical DOM order matches visual order; use semantic HTML (`<nav>`, `<main>`, `<section>`, `<button>`)
-- **Focus indicators** -- visible focus ring on interactive elements (do not remove `outline`)
-- **Alt text** on images and icons that convey meaning
-- **Error messages** associated with form fields via `aria-describedby`
+1. **Reuse first.** The repo's own tokens and components win over any value in the standard. Say which component each part comes from.
+2. **Structure before style.** Real content, one primary action, and every state (empty, loading, partial, error) go into the same change as the main case.
+3. **Native elements first:** `<button>`, `<a>`, `<label>`, `<dialog>`. Use ARIA only where no native element does the job, and leave `aria-label` off a button that already shows its words. Custom controls: `references/design/accessibility.md`.
+4. **An error belongs to its field,** linked with `aria-describedby`, and says how to fix it.
+5. **Look at it.** Run `.claude/skills/design-audit/scripts/measure.mjs` on the running page. Fix every contrast, target, name, focus, and overflow failure before you call it done, and put the pictures in the summary.
 
-**Check stakeholder profiles** for additional accessibility requirements (e.g., WCAG AAA, specific assistive technology support).
-
-**In code comments:**
-```typescript
-// a11y: Label describes the action for screen readers
-<button aria-label="Save user preferences">Save</button>
-
-// a11y: Error message linked to input for screen readers
-<input aria-describedby="email-error" />
-<span id="email-error" role="alert">Please enter a valid email</span>
-```
+Check stakeholder profiles for stricter needs, such as WCAG AAA or a specific assistive technology. On a screen that already ships, what an edit may change is settled in `.claude/skills/prototype/SKILL.md`, Binding Rules, and a wider rework goes to `/ui-upgrade`.
 
 ---
 
@@ -344,7 +331,7 @@ Before delivering the first draft, verify:
 - [ ] **PRD requirements covered** -- Every acceptance criterion from the PRD maps to implemented code
 - [ ] **Tests written and passing** -- Unit tests for core logic, integration test for main flow, edge case tests for error states
 - [ ] **Test coverage target met** -- At least 80% coverage of new code
-- [ ] **Accessibility included** -- ARIA labels, keyboard navigation, focus indicators, semantic HTML (for UI features)
+- [ ] **Screens looked at and measured** -- `measure.mjs` ran on each changed screen, no failure is left unexplained, and every state was opened (for UI features)
 - [ ] **No codebase = Prototype Mode** -- If no codebase detected, standalone reference implementation generated with setup instructions
 - [ ] **Tech stack checked** -- Matches company stack from business-info or defaults noted
 - [ ] **Edge cases handled** -- Error states, empty states, loading states, and validation are implemented
@@ -353,7 +340,7 @@ Before delivering the first draft, verify:
 - [ ] **Output saved to correct path** -- Summary at `outputs/prototypes/[feature]-first-draft.md`, not `outputs/development/`
 - [ ] **Completeness enforced** -- No `// TODO` placeholder comments, no `...` ellipsis abbreviations, no "add your logic here" stubs, no partial implementations. Every function body is complete. If token limits are hit, pause at a natural breakpoint and continue in the next turn rather than compressing or abbreviating code.
 
-If any check fails, fix it before delivering. A first draft with failing tests or missing accessibility is not ready to share.
+If any check fails, fix it before delivering. A first draft with failing tests, or with a screen nobody has looked at, is not ready to share.
 
 ## Formal Eval
 

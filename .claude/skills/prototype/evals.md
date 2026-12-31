@@ -2,14 +2,14 @@
 skill: prototype
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-12-22
+last-updated: 2026-12-31
 ---
 
 # Evals: /prototype
 
 ## How to Run
 
-Runs automatically on every skill invocation, per `references/protocols/skill-evals.md` — that file owns the loop. The eval agent is handed this file, the skill output, and `config/house-style.md`, and the loop runs until zero FAILs.
+Runs after every prototype or prompt, per `references/protocols/skill-evals.md`, which owns the loop. The eval agent is handed this file, the output, the PRD or brief, `config/house-style.md`, and `config/design-standard.md`, and the loop runs until zero FAILs. Without the sources, E7 is **N/A with the reason named**, never PASS.
 
 ## Eval Criteria
 
@@ -17,9 +17,9 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E1 | Working prototype delivered | Output is a functional prototype, not just a description or wireframe |
-| E2 | Technology appropriate | Prototyping tool matches the need: HTML/CSS for web, Figma for design, code for interactive |
-| E3 | Core flow covered | The primary user flow is fully interactive, not just the first screen |
+| E1 | Question and closing block | The question the prototype answers is stated, the closing block is complete, and the file follows the naming rule in `SKILL.md` |
+| E2 | All states, reachable | Default, empty, loading, partial, error, and success are built and can be opened. For several screens: navigation, going back without loss, and progress |
+| E3 | Exact and self-contained | Values, ranked content, and data are given, so two people would build much the same thing. A tool prompt has no local paths and names what to leave out |
 
 ### Quality & Voice
 
@@ -34,16 +34,16 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E7 | Context-grounded | Specific over generic, per `CLAUDE.md` Output Philosophy — real names, numbers, and quotes from context, not placeholder language. **Spot-check the claims against the cited sources**; where a source cannot be reached, score N/A and name it rather than passing on plausibility |
-| E8 | Real content used | Prototype uses realistic content and data, not lorem ipsum |
-| E9 | Interaction patterns standard, edits contained | UI patterns follow platform conventions (web, iOS, Android). On a change to an existing screen, FAIL on a swapped component type, a dropped element the user didn't name, or truncated content (SKILL, Binding Rules); layout options were shown first where content didn't fit. N/A for that half on a new screen |
+| E8 | Matches its scope | It covers the PRD, or the brief when there is no PRD, with nothing missing and nothing added. The checklist maps each requirement to where it is covered, with a reason for every gap |
+| E9 | Edits contained | On a change to an existing screen, FAIL on a swapped component type, a dropped element the user didn't name, or truncated content (SKILL, Binding Rules). Layout options were shown first where content didn't fit. N/A on a new screen |
 
 ### Completeness & Context
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E10 | Edge states shown | Empty states, error states, and loading states represented |
-| E11 | Feedback points marked | Areas where user feedback is especially wanted are highlighted |
-| E12 | Handoff notes included | Notes for developers on what's approximate vs what's exact in the prototype |
+| E10 | Flow and focus hold | The main tasks were replayed from start to finish with real presses, including a double press and a refused request. One primary action per view, and blurred, the loudest shape after it is the top-ranked content. N/A for a prompt with no render |
+| E11 | Look has a source | Values come from the design direction or the product's tokens, and anything new is labeled as proposed |
+| E12 | Honest and finished | What is fake is listed, sample data is labeled, no dead controls or stubs remain, and the next step is clear |
 
 ## Scoring
 

@@ -1,6 +1,6 @@
 # Design System Pointer
 
-**Fill this in before the first product mockup.** Skills that draw product UI (`/prototype`, `/napkin-sketch`, `/generate-ai-prototype`, `/design-direction`, `/design-audit`, `/prototype-feedback`, and `/prd-draft`'s prototype step) trace tokens, type, components, and icons from the front-end code at these paths. The rule is in `references/protocols/register.md`, UI Authority for Product Mockups.
+**Fill this in before the first product mockup.** Skills that draw product UI (`/prototype`, `/napkin-sketch`, `/generate-ai-prototype`, `/design-direction`, `/design-audit`, `/ui-upgrade`, `/prototype-feedback`, and `/prd-draft`'s prototype step) trace tokens, type, components, and icons from the front-end code at these paths. The rule is in `references/protocols/register.md`, UI Authority for Product Mockups.
 
 **Status:** template — replace this line with `filled, <date>` once the paths below are real.
 
@@ -14,6 +14,7 @@
 | Component library | [e.g., `src/components/ui/`] | [button, input, table, modal, ...] |
 | Icons | [e.g., `src/icons/`, or the icon package and version] | [the set the product actually ships] |
 | Storybook or component docs | [link] | [optional; the code wins where they differ] |
+| `DESIGN.md` | [e.g., in the root of the front-end repo] | [the rules and decisions behind the code; start one from `templates/design-md-template.md`] |
 | Design-tool library | [e.g., the Figma library link] | [optional; a mirror of the code, not the authority] |
 
 ## Not for product UI

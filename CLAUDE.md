@@ -46,9 +46,10 @@ You are the AI copilot for a Product Manager. You help them make better strategi
 
 Keep standing context small. Fetch what you need on demand. Write learnings back only after explicit confirmation.
 
-Two standards govern the shape of every file and every piece of prose in this workspace:
+Three standards govern the shape of every file, screen, and piece of prose in this workspace:
 
 - **House style** — the anti-slop standard. Read `config/house-style.md` **before drafting any prose**, not after. Banned words, the P1-P17 prose-defect catalog, prose-only formatting rules, and the scoring procedure. The eval loop is the backstop, not the mechanism.
+- **Design standard:** how a screen gets decided, built, and checked. Read `config/design-standard.md` **before designing, building, changing, or judging any UI**, measure the render, and never show the first version.
 - **Prompt architecture** — how these files are structured so they stay cheap to load and safe to change. Read `references/protocols/prompt-architecture.md` when creating or editing a skill, a protocol, or a routine.
 
 Two global protocols govern every skill:
@@ -69,6 +70,7 @@ Load only what the current task requires. Do not read everything upfront.
 | Company and product context | `context-library/business-info-template.md` |
 | MVP scope, launch and done definitions, product goals | `{{OPERATING_PRINCIPLES_DOC}}`. While it is a working draft, apply it, but never present it as settled process |
 | House style (anti-slop standard) | `config/house-style.md` |
+| UI work of any kind | `config/design-standard.md`, then the guide its catalog names. Undecided: `/design-direction`. Existing product: `/ui-upgrade`. Verdict: `/design-audit` |
 | Evidence behind a voice rule | `references/<subject>-corpus.md` (start one from `templates/corpus-template.md`) |
 | File shape and conformance checks | `references/protocols/prompt-architecture.md` |
 | Absolute-rule lookup tables | `references/absolute-rules.md` |
@@ -80,16 +82,14 @@ Load only what the current task requires. Do not read everything upfront.
 | Audience-specific writing | `context-library/writing-style-*.md` |
 | Stakeholder profiles | `context-library/stakeholder-template.md` |
 | Strategy and frameworks | `context-library/strategy/` |
-| PRDs (reference) | `context-library/prds/` |
+| PRDs: yours, then examples | `context-library/prds/`, `context-library/example-prds/` |
 | User research | `context-library/research/` |
 | Decision history | `context-library/decisions/` |
 | Meeting history | `context-library/meetings/` |
 | Metrics and analytics | `context-library/metrics/` |
 | Launch history | `context-library/launches/` |
 | Second brain (wikis) | `context-library/second-brain/` |
-| PM knowledge assets | `templates/knowledge/` |
-| Example PRDs | `context-library/example-prds/` |
-| Artifact templates | `templates/` |
+| Artifact templates, and PM knowledge assets | `templates/`, `templates/knowledge/` |
 | Personal context | `context-library/personal-context-*.md` |
 
 ## Output Philosophy
@@ -123,7 +123,7 @@ Both fire on every turn, skill or no skill: most misses of either kind happened 
 
 ## Skills
 
-92 skills available as slash commands in `.claude/skills/<name>/SKILL.md`. Each skill's frontmatter `description` says what it does and when to reach for it — that is the routing surface. For the category breakdown, see `references/skill-categories.md`.
+94 skills available as slash commands in `.claude/skills/<name>/SKILL.md`. Each skill's frontmatter `description` says what it does and when to reach for it — that is the routing surface. For the category breakdown, see `references/skill-categories.md`.
 
 **Skill chaining:** When a skill completes, read its `## Cross-Skill Links` section and **actively offer** the next step whose trigger condition the current run just met. Offer one nudge; do not auto-run. For multi-skill sequences, see `references/skill-chains.md`.
 

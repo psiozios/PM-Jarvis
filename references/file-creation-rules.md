@@ -24,7 +24,8 @@ Once the user finalizes work from `outputs/`, they can move it to `context-libra
 | `outputs/research-synthesis/` | Interview synthesis, research | `/user-research-synthesis`, `/user-interview` |
 | `outputs/decisions/` | Decision docs in progress | `/decision-doc` |
 | `outputs/slack-messages/` | Draft communications | `/slack-message` |
-| `outputs/prototypes/` | Prototype prompts, wireframes | `/prototype`, `/generate-ai-prototype`, `/napkin-sketch` |
+| `outputs/prototypes/` | Prototypes, prompts, wireframes, design directions, UI audits, feedback rounds, upgrade reports | `/prototype`, `/generate-ai-prototype`, `/napkin-sketch`, `/design-direction`, `/design-audit`, `/prototype-feedback`, `/ui-upgrade` |
+| `outputs/design-practice/` | Practice log and saved references | `/design-practice` |
 | `outputs/journey-maps/` | User/customer journey maps | `/journey-map` |
 | `outputs/surveys/` | Survey designs | `/survey-builder` |
 | `outputs/roadmaps/` | Roadmap drafts | various |

@@ -139,44 +139,16 @@ Be specific. Reference line numbers or sections of the PRD.
 **Agent 2: Design Reviewer**
 ```
 Prompt:
-You are a design reviewer. Review this PRD for user experience.
+Read `sub-agents/designer-reviewer.md` and the files it names, then review this PRD.
 
 PRD Content:
 [Full PRD text]
 
-Review framework:
-1. User Experience
-   - Is the proposed UX intuitive?
-   - Are there better interaction patterns?
-   - What friction points exist?
+Also attached, if they exist: the prototype or mockups, the design direction, user research.
 
-2. Visual Design
-   - Do mockups align with design system?
-   - Are UI patterns consistent?
-   - Is information hierarchy clear?
-
-3. Accessibility
-   - Are accessibility requirements specified?
-   - Can all users complete the flow?
-   - What a11y concerns exist?
-
-4. Edge Cases in UX
-   - Error states defined?
-   - Loading states clear?
-   - Empty states addressed?
-
-5. User Research Validation
-   - Is this validated with users?
-   - What assumptions need testing?
-   - Are there usability risks?
-
-Provide:
-- ✅ Strong UX decisions
-- ⚠️ Usability concerns
-- ❌ UX blockers
-- 💡 Design improvements
-
-Be specific about which flows or screens have issues.
+Follow "Reviewing a PRD" in that file and answer in its output format.
+If a rendered screen is attached, follow "Reviewing a Screen" as well.
+Name the exact section, flow, or screen for every finding. Invent no figures.
 ```
 
 **Agent 3: Executive Reviewer**

@@ -1,611 +1,134 @@
 ---
 name: napkin-sketch
-description: Sketch a screen fast as an annotated ASCII wireframe, or capture existing product UI from the browser so a new design matches what already ships. Layout, key components, and state variations, cheap enough to throw away. Feeds PRDs, tickets, and the prototyping skills.
+description: Sketches a screen in text to settle what goes on it and in what order, before any design exists. Weighs three structures, draws one with its states, and can measure a live page first so the change fits what ships. Feeds PRDs, tickets, and the prototyping skills.
 user-invocable: true
 disable-model-invocation: false
 ---
 
-# Napkin Sketch Skill
-
-Create quick wireframes as ASCII art OR capture existing UI from browser to match design systems.
+Sketches a screen in text, to decide what goes on it and in what order. It answers structure questions only. Color, type, and polish come later, and arguing about them here wastes the cheapest step.
 
 ## Quick Start
 
-1. Tell me what screen or feature you want to sketch
-2. I'll ask: **New design** (ASCII wireframe) or **Match existing** (browser capture)?
-3. For new designs, I ask about layout, key components, and states
-4. I generate ASCII wireframes with annotations and state variations
-5. Use the wireframe in PRDs, tickets, or as input for `/generate-ai-prototype`
-
-**Example:** "Sketch a settings page with tabs for Profile, Security, and Billing"
-
-**Output:** Wireframe delivered inline, also saved to `outputs/prototypes/[feature]-napkin-sketch.md`
-
-**Time:** 5-10 minutes per screen
-
-## When to Use
-
-**ASCII Wireframes (New Designs):**
-- Communicating initial UI concepts
-- Before involving designers
-- PRD illustrations
-- Quick stakeholder alignment
-
-**Browser Capture (Existing Patterns):**
-- "Make it look like our existing product"
-- Referencing design system components
-- Showing exactly what UI to match
-- Documenting current state before changes
-
-## Two Modes
-
-### Mode 1: ASCII Wireframe
-Quick sketch of new UI concept using text/symbols
-
-### Mode 2: Browser Capture
-Screenshot existing product UI to reference for new features
-
-## Workflow - Mode 1: ASCII Wireframe
-
-### Step 1: Define Layout Structure
-
-Choose layout type:
-
-**Single Column (Simple):**
-```
-┌────────────────────────────────────┐
-│ Header                             │
-├────────────────────────────────────┤
-│                                    │
-│ Main Content Area                  │
-│                                    │
-├────────────────────────────────────┤
-│ Footer                             │
-└────────────────────────────────────┘
-```
-
-**Two Column (Dashboard):**
-```
-┌──────────┬─────────────────────────┐
-│          │                         │
-│ Sidebar  │  Main Content           │
-│          │                         │
-│          │                         │
-└──────────┴─────────────────────────┘
-```
-
-**Three Column (Complex):**
-```
-┌──────┬────────────────────┬────────┐
-│ Nav  │                    │ Aside  │
-│      │    Main Content    │        │
-│      │                    │        │
-└──────┴────────────────────┴────────┘
-```
-
-### Step 2: Add UI Components
-
-Common component representations:
-
-**Buttons:**
-```
-[ Button Text ]   ← Primary button
-( Button Text )   ← Secondary button
-< Back            ← Navigation
-```
-
-**Text Input:**
-```
-[_______________]  ← Input field
-[_____________] 🔍 ← Search box
-```
-
-**Dropdown:**
-```
-[Select Option ▼]
-```
-
-**Checkboxes/Radio:**
-```
-[ ] Checkbox option
-[x] Checked option
-( ) Radio option
-(•) Selected radio
-```
-
-**Toggle:**
-```
-[ON |  OFF ]  ← Toggle switch
-```
-
-**Tabs:**
-```
-┌─────┬─────┬─────┐
-│ Tab1│ Tab2│ Tab3│
-└─────┴─────┴─────┘
-```
-
-**Cards:**
-```
-┌─────────────────────────┐
-│ Card Title              │
-│ ─────────────────────── │
-│ Card content goes here  │
-│                         │
-│ [ Action ]              │
-└─────────────────────────┘
-```
-
-**Lists:**
-```
-• List item 1
-• List item 2
-• List item 3
-```
-
-**Tables:**
-```
-┌────────┬──────────┬────────┐
-│ Col 1  │  Col 2   │  Col 3 │
-├────────┼──────────┼────────┤
-│ Data 1 │  Data 2  │ Data 3 │
-│ Data 4 │  Data 5  │ Data 6 │
-└────────┴──────────┴────────┘
-```
-
-**Icons (use emoji):**
-```
-⚙️ Settings
-👤 Profile
-🔔 Notifications
-📊 Analytics
-✏️ Edit
-🗑️ Delete
-+ Add
-× Close
-```
-
-### Step 3: Build Complete Screen
-
-Example: User Profile Page
+**What to provide:** the screen or feature, and who opens it. A PRD helps.
 
 ```
-┌───────────────────────────────────────────────────────────┐
-│  Logo              Search [___________] 🔍    👤 Profile ▼ │
-└───────────────────────────────────────────────────────────┘
-┌──────────────┬────────────────────────────────────────────┐
-│              │                                            │
-│  Navigation  │  ┌──────────────────────────────────────┐ │
-│              │  │  Profile Picture                     │ │
-│  > Dashboard │  │       [   Photo   ]                  │ │
-│    Profile   │  │                                      │ │
-│    Settings  │  │  Name: John Doe                      │ │
-│    Billing   │  │  Email: john@example.com             │ │
-│              │  │  Role: Product Manager               │ │
-│              │  │                                      │ │
-│              │  │  [ Edit Profile ]                    │ │
-│              │  └──────────────────────────────────────┘ │
-│              │                                            │
-│              │  ┌──────────────────────────────────────┐ │
-│              │  │  Recent Activity                     │ │
-│              │  │  ────────────────────────────────── │ │
-│              │  │  • Updated PRD: Feature X   2h ago   │ │
-│              │  │  • Commented on ticket #123 5h ago   │ │
-│              │  │  • Reviewed design mockups  1d ago   │ │
-│              │  └──────────────────────────────────────┘ │
-│              │                                            │
-└──────────────┴────────────────────────────────────────────┘
+/napkin-sketch <screen or feature>       three structures, one drawn in full with its states
+/napkin-sketch --match <url>             measures a live page first, then sketches the change
 ```
 
-### Step 4: Add Annotations
+**Example:** `/napkin-sketch the list a packing desk works through every morning`
 
-```
-┌─────────────────────────────────────┐
-│  [Search bar] 🔍   [+ New] [Filter]│ ← Actions top-right
-├─────────────────────────────────────┤
-│                                     │
-│  ┌─────────────┐  ┌─────────────┐  │
-│  │ Card 1      │  │ Card 2      │  │ ← Grid of cards
-│  │ [...]       │  │ [...]       │  │
-│  └─────────────┘  └─────────────┘  │
-│                                     │
-│  ┌─────────────┐  ┌─────────────┐  │
-│  │ Card 3      │  │ Card 4      │  │
-│  │ [...]       │  │ [...]       │  │
-│  └─────────────┘  └─────────────┘  │
-│                                     │
-└─────────────────────────────────────┘
-      ↑
-    Pagination: < 1 2 3 4 5 >
-```
+**What you get:** the ranked content, one sketch with its states, a phone version, and the questions a sketch cannot answer.
 
-### Step 5: Show States
+## Binding Rules
 
-Document different UI states:
-
-**Empty State:**
-```
-┌─────────────────────────────────┐
-│                                 │
-│       No items yet              │
-│                                 │
-│   [ + Create First Item ]       │
-│                                 │
-└─────────────────────────────────┘
-```
-
-**Loading State:**
-```
-┌─────────────────────────────────┐
-│                                 │
-│         Loading...              │
-│          ⏳                      │
-│                                 │
-└─────────────────────────────────┘
-```
-
-**Error State:**
-```
-┌─────────────────────────────────┐
-│  ⚠️ Error                        │
-│  Something went wrong.          │
-│  [ Try Again ]                  │
-└─────────────────────────────────┘
-```
-
-## Workflow - Mode 2: Browser Capture
-
-### Step 1: Navigate to Reference UI
-
-Use browser automation to capture existing product UI:
-
-```
-1. Open browser to product
-2. Navigate to relevant screen
-3. Take screenshot of specific component
-4. Annotate what to match
-```
-
-### Step 2: Capture Component
-
-```
-Target component: [e.g., "Navigation bar"]
-Screenshot: [Capture of existing nav]
-
-Annotations:
-→ Match this exact color scheme
-→ Use same button style
-→ Keep icon placement consistent
-```
-
-### Step 3: Document Design Tokens
-
-Extract design system details:
-
-```
-From screenshot analysis:
-
-Colors:
-- Primary: #3B82F6 (blue)
-- Secondary: #10B981 (green)
-- Background: #F9FAFB (light gray)
-
-Typography:
-- Headings: 24px, bold
-- Body: 16px, regular
-- Labels: 14px, medium
-
-Spacing:
-- Padding: 16px
-- Gaps: 12px
-- Border radius: 8px
-
-Components:
-- Button height: 40px
-- Input height: 40px
-- Card shadow: 0 1px 3px rgba(0,0,0,0.1)
-```
-
-### Step 4: Create "Match This" Spec
-
-```
-New Feature: [Feature name]
-
-Design Requirement: Match existing [Component]
-
-Reference Screenshot: [Link/embedded image]
-
-What to match:
-✅ Color palette (use primary blue #3B82F6)
-✅ Button style (rounded, 40px height)
-✅ Spacing (16px padding, 12px gaps)
-✅ Typography (16px body text)
-
-What can differ:
-⚠️ Layout structure (new feature has different content)
-⚠️ Icon choices (use similar style from icon library)
-```
-
-## Example Wireframes
-
-### Example 1: Login Screen
-
-```
-┌─────────────────────────────────────┐
-│                                     │
-│         [   App Logo   ]            │
-│                                     │
-│     Welcome Back!                   │
-│     Sign in to continue             │
-│                                     │
-│     Email                           │
-│     [_____________________]         │
-│                                     │
-│     Password                        │
-│     [_____________________] 👁️      │
-│                                     │
-│     [x] Remember me  Forgot pwd?    │
-│                                     │
-│     [ Sign In ]                     │
-│                                     │
-│     ─────── or ───────              │
-│                                     │
-│     ( Sign in with Google )         │
-│     ( Sign in with GitHub )         │
-│                                     │
-│     Don't have an account? Sign up  │
-│                                     │
-└─────────────────────────────────────┘
-```
-
-### Example 2: Dashboard
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│ 📊 Dashboard    [Search...] 🔍    🔔 👤 ⚙️                    │
-└──────────────────────────────────────────────────────────────┘
-┌────────┬─────────────────────────────────────────────────────┐
-│        │                                                     │
-│ Home   │  Overview                                          │
-│ Team   │  ┌──────────┐ ┌──────────┐ ┌──────────┐           │
-│ Files  │  │ Total    │ │ Active   │ │ Revenue  │           │
-│ Reports│  │ Users    │ │ Projects │ │ $125K    │           │
-│ Settings│  │ 1,234    │ │ 42       │ │ +12% ▲   │           │
-│        │  └──────────┘ └──────────┘ └──────────┘           │
-│        │                                                     │
-│        │  Recent Activity                                   │
-│        │  ┌──────────────────────────────────────────────┐  │
-│        │  │ Project Alpha completed          2h ago      │  │
-│        │  │ New user signup: john@co.com     3h ago      │  │
-│        │  │ Team Beta shipped v2.0           5h ago      │  │
-│        │  │ [View All Activity →]                        │  │
-│        │  └──────────────────────────────────────────────┘  │
-│        │                                                     │
-└────────┴─────────────────────────────────────────────────────┘
-```
-
-### Example 3: Settings Page with Tabs
-
-```
-┌────────────────────────────────────────────────────────────┐
-│ ⚙️ Settings                                                 │
-└────────────────────────────────────────────────────────────┘
-┌─────────┬──────────┬──────────┬──────────┐
-│ Profile │ Security │ Billing  │ Team     │ ← Tabs
-└─────────┴──────────┴──────────┴──────────┘
-┌────────────────────────────────────────────────────────────┐
-│                                                            │
-│  Profile Information                                       │
-│  ────────────────                                         │
-│                                                            │
-│  Photo                                                     │
-│  [  Avatar  ]  ( Upload New Photo )                        │
-│                                                            │
-│  Full Name                                                 │
-│  [John Doe___________________________]                     │
-│                                                            │
-│  Email Address                                             │
-│  [john@example.com___________________]                     │
-│                                                            │
-│  Job Title                                                 │
-│  [Product Manager____________________]                     │
-│                                                            │
-│  Bio                                                       │
-│  [____________________________________]                    │
-│  [____________________________________]                    │
-│  [____________________________________]                    │
-│                                                            │
-│  [ Save Changes ]  ( Cancel )                              │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-```
-
-### Example 4: Mobile View (Narrow)
-
-```
-┌──────────────────────┐
-│ ☰  Logo      🔔 👤   │
-└──────────────────────┘
-│                      │
-│  Welcome, John!      │
-│                      │
-│  ┌────────────────┐  │
-│  │ Quick Actions  │  │
-│  │ ────────────── │  │
-│  │ + New Task     │  │
-│  │ 📊 View Stats  │  │
-│  │ 👥 Team        │  │
-│  └────────────────┘  │
-│                      │
-│  Today's Tasks       │
-│  ────────────────    │
-│  [x] Task 1          │
-│  [ ] Task 2          │
-│  [ ] Task 3          │
-│                      │
-│  [View All →]        │
-│                      │
-└──────────────────────┘
-```
-
-## Output Template
-
-Every napkin sketch delivery should follow this structure:
-
-```markdown
-### [Feature Name] - Napkin Sketch
-**Context:** [1-2 sentences on what this solves]
-**Screens:** [N screens]
-
-#### Screen 1: [Name]
-[ASCII wireframe]
-**Key interactions:** [What users can do]
-**State variations:** [Empty, loading, error, success]
-
-#### Screen 2: [Name]
-[ASCII wireframe]
-**Key interactions:** [What users can do]
-**State variations:** [Empty, loading, error, success]
-
-#### Flow Summary
-[ASCII flow diagram showing screen-to-screen navigation]
-e.g.,
-[Screen 1] --click "Next"--> [Screen 2] --submit--> [Screen 3: Confirmation]
-                                  \--click "Back"--> [Screen 1]
-
-#### Design Notes
-- [Key design decisions and rationale]
-- [Accessibility considerations]
-- [Mobile considerations]
-```
-
-## Mobile-First Variant
-
-If the feature is primarily mobile or responsive, include a mobile viewport wireframe (320px width) alongside the desktop version.
-
-**Mobile frame format:**
-```
-┌──────────┐
-│ ☰  Logo  │
-├──────────┤
-│          │
-│ Content  │
-│ stacked  │
-│ vertically│
-│          │
-│ [Button] │
-│          │
-└──────────┘
-```
-
-**When to include mobile wireframes:**
-- Feature is mobile-first or mobile-only
-- PM explicitly asks for responsive design
-- Feature involves touch interactions (swipe, pinch, tap)
-- The PRD specifies mobile as a target platform
-
-**Side-by-side format for responsive features:**
-```
-Desktop (1024px+)                    Mobile (320px)
-┌──────────┬────────────────────┐    ┌──────────┐
-│ Sidebar  │ Main Content       │    │ ☰ Header │
-│          │                    │    ├──────────┤
-│          │                    │    │ Content  │
-└──────────┴────────────────────┘    └──────────┘
-```
-
-## Pro Tips
-
-1. **Start simple:** Rectangle with labels → detailed wireframe
-2. **Consistency:** Use same symbols throughout (don't mix styles)
-3. **Annotations matter:** Arrow + note explains what text can't
-4. **Show state variations:** Normal, hover, error, loading, empty
-5. **Mobile-first:** Start with narrow layout if responsive
-6. **Real content:** Use realistic text, not "lorem ipsum"
-7. **Component library:** Save common patterns to reuse
-
-## Common Symbols Reference
-
-```
-Boxes/Containers:
-┌─┐ └─┘ ├─┤ ┬ ┴ ┼
-
-Lines:
-─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼
-
-Arrows:
-← → ↑ ↓ ↔ ↕
-
-Bullets/Icons:
-• ○ ◦ ■ □ ▪ ▫ ▸ ▹ ► ◄ ▲ ▼
-
-Checkboxes:
-[ ] [x] [~]
-
-Common UI:
-⚙️ 🔔 👤 📊 🗑️ ✏️ 🔍 + × ⋮ ☰
-```
-
-## Cross-Skill Links
-
-- `/journey-map` -> before sketching, when the touchpoints to wireframe are not yet mapped
-- `/interview-guide` -> when the sketch is a stimulus for discovery interviews
-- `/design-direction` -> when layout is settled and the visual tone is the open question
-- `/prototype` -> when the sketch is approved and needs building
-- `/generate-ai-prototype` -> when the sketch becomes the reference for a v0/Lovable/Bolt prompt
-- `/prd-draft` -> when the wireframe belongs in the spec
-- `/create-tickets` -> when engineers need the wireframe attached to the ticket
+- **Rank before you draw.** A sketch with no ranking shows boxes, not a decision.
+- **Structure only.** No colors, no fonts, no icons. A question about the look goes to `/design-direction` and is settled on a rendered page, never in text.
+- **Sample data is invented,** and labeled as such.
+- **A change to a screen that ships keeps its components** (`.claude/skills/prototype/SKILL.md`, Binding Rules). If the change doesn't fit, sketch two or three layouts and let the user pick.
 
 ## Context Routing
 
-Before creating any wireframe, check these sources:
-
-| Source | Files | What to Extract |
+| Source | Where | What to extract |
 |--------|-------|-----------------|
-| Active PRD | `context-library/prds/*.md`, `outputs/prds/*.md` | UI requirements, user flows, feature scope, non-goals (what NOT to design) |
-| User Research | `context-library/research/*.md` | Pain points to solve, user quotes about current UX frustrations |
-| Stakeholder Profiles | `context-library/stakeholder-template.md` | Designer preferences (e.g., Lisa wants accessibility-first), exec priorities |
-| Shipping UI | the front-end code at the paths in `context-library/design-system.md`, or a browser capture of the live product | Components, patterns, and layout conventions the product ships; anything new is labeled proposed (`references/protocols/register.md`, UI Authority) |
-| Past Prototypes | `outputs/prototypes/*.md` | Existing wireframes for consistency, decisions already made |
-| Business Context | `context-library/business-info-template.md` | Product type, user personas, platform (web/mobile/both) |
+| PRD or ticket | `outputs/prds/`, `context-library/prds/` | The job, the flow, what is out of scope |
+| The product today | The front-end code at the paths in `context-library/design-system.md`, or the live page | The nearest existing screen, to reuse its structure (`references/protocols/register.md`, UI Authority) |
+| Research | `context-library/research/`, or a live source through `references/mcp-routing.md` | Where people get stuck, the words they use |
+| Reviewers | `context-library/stakeholder-*.md` | What the people who will look at it care about |
+| Earlier sketches | `outputs/prototypes/` | Decisions already made |
 
-**Priority:** PRD requirements first (the wireframe must match the spec), then user research (ground the design in real pain points), then past prototypes (maintain consistency).
+All sources degrade to the local files when a tool is not connected. One that is connected but fails is reported by name with its reason (`references/protocols/source-preflight.md`).
 
+## Workflow
 
-For live tool data (task tracker, chat platform, issue tracker, metrics source), route through `references/mcp-routing.md` — read it when the task wants data no local file holds. All sources degrade to the files above when a tool is not connected. A source that is connected but fails — an expired credential, a revoked scope, an OAuth refresh with no browser — is reported unavailable by name with its reason and never listed among the sources swept (`references/protocols/source-preflight.md`).
+1. **Say the job in one line:** who opens this, what they came to do, what is true when they leave.
+2. **Rank the content.** List everything the screen could show, 1 to n. Cut from the bottom. Name the one primary action.
+3. **Try three structures.** Four lines each, no detail: for example a queue with a detail panel, a single focused item, a table with bulk actions. Keep one and give the reason. The first one that came to mind has to win on merit.
+4. **Draw it** with the symbols in `.claude/skills/napkin-sketch/references/ascii-kit.md`. The top-ranked item gets the most space and sits first in reading order. Mark ranks in the margin.
+5. **Fill it with believable content.** Real-shaped names, numbers, dates, and statuses, including one that is too long.
+6. **Draw the states:** empty, loading, partly failed, and error. The empty one says what will appear and how to get the first one. When empty is the goal, it says that everything is done.
+7. **Draw it 390px wide** if anyone will open it on a phone. Say what moved and what went into a menu.
+8. **Several screens:** draw the path between them, including back and failure.
+9. **Check it.** Cover the text. Is the biggest box the most important one? Is there one `[[primary]]`, and none where there is nothing to act on? Does every control serve the job?
 
-## Questions to Ask Before Wireframing
+**With `--match`:** run `node .claude/skills/design-audit/scripts/measure.mjs <url>` on the page, or read its tokens file. Report the real sizes, gaps, colors, and heights. Never estimate a value from a screenshot when the page can be measured. Then sketch the change inside that structure, and list what must match and what may differ.
 
-1. **What's the goal?** Align stakeholders or guide designers?
-2. **Desktop or mobile?** Or both?
-3. **Match existing UI?** Use browser capture if yes
-4. **What states?** Empty, loading, error, success?
-5. **Who's the audience?** Engineers, designers, stakeholders?
+## Output Template
+
+````markdown
+# [Feature]: napkin sketch
+
+**Job:** [one line]
+**Content, ranked:** 1. [ ] 2. [ ] 3. [ ]  Cut: [ ]
+**Primary action:** [verb plus object]
+**Drawn from:** [PRD, live page, research, earlier sketches, and which of them did not exist]
+
+## Structures considered
+| Structure | Good for | Verdict |
+
+## Screen: [name]
+```
+[sketch, with ranks in the margin]
+```
+**What people can do:** [actions, and what each one does]
+
+## States
+```
+[empty, loading, partly failed, error]
+```
+
+## 390px
+```
+[sketch, if it applies]
+```
+
+## Flow
+[screen 1] --"[action]"--> [screen 2] --back--> [screen 1, with nothing lost]
+
+## Open questions
+- [what the sketch cannot answer, and who can]
+````
+
+Goes in the reply, and is saved to `outputs/prototypes/[feature]-napkin-sketch.md`.
 
 ## Output Quality Self-Check
 
-Before delivering the napkin sketch, verify:
-
-- [ ] **Output format followed** -- Uses the structured output template (context, screens, flow summary, design notes)
-- [ ] **All requested screens included** -- Every screen the PM asked for is sketched
-- [ ] **State variations shown** -- At minimum: default state and one alternate state (empty, error, or loading)
-- [ ] **Annotations are clear** -- Key interactions and non-obvious elements are labeled
-- [ ] **Consistent symbols** -- Same symbol conventions used throughout (no mixing button styles, etc.)
-- [ ] **Realistic content** -- Sample text looks production-like, not placeholder "lorem ipsum"
-- [ ] **Mobile variant included** -- If feature is mobile/responsive, a mobile wireframe is provided
-- [ ] **Flow diagram present** -- For multi-screen features, screen-to-screen navigation is shown
-- [ ] **Context checked** -- PRD requirements, user research, and past prototypes referenced before wireframing
-- [ ] **Actionable for next step** -- Wireframe is clear enough to feed into `/generate-ai-prototype` or `/create-tickets`
-
-If any check fails, fix it before delivering. A 5-minute wireframe should save hours of miscommunication.
-
----
-
-Remember: Wireframes are thinking tools, not art. Good enough to communicate is perfect. The best wireframe is the one you can draw in 5 minutes.
-
+- [ ] The job, the ranked content, and one primary action are stated
+- [ ] Three structures were considered, with a reason for the one drawn
+- [ ] The biggest thing on the sketch is the top-ranked item
+- [ ] Empty, loading, partly failed, and error are drawn, with real strings
+- [ ] Content is believable, includes a worst case, and is labeled as sample data
+- [ ] The same symbols are used throughout, and the frames line up
+- [ ] Every requested screen is there, with the path between them
 
 ## Formal Eval
 
-**Do not present the output until this has run.** Spawn a separate eval agent in a clean context window and hand it the output (or its absolute path), this skill's `evals.md`, `config/house-style.md`, and the sources the output cites — E7 cannot be scored without them, and scoring it from plausibility is a vacuous PASS. It returns a PASS / PARTIAL / FAIL / N-A table with remediation for every FAIL. Loop until zero FAILs, then log the run in the Eval Results Log in `evals.md`.
+After the sketch, run the self-check, then spawn a separate eval agent in a clean context window. Hand it the sketch, the PRD or ticket it came from, this skill's `evals.md`, and `config/house-style.md`. Loop until zero FAILs, then log the run in `evals.md`.
 
 See `references/protocols/skill-evals.md`.
+
+## Cross-Skill Links
+
+- `/journey-map` -> when it is unclear which screens exist at all
+- `/design-direction` -> when the structure is chosen and the concept or the look is still open
+- `/prototype` -> when people need to click it
+- `/generate-ai-prototype` -> when an outside tool will build from it
+- `/prd-draft` -> when the sketch belongs in the spec
+- `/create-tickets` -> when engineers need the sketch in the ticket
+
+## When to Use
+
+- An idea is still words, and people picture different screens
+- A PRD or ticket needs a picture of the structure
+- The layout is the open question, and nothing has been built
+
+## When NOT to Use
+
+- The structure is settled (`/prototype`), or the look is what people disagree about (`/design-direction`)
+
+## Common Mistakes
+
+- **Starting from a dashboard** with three number cards and a recent activity list. Nobody asked for either.
+- **Every box the same size,** which hides the ranking you were meant to test.
+- **Emoji as icons.** They break the alignment and mean nothing in particular. Write the label.
+- **Only the full, happy version.**

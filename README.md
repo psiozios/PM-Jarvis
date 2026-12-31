@@ -7,14 +7,15 @@ Your AI-powered copilot for modern product management. Built for Claude Code.
 Most PMs use AI the same way they use Google: one-off questions, zero context. This system works differently.
 
 - **Context over prompting.** AI is only as good as the context you give it. PM Jarvis organizes your company knowledge, writing styles, stakeholder profiles, and past decisions so every output sounds like it came from someone who actually works there.
-- **Workflows, not chat.** 92 slash commands cover the full PM loop: strategy, research, PRDs, metrics, meetings, launches, prototyping, design, code, knowledge management, retrospectives, and recurring cadence. Each one builds on the others.
+- **Workflows, not chat.** 94 slash commands cover the full PM loop: strategy, research, PRDs, metrics, meetings, launches, prototyping, design, code, knowledge management, retrospectives, and recurring cadence. Each one builds on the others.
 - **Automate the recurring stuff.** Any skill can be wrapped in a scheduled routine that fires on its own, checks its own state, and reports back through a notification. Weekly reviews, backlog grooming, action-item sweeps, and open-loop radar run without you kicking them off.
 - **Ship the draft, then iterate.** Documents are living artifacts. A 1-page PRD that ships Monday beats a 10-page spec that ships never.
 
 ## What You Get
 
 - **Pre-built context library** with templates for company info, writing styles, stakeholder profiles, and strategic frameworks (7 Powers, JTBD, PLG Iceberg, Growth Loops, and more)
-- **92 slash commands** for recurring PM tasks, from PRDs and meeting notes to pricing analysis, design direction, code reviews, and a compounding second-brain wiki
+- **94 slash commands** for recurring PM tasks, from PRDs and meeting notes to pricing analysis, design direction, code reviews, and a compounding second-brain wiki
+- **A design standard** with ten checks, a library of design guides, and scripts that measure a live page, so a screen gets looked at, tested, and fixed before you see it
 - **An automation layer** — routines that run skills on a schedule and report back through provider-agnostic notifiers, so recurring work happens without you
 - **7 sub-agents** for multi-perspective reviews (engineer, designer, executive, legal, UX researcher, skeptic, customer voice)
 - **Persistent memory** that carries facts, feedback, and project state across sessions via a per-turn injection hook
@@ -102,11 +103,12 @@ pm-jarvis/
 ├── LICENSE.md                      # MIT License
 │
 ├── .claude/
-│   └── skills/                     # 92 registered slash commands
+│   └── skills/                     # 94 registered slash commands
 │                                   #   (each has SKILL.md + evals.md + skill-memory.md)
 │
 ├── config/                         # User-configurable settings
 │   ├── house-style.md              # Writing voice rules (configure me)
+│   ├── design-standard.md          # UI design rules: the loop, the ten checks, the floor
 │   ├── persona.md                  # Interaction style (configure me)
 │   ├── source-preflight.json       # Per-source credential checks (configure me)
 │   ├── write-surfaces.md           # Per-surface write mode: propose or draft in place
@@ -132,6 +134,8 @@ pm-jarvis/
 │   │                               #   evidence-ledger, commitment-gate, freshness-provenance,
 │   │                               #   register, prompt-architecture, source-preflight,
 │   │                               #   surfacing, tracker-writes, skill-memory
+│   ├── design/                     # Design guides: layout, type, color, states, forms, data,
+│   │                               #   motion, AI features, accessibility, critique, sources
 │   ├── skill-chains.md             # Multi-skill workflow sequences
 │   ├── mcp-routing.md              # Tool routing rules
 │   ├── file-creation-rules.md      # Output directory taxonomy
@@ -156,7 +160,7 @@ pm-jarvis/
 │   ├── design-system.md            # Pointer to the front-end code product mockups must match
 │   └── example-prds/              # Reference PRD examples
 │
-├── templates/                      # Empty templates (11 templates)
+├── templates/                      # Templates to copy and fill in (14 templates)
 │   └── knowledge/                  # PM knowledge assets (survey questions,
 │                                   #   interview libraries, canvas templates,
 │                                   #   AI prompt references)
@@ -194,7 +198,7 @@ Unlike ChatGPT or regular Claude:
 ### Layers of Context
 
 1. **Project Knowledge** (`context-library/`) - Company info, writing styles, stakeholder profiles, strategy frameworks, and past decisions that apply across all your work
-2. **Skills** (`.claude/skills/`) - 92 registered slash commands for recurring tasks, each with built-in context routing and cross-skill integration
+2. **Skills** (`.claude/skills/`) - 94 registered slash commands for recurring tasks, each with built-in context routing and cross-skill integration
 3. **Sub-Agents** (`sub-agents/`) - 7 specialized reviewers for multi-perspective feedback
 4. **Memory** (`memory/`) - Persistent facts, feedback, and project state carried across sessions, injected each turn via a hook
 5. **Routines** (`routines/`) - Schedules that fire skills on their own and report back through notifiers
@@ -242,11 +246,13 @@ PRDs are organized by theme, never by team, in a fixed order: overview, problem,
 
 Sequencing puts strategic weight ahead of the score. Go-live adjacency, partnership value, or a dependency decides where an item goes, and the prioritization score orders what's left. Every placement names its driver, and every open epic-level workstream is listed before anything gets ranked. Product mockups match the shipping UI: they trace tokens, type, components, and icons from the front-end code listed in `context-library/design-system.md`, and label anything new as proposed. A build request that names one screen starts by listing every other place that shows the same thing, so the change is built once as a shared piece. The brand guide governs marketing only. MVP scope, launch and done definitions, and product goals come from your operating-principles doc (`{{OPERATING_PRINCIPLES_DOC}}`); while it's a working draft, it's applied but never presented as settled process.
 
+Screens answer to `config/design-standard.md`. Work starts from a one-page brief with one job, one primary action, and ranked content, and is judged on ten checks scored out of 20, plus a floor no score can buy back: keyboard access, contrast, honest states, nothing cut off. Three scripts in `.claude/skills/design-audit/scripts/` measure a page in a throwaway Chrome, replay the main tasks with real key presses, and scan the code for the usual faults. They need Node 22 and Chrome, install nothing, and send nothing anywhere. The first version is never the one you see, whoever built a screen never gives it its final score, and a change to a screen that ships keeps its components and names everything it removed. For a project outside this workspace, paste `templates/ui-upgrade-prompt-template.md` into the agent there. Where each rule comes from, and who gets the credit, is in `references/design/sources.md`.
+
 Two rules in `CLAUDE.md` fire on every turn, skill or no skill. Before answering a question or writing a brief, a strategy, or an explanation, the reply opens with three lines: what the deliverable is and isn't, what's already settled and where that's written down, and the angle it takes. An edit to a section you name changes that section only, as one verbatim replacement, and any other ideas wait unapplied below it.
 
 `references/protocols/prompt-architecture.md` holds the file-shape standard these files answer to: size budgets, canonical section names, and ten conformance checks you can run with grep. A file over its size ceiling keeps every rule and moves its incident history to a sibling rationale file that runs never load and editors read first, so a later simplification can't bring back a failure that was already fixed.
 
-## Available Skills (92 Total)
+## Available Skills (94 Total)
 
 Type `/` in Claude Code to see the autocomplete menu with all commands.
 
@@ -321,15 +327,17 @@ Type `/` in Claude Code to see the autocomplete menu with all commands.
 | `/competitor-analysis` | Deep competitive analysis with SWOT, Porter's Five Forces, PESTEL |
 | `/sales-battlecard` | Create competitive battle cards for the sales team |
 
-### Prototyping and Design (6)
+### Prototyping and Design (8)
 | Command | What it does |
 |---------|-------------|
-| `/design-direction` | Set visual tone using 3-parameter system (variance, motion, density); presets: `--style soft`, `--style minimal`, `--style brutalist`; output for designers, AI tools, or PRDs; `--strict` for engineering-ready specs |
-| `/design-audit` | Structured 7-dimension UI audit (typography, color, layout, interactivity, content, components, code quality); supports `--competitor`, `--benchmark`, `--quick` |
-| `/prototype` | Advanced prototyping with Artifacts, Figma, Lovable, v0, Bolt (auto-loads design direction) |
+| `/design-direction` | Decide what a screen should be before anyone builds it: its question, real references, 3 to 5 directions, one choice with exact values. Output for designers, AI tools, or PRDs; supports `--flow`, `--strict`, and `--style soft`, `minimal`, or `brutalist` for a product with no system yet |
+| `/design-audit` | Measure a live page, score ten design checks out of 20, and get the top three fixes with exact values; supports `--quick`, `--competitor`, `--benchmark`, `--change` |
+| `/ui-upgrade` | Take an existing UI from audit to a better version on its own branch, with a measured before and after and every removal named; supports `--plan`, `--floor`, `--states` |
+| `/prototype` | Build something people can click with Artifacts, or hand it to Figma, Lovable, v0, or Bolt (auto-loads design direction); `--compare` puts several approaches on one page |
 | `/generate-ai-prototype` | Generate AI prototype prompts from PRD specs (supports `--with-taste` for design direction) |
-| `/napkin-sketch` | ASCII wireframes and browser capture |
-| `/prototype-feedback` | Build, review, iterate workflow (supports `--design` with 7-dimension scoring) |
+| `/napkin-sketch` | Settle what goes on a screen, and in what order, with a sketch in text; `--match` measures a live page first |
+| `/prototype-feedback` | Turn reactions into one decision (ship, iterate, or kill) and the next changes; supports `--plan`, `--compare`, `--design` |
+| `/design-practice` | Train your own eye for UI in 15 to 30 minutes: commit to an answer first, then see it measured |
 
 ### Development and Execution (19)
 | Command | What it does |
@@ -406,10 +414,10 @@ Monday `/weekly-plan` → daily workflow → Friday `/weekly-review` → `/statu
 `/define-north-star` → `/metrics-framework` → `/write-prod-strategy` → `/prioritize`
 
 **Design-Led Prototyping:**
-`/design-direction` → `/generate-ai-prototype --with-taste` → `/prototype-feedback --design` → iterate
+`/design-direction` → `/prototype` or `/generate-ai-prototype --with-taste` → `/prototype-feedback` → iterate
 
-**Design Audit and Improve:**
-`/design-audit [existing-ui]` → `/design-direction` (set target) → `/prototype` (build improved version) → `/prototype-feedback --design`
+**Audit and Upgrade an Existing UI:**
+`/design-audit [existing-ui]` → `/ui-upgrade` (fix it on a branch) → `/design-audit` again, by someone who did not build it. If the audit says the concept is wrong, `/design-direction` comes first
 
 **Build with AI (for PMs who code):**
 `/cto-consult` → `/explore-codebase` → `/execution-plan` → `/code-first-draft --from-plan` → `/code-review` → `/update-docs`
@@ -462,6 +470,7 @@ weekly `/weekly-review-fill` → monthly `/monthly-review-fill` (rolls up the we
 - [ ] Install the hooks: copy `config/settings-template.json` to `.claude/settings.json`
 - [ ] Connect your tools with `/connect-mcps connect to [tool]`
 - [ ] Before your first product mockup, fill in `context-library/design-system.md` (where your front end keeps tokens, type, components, icons)
+- [ ] Before your first `/design-audit`, install Node 22 or newer and Chrome, which its scripts run on
 - [ ] Before your first `/warehouse-brief`, fill in `context-library/metrics/warehouse-map.md` (tables, grains, traps)
 - [ ] Check `config/write-surfaces.md`: which of your own stores take a draft in place
 - [ ] Point `{{OPERATING_PRINCIPLES_DOC}}` at your operating-principles doc, if you keep one

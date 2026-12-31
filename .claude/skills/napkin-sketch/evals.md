@@ -2,14 +2,14 @@
 skill: napkin-sketch
 archetype: Code-Technical
 eval-version: 1
-last-updated: 2026-06-23
+last-updated: 2026-12-31
 ---
 
 # Evals: /napkin-sketch
 
 ## How to Run
 
-Runs automatically on every skill invocation, per `references/protocols/skill-evals.md` — that file owns the loop. The eval agent is handed this file, the skill output, and `config/house-style.md`, and the loop runs until zero FAILs.
+Runs after every sketch, per `references/protocols/skill-evals.md`, which owns the loop. The eval agent is handed this file, the sketch, the PRD or ticket it came from, and `config/house-style.md`, and the loop runs until zero FAILs. Without the sources, E7 is **N/A with the reason named**, never PASS.
 
 ## Eval Criteria
 
@@ -17,9 +17,9 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E1 | ASCII wireframe rendered | Clean ASCII wireframe with consistent box-drawing characters |
-| E2 | Layout communicates hierarchy | Visual hierarchy (size, position, emphasis) matches the UX priority |
-| E3 | Annotations included | Key elements labeled with their function or destination |
+| E1 | Output template | The template is used: job, ranked content, one primary action, structures considered, sketch, states, open questions. Every requested screen is sketched |
+| E2 | Ranking is visible | The largest and first thing on the sketch is the top-ranked item, and three structures were weighed with a reason for the winner |
+| E3 | Consistent symbols | Symbols follow the skill's `references/ascii-kit.md`, frames line up, no emoji, and each view has one `[[primary]]` at most, none where there is nothing to act on |
 
 ### Quality & Voice
 
@@ -34,16 +34,16 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E7 | Context-grounded | Specific over generic, per `CLAUDE.md` Output Philosophy — real names, numbers, and quotes from context, not placeholder language. **Spot-check the claims against the cited sources**; where a source cannot be reached, score N/A and name it rather than passing on plausibility |
-| E8 | Interactive elements marked | Buttons, links, and inputs clearly distinguishable from static content |
-| E9 | Screen flow shown | If multi-screen, shows how screens connect with labeled transitions |
+| E8 | Believable content | Names, numbers, and dates look real, include one worst case, and are labeled as sample data |
+| E9 | Screen flow shown | For several screens, the path between them is drawn, including back and failure. N/A for a single screen |
 
 ### Completeness & Context
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E10 | Responsive considerations noted | Notes how layout adapts for mobile/desktop if applicable |
-| E11 | Data requirements visible | Dynamic data fields show what data populates each area |
-| E12 | Browser capture option offered | Offers to render as HTML for cleaner visual if needed |
+| E10 | States and widths | Empty, loading, partly failed, and error are drawn with real strings. A 390px version is there if anyone opens the screen on a phone |
+| E11 | Context checked | "Drawn from" names the PRD, the live page, research, and earlier sketches that were read, and says which did not exist |
+| E12 | Feeds the next step | The sketch is clear enough to feed `/prototype` or `/create-tickets`. With `--match`, values were measured, and what must match is listed |
 
 ## Scoring
 
