@@ -16,6 +16,7 @@ Get your PM Jarvis up and running in 15 minutes.
 - MacOS, Linux, or Windows with WSL
 - Terminal access
 - Stable internet connection
+- Optional, for the scripts that measure a page: Node 22 or newer, and Chrome
 - One of: **Claude Pro** ($20/mo), **Claude Max** ($100-200/mo), or an Anthropic API key (get one at console.anthropic.com)
 
 ### Installation

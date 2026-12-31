@@ -94,17 +94,18 @@ Multi-skill workflow sequences for common PM activities. Each chain lists skills
 
 ## Design-Led Prototyping
 
-1. `/design-direction` - set the visual tone (parameters, style preset, anti-patterns)
-2. `/generate-ai-prototype --with-taste` - inject direction into AI tool prompts
-3. `/prototype-feedback --design` - evaluate against direction with 7-dimension scoring
-4. Iterate until the prototype matches the intended feel
+1. `/design-direction` - decide what the screen should be: its question, one direction, exact values
+2. `/prototype` - build it here, or `/generate-ai-prototype --with-taste` for v0, Lovable, or Bolt
+3. `/prototype-feedback` - put it in front of people and end on ship, iterate, or kill (`--design` checks it against the direction first)
+4. Repeat while one specific thing gets in the way. After a third round on the same problem, go back to step 1
 
-## Design Audit and Improve
+## Audit and Upgrade an Existing UI
 
-1. `/design-audit` - assess current state of an existing UI or competitor
-2. `/design-direction` - set the target aesthetic for improvements
-3. `/prototype` - build an improved version following the new direction
-4. `/prototype-feedback --design` - validate the improvement
+1. `/design-audit` - measure the current UI, score it, and name the top three fixes
+2. `/design-direction` - only when the audit says the concept is wrong
+3. `/ui-upgrade` - fix it on its own branch, with a measured before and after
+4. `/design-audit` - again, by an agent that did not build it
+5. `/create-tickets` - when engineers own the code, in place of step 3
 
 ## PRD with Design Direction
 

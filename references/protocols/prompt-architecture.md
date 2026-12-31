@@ -1,6 +1,6 @@
 # Prompt Architecture
 
-**Why this exists.** This workspace holds no source code. These markdown files *are* the codebase: an always-on core, a protocol layer, 92 skills, and the routine prompts. A design principle nobody can read is a principle the agent cannot follow, so the shape rules are written down here rather than left to convention.
+**Why this exists.** This workspace holds no source code. These markdown files *are* the codebase: an always-on core, a protocol layer, 94 skills, and the routine prompts. A design principle nobody can read is a principle the agent cannot follow, so the shape rules are written down here rather than left to convention.
 
 ## 1. The layer map
 
@@ -9,6 +9,8 @@
 | **0** | `CLAUDE.md` | Always-on core: absolute rules, routing, output philosophy | Every turn |
 | **0** | `hooks/inject_memory.py` (optional) | Memory index injection | Every turn, if the hook is installed |
 | **1** | `config/house-style.md` | Anti-slop writing standard | Before drafting any prose |
+| **1** | `config/design-standard.md` | Design standard: the loop, the ten checks, the floor | Before designing, building, changing, or judging any screen |
+| **1** | `references/design/*.md` | The values behind the design checks, and their sources | When the standard's catalog table names the file |
 | **1** | `config/persona.md` | Interaction style | When interaction defaults are in question |
 | **1** | `config/write-surfaces.md` | Per-surface write mode: `propose` or `draft-in-place` | Before writing to a store the user owns |
 | **1** | `references/protocols/register.md` | The two register axes; rank is neither | Before choosing how a piece should sound |
@@ -45,7 +47,7 @@
 
 **Path convention.** Two directories in this repo are called `references/`. Inside a `SKILL.md`, a bare `references/<file>.md` means **that skill's own** directory. A path starting `references/protocols/` or `references/<file>.md` written from the repo root means the **layer-1** protocol layer. A skill needing both in one file writes the layer-1 path in full from the repo root.
 
-**The layer-1 split is historical.** Sixteen files sit under `references/protocols/` and eight directly under `references/`. The table above is the index. **Do not move these files to tidy the split** — they are referenced by path from routine prompts, from `CLAUDE.md`, and from every skill, and a move breaks all of them silently.
+**The layer-1 split is historical.** Sixteen files sit under `references/protocols/`, eight directly under `references/`, and ten design guides under `references/design/`. The table above is the index. **Do not move these files to tidy the split** — they are referenced by path from routine prompts, from `CLAUDE.md`, and from every skill, and a move breaks all of them silently.
 
 ## 2. The ten rules
 
@@ -86,13 +88,13 @@
 
 **Deriving the `SKILL.md` ceiling — from this repo, not by analogy.** The fourteen automation-layer skills are the newest and most operationally precise in the tree. **Line counts below are a snapshot as of 2026-07-26** and several have since grown toward the ceiling; they are the evidence the budget was derived from, not a current census: `weekly-readahead` 101, `sync-doc` 102, `proactive-gaps` 110, `iterate-document` 113, `refinement-prep` 114, `chat-ingest` 115, `meeting-prep` 119, `monthly-review-fill` 122, `quarterly-review-fill` 124, `backlog-groom` 125, `weekly-review-fill` 125, `routine-responder` 127, `action-sweep` 130, `loose-threads` 131. They span 101-131 with a mean of 118 and carry more operational precision than any legacy skill at five times the length. Target 120 sits at that mean; ceiling 150 leaves headroom above the observed maximum without licensing a return to 400.
 
-**Which layer-1 files are standards.** The two rows above are not interchangeable, so the classification has to be written down rather than guessed per audit. **Standards** — they carry catalogs and lookup tables that must stay resident: `config/house-style.md`, `references/protocols/prompt-architecture.md`, `references/absolute-rules.md`, `references/eval-archetypes.md`, `references/skill-chains.md`, `references/protocols/tracker-writes.md`. Everything else in layer 1 is a **protocol** and holds the 80/130 row. A file that outgrows its row either splits by concern or extracts its examples — it does not get reclassified to fit.
+**Which layer-1 files are standards.** The two rows above are not interchangeable, so the classification has to be written down rather than guessed per audit. **Standards** — they carry catalogs and lookup tables that must stay resident: `config/house-style.md`, `config/design-standard.md`, the guides in `references/design/`, `references/protocols/prompt-architecture.md`, `references/absolute-rules.md`, `references/eval-archetypes.md`, `references/skill-chains.md`, `references/protocols/tracker-writes.md`. Everything else in layer 1 is a **protocol** and holds the 80/130 row. A file that outgrows its row either splits by concern or extracts its examples — it does not get reclassified to fit.
 
 **Why protocol and standard are separate rows.** Originally one row at 80/130. Then both layer-1 standards written this round breached it — `config/house-style.md` at 146 after two adversarial verification runs forced in fixes that could not be cut, and this file at 135 after the audit corrected its own canonical table. Meanwhile every *protocol* file in the tree sits at 36-95 and fits the original budget with room. That is the distinction: a **protocol** describes one process and stays short; a **standard** carries catalogs and lookup tables — the P1-P18 patterns, the canonical-names table, the ten check classes — that must be **resident** where they are used. The generic remedy, "extract worked examples", is wrong for a standard: putting the pattern catalog behind a pointer means the drafting agent does not have it while drafting, which defeats the file's whole preventive purpose. **These rows split because the number was wrong, not because the files were.**
 
 **Deriving the core's budget — from what is irreducible in it.** Each absolute rule needs its statement, its stakes, and its attribution **inline**, because the whole point of the core is that it fires *before* drafting rather than after a pointer is followed. Those lines do not move. What moves out is the lookup tables behind the rules — substitution lists, watch lists, evidence-grade vocabularies — to `references/absolute-rules.md`. The budget above is set from the rules plus routing that must stay, not from a number borrowed elsewhere.
 
-**Frontmatter descriptions are the largest always-on cost here** — all 92 load every session regardless of which skill runs. Method belongs in the body; the description carries triggers and hard constraints only. Note the trade: right-sizing them for routing accuracy *raises* this cost, and that is the correct call, but it is a cost.
+**Frontmatter descriptions are the largest always-on cost here** — all 94 load every session regardless of which skill runs. Method belongs in the body; the description carries triggers and hard constraints only. Note the trade: right-sizing them for routing accuracy *raises* this cost, and that is the correct call, but it is a cost.
 
 ## 4. Canonical section names
 
@@ -123,7 +125,7 @@ Concepts that **keep their own heading** because they are real and skill-specifi
 
 ## 5. Checking conformance
 
-Ten check classes, each runnable with Grep, Glob, and Read alone. **There is no skill for this, on purpose:** a 93rd skill auditing the other 92 would violate rule 1.
+Ten check classes, each runnable with Grep, Glob, and Read alone. **There is no skill for this, on purpose:** a 95th skill auditing the other 94 would violate rule 1.
 
 | ID | Check | Method |
 |----|-------|--------|
@@ -149,7 +151,7 @@ Every audit report carries a **"Not findings"** section naming what was checked 
 - **Editing a skill:** run C1, C2, C3, C6 against that file before committing.
 - **After a batch:** run all ten and confirm the finding count fell.
 
-**Where draft-time triggers live, and why not in the skills.** Some rules have to fire *before* an agent writes, so they cannot live in a `SKILL.md` tail. They belong on the always-on surfaces: `CLAUDE.md`, and the optional `UserPromptSubmit` hook (`hooks/inject_memory.py`, installed from `config/settings-template.json`) as the second. Adding the same pointer to 92 skill files would be exactly the duplication this standard exists to prevent — and it would still sit below the point where drafting begins.
+**Where draft-time triggers live, and why not in the skills.** Some rules have to fire *before* an agent writes, so they cannot live in a `SKILL.md` tail. They belong on the always-on surfaces: `CLAUDE.md`, and the optional `UserPromptSubmit` hook (`hooks/inject_memory.py`, installed from `config/settings-template.json`) as the second. Adding the same pointer to 94 skill files would be exactly the duplication this standard exists to prevent — and it would still sit below the point where drafting begins.
 
 If a skill genuinely needs a draft-time rule the global surfaces do not cover, it goes **at the top of that skill, above the workflow** — never in the self-check.
 

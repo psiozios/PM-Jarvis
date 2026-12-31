@@ -13,7 +13,7 @@
 | Agent | File | Perspective |
 |-------|------|-------------|
 | Engineer | `sub-agents/engineer-reviewer.md` | Technical feasibility, complexity, performance, dependencies |
-| Designer | `sub-agents/designer-reviewer.md` | UX/UI, usability, accessibility, visual consistency |
+| Designer | `sub-agents/designer-reviewer.md` | UX/UI, usability, states, accessibility, visual consistency |
 | Executive | `sub-agents/executive-reviewer.md` | Strategic alignment, business impact, ROI |
 | Legal | `sub-agents/legal-advisor.md` | Compliance, risk, regulatory, privacy |
 | UX Researcher | `sub-agents/uxr-analyst.md` | User research synthesis, insight validation |
@@ -33,6 +33,7 @@ When spawning sub-agents for review:
 ## When to Use
 
 - `/prd-review-panel` automatically spawns all 7 agents
+- `/design-audit` and `/ui-upgrade` spawn the designer alone, as a second reader who sees the screen and never the maker's notes
 - You can invoke individual agents for targeted feedback
 - Use 2-3 agents for focused reviews, all 7 for comprehensive reviews
 
