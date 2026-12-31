@@ -188,6 +188,7 @@ If the email source is unavailable, **say so in the plan and ask** — never ski
 Scan `outputs/prds/` and `context-library/prds/`:
 - Check file modification dates (recently updated = active)
 - Read frontmatter or first section to determine stage:
+  - Opportunity
   - Team Kickoff
   - Planning Review
   - XFN Kickoff

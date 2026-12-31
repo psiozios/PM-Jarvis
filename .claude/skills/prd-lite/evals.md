@@ -1,8 +1,8 @@
 ---
 skill: prd-lite
 archetype: Document-Writer
-eval-version: 1
-last-updated: 2026-12-22
+eval-version: 2
+last-updated: 2026-12-29
 ---
 
 # Evals: /prd-lite
@@ -17,7 +17,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 
 | ID | Check | Criteria |
 |----|-------|----------|
-| E1 | Lightweight format | Output is 1 page or less — no full PRD structure, just the essential sections |
+| E1 | Lightweight format | Output is 1 page or less, the open-questions table not counted, with no full PRD structure, just the essential sections |
 | E2 | Problem-first framing | Opens with the user problem and current cost, not the solution |
 | E3 | Output path correct | File saved to `outputs/prds/` with appropriate naming |
 
@@ -42,7 +42,7 @@ Runs automatically on every skill invocation, per `references/protocols/skill-ev
 | ID | Check | Criteria |
 |----|-------|----------|
 | E10 | Scope boundaries and risks clear | What's in and what's out are explicitly stated. Biggest Risks holds at most two rows, in the format of `references/protocols/risk-section.md` |
-| E11 | Next steps defined | Clear next actions with owners listed |
+| E11 | Next steps defined, questions carry weight | Clear next actions with owners listed. Every open question names one person who answers it, a date, the assumption meanwhile, and the work that depends on it. PARTIAL where a fact reads "not named yet" or "no date yet", FAIL where a person or date is invented |
 | E12 | Cross-skill link offered | Suggests logical next skill (e.g., /prd-draft for full spec, /impact-sizing for sizing) |
 
 ## Scoring

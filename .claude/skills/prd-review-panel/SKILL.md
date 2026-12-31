@@ -59,7 +59,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 
 3. **Read the full PRD:**
    - Load complete content
-   - Note the current stage (Team Kickoff / Planning Review / XFN Kickoff / Solution Review / Launch Readiness / Impact Review)
+   - Note the current stage (Opportunity / Team Kickoff / Planning Review / XFN Kickoff / Solution Review / Launch Readiness / Impact Review)
    - Identify sections present (some PRDs may be incomplete)
 
 ---
@@ -73,11 +73,12 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - **Legal, compliance and risk constraints** - What binds, from which source and version
 - **Solution** - Approach and high-level design: mockups, flows, behavior examples
 - **Rollout plan** - A/B test or full launch?
-- **Open questions** - Each with its owner
+- **Open questions** - Each with its four facts, and whether the dependent work waits
 - **Appendix** - The design-decisions table
 
 **Determine review focus based on stage:**
 
+- **Opportunity stage:** Focus on worth, cost, external gates, and which open questions would throw work away
 - **Team Kickoff stage:** Focus on problem definition, the goal it serves
 - **Planning Review stage:** Focus on scope, estimates, prioritization
 - **XFN Kickoff stage:** Focus on cross-functional alignment, dependencies

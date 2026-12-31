@@ -92,7 +92,7 @@ For live tool data (task tracker, chat platform, issue tracker, metrics source),
 - **Never truncate.** No clipped text, no ellipsis, and no "show more" added to make room.
 - **If the content doesn't fit, stop and show layout options first.** Give two or three, say what each one changes, and build the one the user picks.
 
-This rule covers what an edit may change. Where tokens, type, and components come from is UI Authority in `references/protocols/register.md`.
+This rule covers what an edit may change. Where tokens, type, and components come from is UI Authority in `references/protocols/register.md`. When the thing being changed also appears on other screens, list them before editing (`.claude/skills/code-first-draft/SKILL.md`, Step 3, "Build general, not one-off") and let the user pick which ones the change covers.
 
 ---
 

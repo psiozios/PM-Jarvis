@@ -4,11 +4,13 @@
 >
 > **Every stage carries every theme.** A short stage keeps a theme to one line. Business metrics and constraints never disappear: where none apply yet, write "None identified" and what was checked.
 >
-> **Stage word targets** (body only; the appendix does not count): Team Kickoff 300-500 · Planning Review 500-800 · XFN Kickoff 800-1200 · Solution Review 1000-1500 · Launch Readiness 1500-2000 · Impact Review 500-800. Up to 250 words over the top of the range passes; 251-500 over is a partial; more fails. Move detail to the appendix rather than cutting the author's own words.
+> **Open it early and keep one document.** Start at the Opportunity stage, before any build commitment. A section with no evidence yet says so in one line and adds an open question. Later stages update this same document.
+>
+> **Stage word targets** (body only; the appendix does not count): Opportunity up to 1,000 · Team Kickoff 300-500 · Planning Review 500-800 · XFN Kickoff 800-1200 · Solution Review 1000-1500 · Launch Readiness 1500-2000 · Impact Review 500-800. Up to 250 words over the top of the range passes; 251-500 over is a partial; more fails. Move detail to the appendix rather than cutting the author's own words.
 
 ---
 
-**Stage:** Team Kickoff / Planning Review / XFN Kickoff / Solution Review / Launch Readiness / Impact Review
+**Stage:** Opportunity / Team Kickoff / Planning Review / XFN Kickoff / Solution Review / Launch Readiness / Impact Review
 **Owner:** [name] · **Status:** Draft / In Review / Approved / Shipped · **Last updated:** [date]
 **Links:** [Design]() · [Prototype]() · [Tracking]() · [Dashboard]() · [Runbook]()
 
@@ -37,6 +39,14 @@ If we [build X], then [Y metric] will [change by Z], because [assumption about u
 ## 3. Business metrics and goals
 
 **Goal it serves:** [the strategic goal or OKR, with its source]
+
+**First user or customer:** [who goes first and what they need, or "not named yet" plus an open question]
+
+**Launch definition:** [the smallest feature set they can start using]
+
+**Worth:** [each number with its source, or labeled "estimate, no source"]
+
+**Cost and what it displaces:** [size, who sized it, and what waits because of it, or "not sized yet" and who will size it]
 
 **Primary metric:** [name] · baseline [value, graded] · target [value] · by [date]
 
@@ -87,13 +97,29 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 | 1 | [who, % traffic] | [duration] | [what must be true to advance] |
 | GA | everyone | ongoing | [steady-state monitoring] |
 
+**Who runs it after launch:**
+
+| Function | What changes for them | Owner | Ready |
+|----------|-----------------------|-------|-------|
+| [function] | [new steps, runbook, training] | [name] | [yes / no / not started] |
+
 **Rollback:** If [scenario], [owner] will [action]. **Comms:** [release notes, in-product messaging, support docs]
 
 ## 7. Open questions
 
-| Question | Owner | Needed by |
-|----------|-------|-----------|
-| [question] | [name] | [date] |
+[Method and the sort test: `.claude/skills/prd-draft/references/open-questions.md`. Leave no cell blank: write "not named yet" or "no date yet".]
+
+| Question | Answer from | By | Assumed until then | Depends on it | If the answer is bad |
+|----------|-------------|----|--------------------|---------------|----------------------|
+| [question] | [one named person] | [date] | [the assumption work proceeds on] | [the piece of work it shapes] | [work is thrown away, so it waits / no rework, so it proceeds] |
+
+**Passed dates:** [For each question whose date passed unanswered: keep going or pause, who decided, and when.]
+
+**External gates** (what someone outside the team must do first; a gate sets the earliest date and is never a time budget for your own work):
+
+| Gate | Who controls it | Earliest date | Source |
+|------|-----------------|---------------|--------|
+| [approval, review, or dependency] | [named person or body] | [date, or "no date given"] | [link] |
 
 <details>
 <summary><strong>Appendix</strong></summary>
@@ -114,8 +140,9 @@ Impact key: High = [what High means here] · Medium = [...] · Low = [...]
 
 ## PRD Quality Checklist
 
-> Check the items for the stage you are at. Every stage also checks: each theme present, metrics and constraints present (or "None identified" with what was checked), every open question owned.
+> Check the items for the stage you are at. Every stage also checks: each theme present, metrics and constraints present (or "None identified" with what was checked), every open question carrying its four facts.
 
+- **Opportunity:** every theme present as far as the evidence goes; each opportunity fact filled or "not known yet"; the question pass run.
 - **Team Kickoff:** problem in two sentences; hypothesis testable; why-now sourced externally; gaps named and graded.
 - **Planning Review:** goal and primary metric with a baseline; alternatives in the design-decisions table; constraints checked.
 - **XFN Kickoff:** approach and high-level design; mockup or prototype linked; constraints with sources and versions.

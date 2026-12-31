@@ -91,10 +91,16 @@ tree -L 2 -I 'node_modules|__pycache__|.git'
 
 ### Step 3: Implementation Plan
 
+**Build general, not one-off.** When the request names one place (one screen, tab, or section), search for every other place that shows the same thing before planning. List them all in the plan and say which ones this change covers. Put the logic in one shared piece (a query, a component, a helper) that each covered place uses, so the next place needs no new logic. General means covering places that already exist, never adding features nobody asked for. The user settles the coverage when approving the plan.
+
 **Before writing code, create plan:**
 
 ```markdown
 # Implementation Plan: [Feature]
+
+## Where Else This Appears
+- [place] - [covered by this change / left out, and why]
+- Shared piece: [the query, component, or helper they all use]
 
 ## Files to Create
 - `src/components/NewFeature.tsx` - Main component
